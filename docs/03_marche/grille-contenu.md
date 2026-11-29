@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-11-25
+maj: 2026-11-29
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11."
 ---
@@ -388,3 +388,10 @@ Pas les vues. Deux signaux comptent à ce stade : **un restaurateur démarché a
 - ✅ **25/11 — Les billets sont pris pour l'aller ET le retour** *(Basekou, 25/11)*. Aller : Ouigo du 03/12, 09h04 Lyon Perrache → **11h20 Paris Aéroport Roissy-CDG 2** (réf. `EPTUGP`, lue dans Gmail le 24/11) — et non Marne-la-Vallée comme dans le choix du 23/11 ; de Roissy, le RER B va directement à Saint-Denis. Retour : Paris Bercy → Lyon Gerland le 06/12 (à l'agenda).
 - 📅 **Aucun événement prévu pendant le séjour pour l'instant, mais c'est possible** *(Basekou, 25/11)*.
 - 📝 **Brief de conformité d'Aboubakr : confié à la session Com** (prompt remis le 25/11), à écrire avant le tournage du 3/12, selon la règle du 09/11 : la conformité d'un créateur se tranche avant son tournage.
+
+## 🎬 2026-11-25/27 — Point Richard et brief d'Aboubakr (descendus de la file ÉTAT le 29/11)
+
+- `[en discussion]` **Deux formats évoqués au point avec Richard du 25/11 (45 min)** : la série « Road to 1 million » face caméra, tirée du journal des décisions (≈ 80 %), et du contenu visuel d'acquisition (≈ 20 %). Rien n'est tranché. Le skill « Storyboard » de Richard est jugé trop lent et trop « cases à cocher ».
+- `[en discussion]` **Le brief de conformité d'Aboubakr est RÉDIGÉ par la session Com le 27/11, et il N'EST PAS VALIDÉ.** Brouillon : projet Claude, `claude/brief-conformite-aboubakr-2026-11-27.md`. Les questions ouvertes se traitent **en session Com**, avant le tournage du 3/12.
+- ⚠️ *Relevé par la session Com le 27/11 : le skill `marketing:brand-review` est dépassé sur deux points* — il admet « jusqu'à 4 fois moins de sucre » (interdit par `conformite.md` depuis le 21/09) et pose que Basekou n'apparaît jamais à l'image (contraire à l'exception des instructions du projet). Signalé, non corrigé ici.
+- 📉 **Rythme de publication : il n'est plus tenu ces dernières semaines** (Basekou, revue du 29/11 : « on ne poste plus du tout, voire pas assez »). La règle au dossier reste une publication par semaine. Reprise confiée à la session contenu.

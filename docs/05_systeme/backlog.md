@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: systeme
-maj: 2026-11-24
+maj: 2026-11-29
 source: "SOT Partie 11 (archive 2026-07-24) — annotations d'état 24/07"
 resume: "Les pistes ouvertes et actions en attente. ⚠️ Nettoyé le 2026-08-24 : deux items reposaient sur des décisions annulées (retour designeuse, éviction des formats sensoriels) — supprimés avec leur motif. Items 19 et 20 ajoutés le 2026-08-31 : reprendre le site sur le fond (grief non encore dicté) et le rendre mesurable (l'instrumentation ne dit ni la source, ni les pages, ni la durée). ⚠️ Item 19 : le site a été mis « en construction » le 2026-09-03 (PR #65, hors séance) avant que le grief soit écrit ; le **grief est dicté depuis le 07/09** et le site devient une **VITRINE** ; 🔕 **dépriorisé le 08/09 sur consigne de Basekou — l'item reste ouvert mais sort des relances, c'est lui qui le rouvrira.**"
 ---
@@ -91,3 +91,8 @@ Les instructions du projet disent « une fiche appartient à une session ; avant
 - **Séparer l'état et l'histoire** : l'état courant en tête de fiche ; les comptes rendus datés archivés ou renvoyés au journal, comme pour la page ÉTAT le 20/11.
 - **Une marque standard pour ce qui est remplacé** (« remplacé le {date} par … »), et un moyen de retrouver les conclusions périmées sans relire 800 lignes.
 - ⚠️ `workflow-maj.md` est une fiche **protégée** : toute nouvelle règle s'y écrit seulement sur décision de Basekou.
+- ➕ **29/11 — la façon dont la file de la page ÉTAT est rédigée** : Basekou constate des erreurs d'interprétation à la descente (la seringue présentée comme « non vérifiée » alors qu'elle l'est, la preuve étant seulement perdue). Piste à étudier : qu'une ligne de file sépare toujours **ce qui a été fait ou vérifié** de **ce qui reste ouvert**, et dise **qui** l'a constaté.
+
+## 2026-11-25 — `[idée]` L'industrialisation, évoquée en visio
+
+*(Descendu de la file ÉTAT le 29/11.)* Pistes évoquées le 25/11 : un prêt d'honneur ou un investisseur spécialisé en alimentaire, et le passage à la **canette** (minimum de commande ≈ 5 000 à 10 000 unités) plutôt qu'à la bouteille (≈ 100 000). Rien n'est décidé. Montants : 💸 Comptabilité.

@@ -125,6 +125,12 @@ en échéance, ni redemander ce qui est déjà tranché (erreurs des 08/10 et 13
 3. Dire ce qui n'a pas pu être vérifié (boîte Zoho, ancien Drive, pièces jointes Notion).
 4. Dérouler `ledje-passation`.
 
+## Ce qu'on demande à Basekou, et ce qu'on ne lui demande pas *(règle du 29/11)*
+
+- ✅ **Des questions de FAIT** : qu'est-ce qui a été fait, vérifié, décidé ? Et de **NOTATION** : où l'écrire, à quel niveau ?
+- ⛔ **Pas de question sur ce qu'il VA faire.** Un sujet ouvert ou une décision à venir devient **un prompt pour la session qui s'en occupe** (Produit, Com, contenu, COO, site), que la séance lui remet.
+- ⚠️ **À la descente de la file, ne pas confondre « non vérifié » et « vérifié, preuve perdue »** : ce ne sont pas les mêmes faits (cas de la seringue, 29/11). Dans le doute, demander ce qui a été fait.
+
 ## Ce qui ne se fait pas
 
 - Montants (règle du 12/11) : les chiffres internes — coûts, prix fournisseur, marges, point mort, chiffre d'affaires, soldes, clé de partage — ne s'écrivent pas au dépôt, ils vont dans la page Notion de comptabilité. Les prix publics s'écrivent.

@@ -1,7 +1,7 @@
 ---
 statut: figé
 domaine: systeme
-maj: 2026-11-16
+maj: 2026-11-29
 source: "SOT Partie 8 + §8.1 (archive 2026-07-24) + outillage conseil 2026-07-21 (page relais) ; générateur de prompts visuels rendu visible le 2026-08-20 (il n'était référencé que par CLAUDE.md)"
 resume: "Qui fait quoi (Claude.ai / Code / Cowork, Higgsfield, CapCut, Canva, Notion, Supabase/Vercel/OVH) + inventaire des documents hors repo. 🆕 `[idée]` **Agent Reach** (MIT) : couche de LECTURE des réseaux sociaux pour agents — ⛔ ne prospecte pas, ne contacte personne. 🎯 L'accès internet générique est DÉJÀ couvert ; le vrai trou est la lecture du contenu social (TikTok, Instagram, X, Reddit, sous-titres YouTube), non couverte à ce jour. ⚠️ Deux réserves : les canaux sociaux passent par les COOKIES de Basekou (comptes récents = les plus faciles à suspendre), et l'installation documentée fait exécuter à un agent un fichier distant. Rien n'est installé. 🛠️ **Deux pages Notion INTERNES de travail inventoriées le 12/10** (« Argumentaire de RDV restaurateur — questions, SONCAS, objections » et « Générateur de hooks ») : elles n'étaient référencées que dans la file 📥 de la page ÉTAT, dont la fonction est d'être vidée. ⛔ Elles ne sortent pas. 🧹 **Tri de la configuration Claude le 10/11** : 7 plugins à couper, 4 connecteurs gardés pour test, Granola testé mais trop cher, Stripe se déconnecte seul."
 ---
@@ -275,3 +275,7 @@ Ces documents sont référencés par le projet mais ne vivent pas dans ce dépô
 ⛔ **Ce que la fiche laissait croire, et qui était faux : la ligne du 16/11 écrivait *« retenue en repli, quand il demande le digest »*, comme si une séance pouvait le déclencher à sa demande. Elle ne peut pas.** ✅ **Formulation juste : Claude in Chrome, c'est BASEKOU qui l'ouvre, dans une session sur sa machine** *(app Claude, ou Claude Code en local)*.
 
 🎯 **Conséquence sur l'arbitrage du 16/11, et elle le renforce : des deux voies retenues, LA CLÉ D'API EST LA SEULE QUI MARCHE SANS BASEKOU.** 📌 **Le 16/11 on avait écrit que la routine de 7h ne pourrait jamais se servir de Claude Chrome ; on sait maintenant qu'AUCUNE séance en cloud ne peut, la routine comme les autres.** ⇒ **Le jeton Instagram n'est pas une voie parmi deux, c'est la seule voie automatisable.**
+
+## 🌙 Tâche planifiée « Lédjé — exports CapCut de nuit » *(inscrite le 16/11 par la session contenu, descendue de la file ÉTAT le 29/11)*
+
+Chaque nuit vers 3h, elle exporte la file `_montages\à-exporter.md` du PC de Basekou. Elle ne fait rien si l'ordinateur a servi dans les 15 dernières minutes, ne publie rien, ne programme rien et ne modifie aucun projet. Le signal de Basekou reste l'autre déclencheur. Elle tourne **sur le PC**, pas dans une séance en cloud.
