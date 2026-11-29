@@ -101,7 +101,8 @@ avec la raison notée dedans.
 ## Étape 6 — Nettoyer la page ÉTAT
 
 - **20 lignes est le plafond dur** : une 21ᵉ ligne exige d'en fermer une.
-- **12 000 caractères déclenche un nettoyage**, pas une lecture partielle.
+- **Aucun plafond en caractères** (retiré par Basekou le 23/11) : une page longue se nettoie, elle ne se lit jamais en diagonale.
+- **Relire la file avant de clore et avant chaque fusion** : d'autres sessions y écrivent pendant la séance (leçon du 24/11).
 - Une phrase y reste si elle répond à « où ça en est maintenant ». Le passé va au journal, une
   consigne générale va dans `workflow-maj.md`.
 - La page se réécrit, elle ne s'allonge pas. Aucun bloc de clôture de séance.
