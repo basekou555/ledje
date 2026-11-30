@@ -24,5 +24,10 @@ dépôt passent avant les conseils des skills.**
 - **Aucun concurrent nommé ni comparé en public.**
 - **Rien de religieux** sur un support écrit public ni sur les réseaux.
 - On tutoie, en français, sans anglicismes.
+- **Chiffres internes : jamais au dépôt** (règle du 12/11). Coût d'achat, prix fournisseur, marge,
+  point mort, chiffre d'affaires, solde, clé de partage : ils vont dans la page Notion 💸
+  Comptabilité, pas dans un fichier du dépôt ni dans un livrable d'un skill. Les **prix publics**
+  (prix au consommateur, prix public négocié) s'écrivent. Détail : `docs/05_systeme/backlog.md`,
+  section du 2026-11-10.
 - Urgence et rareté : seulement si elles sont vraies (un lot réellement limité, une date réelle).
 - Le droit applicable est le droit français et européen (pas FTC ni TCPA).
