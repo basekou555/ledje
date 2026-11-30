@@ -20,6 +20,21 @@ travail sans que Basekou réexplique ? Si la réponse est non, la passation n'es
 de la file, questions séparées des gestes, état de la file dit en tête, puis une section à part
 dans la page ÉTAT pour les passations (décision de Basekou du 17/11).*
 
+## Transmettre sans déformer — deux règles (Basekou, 30/11)
+
+Une information dite par Basekou arrivait déformée dans les fiches, parce qu'elle était réécrite
+deux fois : par la session qui l'entend, puis par celle qui la descend. Basekou a écarté deux
+remèdes : recopier ses mots exacts (ses phrases manquent parfois de clarté, une reformulation
+vaut mieux) et lui faire relire une liste (il a déjà trop à lire). Restent deux règles.
+
+1. **Une décision se confirme en une ligne, au moment où elle est prise.** « Je note comme
+   décidé : … OK ? » Quinze mots au plus. Seulement pour ce que Basekou tranche ; les idées et les
+   simples faits partent sans relecture. Compter deux ou trois lignes par séance, pas davantage.
+   C'est la ligne confirmée qui se transmet.
+2. **La session qui reçoit recopie, elle ne réécrit pas.** Une ligne déposée dans la file ou dans
+   un bloc de passation entre dans la fiche telle quelle, avec son niveau. Si elle paraît fausse
+   ou floue, la session le signale à Basekou ; elle ne la corrige pas de son propre chef.
+
 ## D'abord : cette session écrit-elle au dépôt ?
 
 - **Oui** (session Claude Code qui pousse et ouvre une PR) : dérouler la **variante A**.
@@ -123,6 +138,7 @@ Ce qui n'a pas été vérifié : <liste>.
   si Basekou le demande.
 - On n'écrit pas dans la file sans l'avoir relue et comptée, et on n'y dépose pas une passation.
 - On ne recopie pas la conversation : la passation porte l'état, pas l'histoire.
+- On ne fait pas relire une liste à Basekou : seules les décisions se confirment, une ligne chacune.
 
 ## Si la session ne charge pas cette trame toute seule
 
