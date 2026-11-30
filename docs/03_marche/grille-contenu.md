@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-11-29
+maj: 2026-11-30
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11."
 ---
@@ -395,3 +395,5 @@ Pas les vues. Deux signaux comptent à ce stade : **un restaurateur démarché a
 - `[en discussion]` **Le brief de conformité d'Aboubakr est RÉDIGÉ par la session Com le 27/11, et il N'EST PAS VALIDÉ.** Brouillon : projet Claude, `claude/brief-conformite-aboubakr-2026-11-27.md`. Les questions ouvertes se traitent **en session Com**, avant le tournage du 3/12.
 - ⚠️ *Relevé par la session Com le 27/11 : le skill `marketing:brand-review` est dépassé sur deux points* — il admet « jusqu'à 4 fois moins de sucre » (interdit par `conformite.md` depuis le 21/09) et pose que Basekou n'apparaît jamais à l'image (contraire à l'exception des instructions du projet). Signalé, non corrigé ici.
 - 📉 **Rythme de publication : il n'est plus tenu ces dernières semaines** (Basekou, revue du 29/11 : « on ne poste plus du tout, voire pas assez »). La règle au dossier reste une publication par semaine. Reprise confiée à la session contenu.
+
+- ✅ **30/11 — Le retour de Paris du 6/12 (Bercy → Gerland) est réservé** (Basekou). Aller et retour sont donc pris.

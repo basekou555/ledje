@@ -851,3 +851,6 @@ Ce que le terrain apprend sur la catégorie et sur les acheteurs — à alimente
 
 - 📅 *(Descendu de la file ÉTAT le 30/11, relevé par la routine.)* **Le point d'étape H7 avec Francesco est déplacé au mardi 1/12, 16h-16h30** : invitation mise à jour reçue sur `basekou@ledje.fr` le 27/11 vers 9h ⇒ **le rendez-vous du vendredi 27/11 à 10h30 n'a pas eu lieu**. ⏳ Acceptation de la nouvelle date non constatée ; elle n'est pas à l'agenda Google. Le créneau suit la séance commerciale du mardi.
 - 🛒 **Rize Market, Saint-Priest : 10 bouteilles** (déclaré par Basekou le 27/11 : « 10 et 10 »). La remise de Vénissieux est aussi attestée par un reçu de course du 27/11 (arrivée 13 rue Gambetta vers 10h45) ; Saint-Priest ne l'est que par la déclaration de Basekou.
+
+- ✅ **30/11 — Point H7 du mardi 1/12, 16h-16h30 : accepté par Basekou** (il a validé l'invitation le 30/11) ; ajouté à l'agenda Google le 30/11.
+- 🍾 **Rize Market** : le chiffre de 42 venait du lot produit ; **40 livrées, 2 restées au frigo** (Basekou, 30/11).
