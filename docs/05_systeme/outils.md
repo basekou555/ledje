@@ -155,6 +155,8 @@ Les outils génériques de boîte mail passent par IMAP, fermé sur le plan grat
 - Claude Chrome était connecté sur **its.ledje**, qui n'a pas les collections « IA » et « Création de contenu ». La vraie veille se fera sur le compte personnel de Basekou.
 - `yt-dlp` est installé sur le PC.
 
+**30/11 : TikTok passe.** yt-dlp mis à jour (2026.11.24) et `curl_cffi` installé (`pip install curl_cffi`). Sans `curl_cffi`, même la dernière version échoue avec le même message ; avec lui, yt-dlp se présente comme Chrome tout seul, sans option ni cookies. Testé sur un lien (matteocourquin) : titre, durée et sous-titres français récupérés.
+
 **Ce que la veille du 20/11 a fait entrer** (38 vidéos lues ; détail des choix dans `backlog.md`, section du 20/11)
 
 | Outil | Où | État au 20/11 |

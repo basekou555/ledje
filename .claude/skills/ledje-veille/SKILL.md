@@ -57,8 +57,9 @@ Basekou colle la liste dans la session. Vérifier avec lui le nom exact de ses c
 1. Écrire la liste dans un fichier de liens, **hors du dépôt** (dossier temporaire du poste).
 2. Vérifier d'abord : `python tools/veille/telecharger.py <liens.txt> --verifier`. Montrer à
    Basekou ce qui sera téléchargé et ce qui est ignoré.
-3. Si `yt-dlp` manque : le dire à Basekou avant de l'installer (`pip install -U yt-dlp`). C'est la
-   seule installation que cette trame autorise.
+3. Si `yt-dlp` ou `curl_cffi` manque : le dire à Basekou avant de l'installer
+   (`pip install -U yt-dlp curl_cffi`). Ce sont les seules installations que cette trame autorise.
+   Sans `curl_cffi`, TikTok échoue (« Unexpected response from webpage request »).
 4. Télécharger : `python tools/veille/telecharger.py <liens.txt>`.
 5. Lire : `python tools/veille/lire.py "<dossier du lot>"`. Compter une à deux minutes par vidéo
    courte. Le script supprime chaque vidéo après l'avoir lue. Une vidéo dont la transcription
@@ -70,7 +71,8 @@ Basekou colle la liste dans la session. Vérifier avec lui le nom exact de ses c
 Chrome. Le 20/11, c'est l'inverse de ce qu'on attendait : **Instagram est passé sans connexion,
 TikTok a échoué** pour tous les liens (« Unexpected response from webpage request », yt-dlp
 2026.10.26). Le même message sort pour une vraie vidéo et pour un lien mort : un échec TikTok ne
-dit donc pas si le lien existe. Le dire tel quel dans « ce qui n'a pas été lu ». Ne jamais contourner avec les cookies d'un compte,
+dit donc pas si le lien existe. **Réglé le 30/11** en installant `curl_cffi` (yt-dlp
+2026.11.24) ; si TikTok échoue encore, vérifier d'abord que `curl_cffi` est là. Le dire tel quel dans « ce qui n'a pas été lu ». Ne jamais contourner avec les cookies d'un compte,
 surtout pas ceux de la marque : un compte récent se suspend facilement.
 
 ## Étape 3 — Vérifier chaque idée avant de la proposer
