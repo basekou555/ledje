@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-11-24
+maj: 2026-11-30
 source: "SOT §5.0, 5.5, 5.9 (archive 2026-07-24) — refonte décidée 2026-07-10"
 resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé."
 ---
@@ -86,3 +86,16 @@ Ordre en prod : **Hero** (vidéo plein écran ; voile + texte en fondu à ~5 s) 
 ⛔ **Piège de lecture** : `null` n'est pas `false`. Les ≈ 1 477 lignes d'avant le 23/11 restent indistinctes. Un comptage de vrais visiteurs s'écrit `where interne is false`.
 ⛔ **L'énoncé de la #141, « le trafic social n'atteint jamais la page de commande », est RETIRÉ** : il ne pouvait pas être mesuré, et la ligne du 20/11 le contredit. La mesure redevient possible à partir du 24/11.
 ⚠️ **Reste aveugle** : le clic vers `/commander` depuis l'en-tête n'est pas tracé (seul `hero_commander_click` existe). Non tranché.
+
+## 🔬 2026-11-25/26 — Deux visites externes ont atteint la page de commande (descendu de la file ÉTAT le 29/11)
+
+- **25/11 à 15h07 (Paris)** : une visite venue de Google, 18 événements, est allée de l'accueil aux prestations puis jusqu'à `/commander`.
+- **26/11 à 11h14 (Paris)** : une visite venue d'Instagram (`l.instagram.com`) est allée jusqu'à `/commander` en ≈ 74 s, puis vers `/prestations`. **C'est la seule vue de la page de commande venue d'Instagram de toute la base**, sur 325 événements `ig` depuis le 28/09 (vérifié sans borne de date).
+- **Aucune commande** : la table `commandes` reste à 8.
+- ⚠️ `interne = false` veut dire « appareil non marqué », pas « ce n'est pas Basekou ». ⚠️ Le double `page_view` à la microseconde (24 et 25/11) n'est pas corrigé. Les 5 événements `tk` sont tous de Basekou (`interne = true`).
+
+## 🔬 2026-11-29 — Première arrivée depuis Facebook, et une limite de la mesure (descendu de la file ÉTAT le 30/11)
+
+- **29/11 à 22h42** : une visite arrive depuis Facebook (`m.facebook.com`) et s'arrête à l'accueil. **C'est la seule ligne Facebook de toute la base** (vérifié sans borne de date par la routine).
+- ⚠️ **Limite de l'instrument** : le 29/11 à 01h00, trois pages ouvertes en 9 secondes depuis Google (`/prestations`, `/offrir`, `/commander`) portent **trois identifiants de visite différents**. ⇒ L'identifiant recoud une navigation dans un onglet, **pas plusieurs onglets** : un parcours en plusieurs onglets compte comme plusieurs visites. Cause non tranchée (trois onglets, ou une récupération automatique).
+- ⚠️ Le double `page_view` à la microseconde est confirmé sur une troisième date (29/11). Non corrigé. `commandes` reste à 8.

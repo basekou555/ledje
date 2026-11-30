@@ -101,7 +101,8 @@ avec la raison notée dedans.
 ## Étape 6 — Nettoyer la page ÉTAT
 
 - **20 lignes est le plafond dur** : une 21ᵉ ligne exige d'en fermer une.
-- **12 000 caractères déclenche un nettoyage**, pas une lecture partielle.
+- **Aucun plafond en caractères** (retiré par Basekou le 23/11) : une page longue se nettoie, elle ne se lit jamais en diagonale.
+- **Relire la file avant de clore et avant chaque fusion** : d'autres sessions y écrivent pendant la séance (leçon du 24/11).
 - Une phrase y reste si elle répond à « où ça en est maintenant ». Le passé va au journal, une
   consigne générale va dans `workflow-maj.md`.
 - La page se réécrit, elle ne s'allonge pas. Aucun bloc de clôture de séance.
@@ -123,6 +124,12 @@ en échéance, ni redemander ce qui est déjà tranché (erreurs des 08/10 et 13
    « à resynchroniser dans Project Knowledge ».
 3. Dire ce qui n'a pas pu être vérifié (boîte Zoho, ancien Drive, pièces jointes Notion).
 4. Dérouler `ledje-passation`.
+
+## Ce qu'on demande à Basekou, et ce qu'on ne lui demande pas *(règle du 29/11)*
+
+- ✅ **Des questions de FAIT** : qu'est-ce qui a été fait, vérifié, décidé ? Et de **NOTATION** : où l'écrire, à quel niveau ?
+- ⛔ **Pas de question sur ce qu'il VA faire.** Un sujet ouvert ou une décision à venir devient **un prompt pour la session qui s'en occupe** (Produit, Com, contenu, COO, site), que la séance lui remet.
+- ⚠️ **À la descente de la file, ne pas confondre « non vérifié » et « vérifié, preuve perdue »** : ce ne sont pas les mêmes faits (cas de la seringue, 29/11). Dans le doute, demander ce qui a été fait.
 
 ## Ce qui ne se fait pas
 
