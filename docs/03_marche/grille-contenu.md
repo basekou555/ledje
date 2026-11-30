@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-11-19
+maj: 2026-11-29
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11."
 ---
@@ -363,3 +363,35 @@ Pas les vues. Deux signaux comptent à ce stade : **un restaurateur démarché a
 
 📌 **Réponse de Basekou : le système de création de contenu va être refait de A à Z par Richard Sinama** — c'est là que se traite la question de la cible soulevée à l'audit du 17/11. ⛔ **Zone sensible, inchangée : la cible et le positionnement ne bougent que sur décision explicite de Basekou** ; les pistes évoquées à l'audit (mères, enfants, sport durable) **restent non adoptées**. ⏳ Prochain point : la visio du 25/11 à 10h.
 
+## 🔑 2026-11-19 — LE COMPTE META FOR DEVELOPERS EXISTE `[repris de la page ÉTAT, 20/11]`
+
+*(Descendu de la page ÉTAT le 20/11 avant son nettoyage : ces faits n'étaient écrits que là. Sources d'origine : digests de la routine des 18-20/11 et déclarations de Basekou.)*
+
+✅ **Compte Meta for Developers créé le 19/11** *(mail de bienvenue à 18h41)*. ⏳ **Restent l'app et le jeton Instagram** — reportés à plus tard par Basekou le 20/11. Rappel : c'est la seule voie automatisable pour lire les chiffres Instagram (une séance cloud ne peut pas ouvrir Claude Chrome).
+
+## 🎯 2026-11-23 — POUR LE POINT DU 25/11 AVEC RICHARD : LA CIBLE ACTUELLE EST LE CADRE
+
+*(Décidé par Basekou en séance Claude Code le 23/11, sujet 14 du digest, option a.)* `[figé 23/11]`
+
+✅ **Basekou arrive au point du 25/11 à 10h avec la cible actuelle, et Richard la respecte** en refaisant le système de contenu. Les pistes évoquées à l'audit du 17/11 (mères, enfants, sport durable) **restent non retenues.** ⛔ Zone sensible : cible et positionnement ne bougent que sur décision explicite de Basekou.
+
+## 🚆 2026-11-24 — SÉJOUR À PARIS DU 3 AU 6/12 : LES BILLETS ATTENDENT LE FEU VERT D'ABOUBAKR
+
+*(Déclaré par Basekou le 24/11, en réponse au digest.)* Séjour de création de contenu à Paris du jeudi 3 au dimanche 6/12, avec Aboubakr (créateur). **Les billets se prennent dès qu'Aboubakr donne son accord.** `[figé 24/11]` Les vêtements pour le séjour se commandent avec Léa le 24/11 au soir. *(Le détail du séjour posé dans la file ÉTAT le 23/11 reste à descendre.)*
+
+### 🚆 Détail du séjour à Paris (3-6/12), descendu de la file ÉTAT le 24/11
+
+*(Posé le 23/11 vers 13h33 par la session COO, sur déclarations de Basekou.)* `[figé 23/11]`
+- **Logement** à Saint-Denis, en famille, à confirmer par Basekou.
+- **Création de contenu avec Aboubakr** (créateur, ≈ 80 000 abonnés) sur cette période ; **tournage probable avec Brian** (vidéaste, ami de Basekou). Basekou écrit lui-même à Aboubakr et à Brian.
+- **Transport choisi le 23/11 à 13h55, non réservé** : aller en Ouigo à 9h04 (Lyon Perrache → Marne-la-Vallée), retour en FlixBus le dimanche matin (Paris Bercy → Lyon Gerland). Réservation **dès le feu vert d'Aboubakr** (24/11).
+- ✅ **25/11 — Les billets sont pris pour l'aller ET le retour** *(Basekou, 25/11)*. Aller : Ouigo du 03/12, 09h04 Lyon Perrache → **11h20 Paris Aéroport Roissy-CDG 2** (réf. `EPTUGP`, lue dans Gmail le 24/11) — et non Marne-la-Vallée comme dans le choix du 23/11 ; de Roissy, le RER B va directement à Saint-Denis. Retour : Paris Bercy → Lyon Gerland le 06/12 (à l'agenda).
+- 📅 **Aucun événement prévu pendant le séjour pour l'instant, mais c'est possible** *(Basekou, 25/11)*.
+- 📝 **Brief de conformité d'Aboubakr : confié à la session Com** (prompt remis le 25/11), à écrire avant le tournage du 3/12, selon la règle du 09/11 : la conformité d'un créateur se tranche avant son tournage.
+
+## 🎬 2026-11-25/27 — Point Richard et brief d'Aboubakr (descendus de la file ÉTAT le 29/11)
+
+- `[en discussion]` **Deux formats évoqués au point avec Richard du 25/11 (45 min)** : la série « Road to 1 million » face caméra, tirée du journal des décisions (≈ 80 %), et du contenu visuel d'acquisition (≈ 20 %). Rien n'est tranché. Le skill « Storyboard » de Richard est jugé trop lent et trop « cases à cocher ».
+- `[en discussion]` **Le brief de conformité d'Aboubakr est RÉDIGÉ par la session Com le 27/11, et il N'EST PAS VALIDÉ.** Brouillon : projet Claude, `claude/brief-conformite-aboubakr-2026-11-27.md`. Les questions ouvertes se traitent **en session Com**, avant le tournage du 3/12.
+- ⚠️ *Relevé par la session Com le 27/11 : le skill `marketing:brand-review` est dépassé sur deux points* — il admet « jusqu'à 4 fois moins de sucre » (interdit par `conformite.md` depuis le 21/09) et pose que Basekou n'apparaît jamais à l'image (contraire à l'exception des instructions du projet). Signalé, non corrigé ici.
+- 📉 **Rythme de publication : il n'est plus tenu ces dernières semaines** (Basekou, revue du 29/11 : « on ne poste plus du tout, voire pas assez »). La règle au dossier reste une publication par semaine. Reprise confiée à la session contenu.

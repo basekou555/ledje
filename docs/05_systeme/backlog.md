@@ -120,6 +120,23 @@ Basekou a retenu six actions le 20/11, tirées de ses vidéos enregistrées (tra
 
 **Apify, second passage le 20/11** : 60 commerces à Lyon (restaurants africains, épiceries fines, traiteurs halal), 53 gardés après tri, dans `Bureau\prospection-lyon-apify-2026-11-20.csv` (hors dépôt). À verser dans Notion si Basekou s'en sert. Une piste à noter : La Maison du Miel (Lyon 4), une boutique de miel.
 
+## 2026-11-24 — À regarder en profondeur avec Basekou : comment le SOT gère ce qui est remplacé
+
+*(Demandé par Basekou le 24/11 : « faudra qu'on regarde ce système en profondeur pour le SOT ».)* `[en discussion]`
+
+**Le constat qui l'a déclenché** : une conclusion d'octobre (« faire goûter d'emblée, non tranché ») restait au milieu de `canal-restaurant.md` sans renvoi vers la décision du 23/11 qui la remplace. Corrigé à la main le 24/11, mais rien ne garantit qu'il n'en reste pas d'autres.
+
+**Ce qu'il faudra regarder** :
+- **La taille des fiches** : `production-artisanale.md` (≈ 920 lignes), `canal-restaurant.md` (≈ 830), `eau-miellee-33cl.md` (≈ 500). Une fiche qui empile des comptes rendus datés devient un journal bis, et la règle de `workflow-maj.md` (R3, « une valeur nouvelle remplace l'ancienne ») n'y est appliquée qu'au cas par cas.
+- **Séparer l'état et l'histoire** : l'état courant en tête de fiche ; les comptes rendus datés archivés ou renvoyés au journal, comme pour la page ÉTAT le 20/11.
+- **Une marque standard pour ce qui est remplacé** (« remplacé le {date} par … »), et un moyen de retrouver les conclusions périmées sans relire 800 lignes.
+- ⚠️ `workflow-maj.md` est une fiche **protégée** : toute nouvelle règle s'y écrit seulement sur décision de Basekou.
+- ➕ **29/11 — la façon dont la file de la page ÉTAT est rédigée** : Basekou constate des erreurs d'interprétation à la descente (la seringue présentée comme « non vérifiée » alors qu'elle l'est, la preuve étant seulement perdue). Piste à étudier : qu'une ligne de file sépare toujours **ce qui a été fait ou vérifié** de **ce qui reste ouvert**, et dise **qui** l'a constaté.
+
+## 2026-11-25 — `[idée]` L'industrialisation, évoquée en visio
+
+*(Descendu de la file ÉTAT le 29/11.)* Pistes évoquées le 25/11 : un prêt d'honneur ou un investisseur spécialisé en alimentaire, et le passage à la **canette** (minimum de commande ≈ 5 000 à 10 000 unités) plutôt qu'à la bouteille (≈ 100 000). Rien n'est décidé. Montants : 💸 Comptabilité.
+
 ## 2026-11-29 — Veille relancée (10 nouvelles vidéos : 5 Instagram, 5 TikTok)
 
 Lu par la session depuis Chrome, comptes perso basek.diaby et basekou.ip, en lecture seule. Pistes à confirmer par Basekou avant d'en faire des tâches.

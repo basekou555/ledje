@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-11-20
+maj: 2026-11-30
 source: "SOT §1.4bis (archive 2026-07-24) — accord 2026-07-18 ; intel MMD 2026-07-24, corrigée en session 2026-07-26"
 resume: "Canal en test (O'Daba, via Ahmed Diaby) : 20-30 bouteilles offertes puis réappro autofinancé ; succès = réachat observé sur 1-2 mois. Prospection ouverte le 18/08 (carnet et script dans Notion) + leçons du marché, dont le rendement réel du premier tour d'appels (10 appels, 0 RDV). ✅ **27/09 : la dégustation débouche sur la PREMIÈRE COMMANDE — 10 bouteilles d'acacia, produites le 30/09 en ≈ 50 min, livraison prévue le jour même.** 🔴 **Elles inaugurent un scénario jamais testé : sortir du froid puis y RETOURNER** — ✅ **premier point d'observation obtenu le 06/10 sur les bouteilles reprises chez Sisters : à ≈ J+4, aucune dérive de goût ni d'odeur, mais observation ORGANOLEPTIQUE seule.** ✅ **CINQ RDV posés (30/09 → 08/10) : le blocage du premier tour était le RÉPONDEUR, pas le refus.** 🔴🔴 **07/10 — MAUYA : BON ACCUEIL, PAS DE VENTE, et le débrief porte le fait le plus lourd de la semaine.** ✅✅ **08/10 — LE CRITÈRE DE CIBLAGE EST ARRÊTÉ : les restaurants dont la CLIENTÈLE est musulmane** *(« il faut des restau où la cible, ce sont les musulmans »)*. 🎯 **Et ça EXPLIQUE Mauya au lieu de s'y heurter : clientèle ≈ 90 % blanche ⇒ il avait le LABEL et pas la CLIENTÈLE, donc il n'a jamais testé la thèse — c'est le LABEL qui a échoué comme prédicteur.** ⛔ **Remplace la priorité 1 « Africain » et le critère « halal / sans alcool ».** ✅ **Conformité : couvert par la ligne du 06/10 — le CIBLAGE peut être religieux, l'ARGUMENT non.** 🔴 **Difficulté réelle : un label se lit en ligne, une clientèle ne se lit pas — comment trier le carnet reste À DÉFINIR.** ⛔⛔ **08/10 — CHEZ MAGIE ANNULÉ par la gérante : la série des 5 RDV se clôt sur QUATRE tenus, UN annulé, ZÉRO VENTE — le seul ÉCOULEMENT en commerce reste O'Daba, obtenu AVANT la série.** ⛔⛔ **CORRECTION DU 2026-10-12 : AUCUN PROFESSIONNEL N'A JAMAIS PAYÉ LÉDJÉ** — O'Daba doit ses 10 bouteilles, H7 ses 30, **et ni l'un ni l'autre n'a payé** *(⛔ périmé le 18/11 : **O'Daba a PAYÉ** — H7 reste impayé)* *(prix convenus dans la page comptabilité)*. 🎯 **Écoulement et paiement sont deux choses : le dépôt écrivait « seul canal payant » pour un canal qui n'a rien payé.** 🆕🆕 **CONCURRENT IDENTIFIÉ : MAJIYA** *(Bénin, corossol/goyave, verre 33 cl, dans Mauya ET Le Goût de Ça, 40-50 bouteilles/jour déclaratif)* — **ses deux arguments de vente sont exactement les deux termes de l'objection du 06/10 : africanité et saveur.** 💰💰 **Deux étages de prix dans sa carte : MAJIYA acheté 3 € revendu 5 €, son bissap acheté 1 € revendu 3 €** ⇒ **à 1 €, Lédjé est rangé dans l'étage du bissap** *(`../02_produit/prix.md`)*. 🎯 **Basekou amende sa propre thèse : « un bon produit n'a pas besoin d'un gros pitch »** ⇒ la théorie du frein-par-le-pitch est abandonnée par son auteur. 🔴 **Correction de comptage : 2 restaurateurs sur 3 demandent une saveur, pas 3 — O'Daba n'a jamais été débriefé et vend le produit en l'état.** ⚠️ **Mᵐᵉ Seri est repartie AVEC LES DEUX BOUTEILLES pour les faire goûter à son mari ⇒ le parc est amputé et Chez Magie est le 08/10 à 15h30.** ⚠️ Cinq dégustations à fournir, aucune production prévue. 🔴🔴 **06/10 — LE GOÛT DE ÇA : RDV TENU, NON ABOUTI — et ⚠️ **CORRIGÉ LE 08/10** : ce n'est PAS un refus « qui ne dit rien du produit ». **Ce qui l'a emporté : *« la boisson n'a rien d'africain dans la recette »*** — objection de PRODUIT non négociable, sur l'origine de la RECETTE et non sur celle de Basekou. 🆕 `[en discussion]` **thèse de ciblage halal / sans alcool, appuyée sur aucun comptage.** ⛔ **Le refus ne dit rien du GOÛT — il n'a pas goûté. Ancienne lecture** *(il n'a pas goûté, pas de prix, pas de frigo — « on n'a même pas parlé business, on n'a pas les mêmes visions »)* ⇒ **à ne PAS additionner aux six signaux saveur.** ✅ **Et l'énigme des trois noms est levée : *Arnaud* = prénom, *Chouab(e)* = nom de famille, DEUX DES TROIS N'EN FAISAIENT QU'UN** *(orthographe à confirmer ; *Krambé* reste inexpliqué)*. 🔴 **DEUXIÈME REFUS DE GOÛTER EN QUATRE JOURS : 2 RDV sur 3 cette semaine sans aucune dégustation — le cas « non anticipé » du 02/10 devient un patron à surveiller.** 🆕 Doriane (food truck, via Jules) — 1ʳᵉ recommandation entrante. 🎯🎯 **02/10 : PREMIÈRES VENTES AU CONSOMMATEUR chez O'Daba — 5/10 à 3,50 €, ≈ 2/jour, quatre clientes acheteuses interrogées. LE SUCRE NE LES GÊNE PAS ⇒ le signal sucre n'est pas universel.** ⚠️ **CORRECTION DU 06/10 : la sunna a été dite PAR BASEKOU, pas reconnue d'elles-mêmes** — ✅ **mais les questions de SAVEUR étaient PRÉ-PITCH, donc ces retours sont honnêtes et le contre-signal garde son poids ; et « saveur : POUR QUEL CANAL » est confirmé comme principe par Basekou.** 🆕 **Objection de FORMAT inédite : le 33 cl jugé trop grand, un SHOT de ≈ 25 mL imaginé.** ✅✅ **08/10 — LES 10 BOUTEILLES D'O'DABA SONT ENTIÈREMENT ÉCOULÉES (fin de stock le 07/10) : PREMIER LOT DU PROJET VENDU EN ENTIER, ~7 jours, ≈ 1,4/jour — mais le rythme a ÉTÉ DIVISÉ PAR DEUX en cours de route (≈ 2,5/j puis ≈ 1/j).** 🔴 **Le réassort cesse d'être une hypothèse et la matière n'y est pas : ≈ 287 g d'acacia nécessaires pour ≈ 200-300 g estimés, Joan non appelé.** 🎯 **L'appel prévu change d'objet : savoir s'il REPREND, pas combien il reste.** · 🔴 **08/10 : le passage du 07/10 n'a pas eu lieu — Basekou APPELLE au lieu de passer, 8ᵉ jour sans suivi et 2ᵉ report consécutif du geste. L'appel suffit pour demander le stock et le réachat, mais il ne permet PAS de regarder l'état de la DLC tamponnée.** ✅ **07/10 : le passage était confirmé** *(il n'y est pas allé hier soir ; 7ᵉ jour sans suivi, bouteilles restantes toujours inconnues)*. ✅ **07/10 : MAUYA servi DEPUIS LE PARC — la MÊME PAIRE part pour la 3ᵉ fois, et elle survit parce que PERSONNE N'A BU ; elle est OUVERTE depuis le 06/10, soit ≈ 30 h. Il ne reste qu'une dégustation après : Chez Magie 08/10.** ✅ **06/10 : Basekou passait sur place chez O'Daba, aujourd'hui ou demain** *(contact en déplacement, donc passage plutôt qu'appel)* — **au rythme constaté les 5 dernières bouteilles sont écoulées, et c'est la fenêtre où le réachat s'observe.** 🔴🔴 **MAIS LE RÉASSORT N'EST PAS COUVERT EN MATIÈRE : 10 bouteilles d'acacia demandent ≈ 287 g pour un stock corrigé à ≈ 200-300 g, et O'Daba n'a jamais reçu que de l'acacia** ⇒ **appeler Joan devient la condition du réassort.** 🔴 **Et la DLC tamponnée de ces bouteilles s'efface** *(`../04_operations/production-artisanale.md`)* — **à regarder sur place.**
 ---
@@ -439,6 +439,8 @@ Le **carnet de prospection**, le **script d'appel** complet et le suivi des appe
 
 📌 **CE QUE ÇA OUVRE pour les deux RDV restants** *(Mauya 07/10, Chez Magie 08/10)* **: si le prospect ne goûte pas, le rendez-vous ne produit ni signal produit ni décision — seulement du temps passé. ⛔ Rien n'est tranché ici : faire goûter d'emblée plutôt que de présenter d'abord est un changement de méthode, et il appartient à Basekou.**
 
+➡️ **Tranché le 23/11 par Basekou — remplace la question ouverte ci-dessus :** faire goûter d'emblée **n'est pas l'argument le plus fort** ; la finalité de la prospection est de **créer une relation et trouver des partenaires** (voir la section du 23/11, « Prospection des épiceries »). *Le constat d'octobre reste vrai — deux rendez-vous sur trois sans dégustation — ; c'est la conclusion de méthode qui est remplacée.*
+
 #### 📹 Des vidéos existent
 
 **Basekou a filmé : *« j'ai des vidéos avec le chef Arnaud »*.** ⚠️ **Rien n'est décidé de leur usage, et la réserve de périmètre sur les clips publics reste entière** *(`grille-contenu.md`)*. 📌 **Un rendez-vous qui n'aboutit pas, filmé, demande un arbitrage avant toute diffusion — il y a une personne identifiable dedans.**
@@ -780,3 +782,72 @@ Ce que le terrain apprend sur la catégorie et sur les acheteurs — à alimente
 *(Déclaré par Basekou le 20/11.)*
 
 ✅ **Malgré le refus du siège pour le dépôt, Amine prend 12 bouteilles de la production du 19/11, payantes** *(prix de cession : 💸 Comptabilité, règle des montants du 12/11)*. ⚠️ **Une ligne, sans la rejouer** : le prix est sous la fourchette de prix public négocié de 2-3 € écrite à la ligne B2B. 📌 Statut exact (achat du restaurant ou achat personnel) : non précisé. ⏳ Encaissement à constater.
+
+## 🥕 2026-11-20 — CAROT : RENDEZ-VOUS LE MARDI 24/11 À 11h · FRANCESCO : INVITATION ACCEPTÉE
+
+*(Déclaré par Basekou le 20/11 en séance Claude Code, en réponse au digest du jour.)*
+
+✅ **Carot devient un rendez-vous daté : mardi 24/11, 11h-12h, avec Marion Coullet** *(créé par Basekou le 19/11 à 17h46 ; le DM LinkedIn du 10/11 a abouti)*. **La bouteille prévue pour Marion fait partie du lot du 19/11.** ⏳ **Le rendez-vous est à préparer** (ce qu'on lui montre, ce qu'on lui demande) — en session COO.
+✅ **Francesco, 27/11 à 10h30 : l'invitation est acceptée depuis la boîte ledje.fr** (« Oui » cliqué par Basekou).
+
+## 🛒 2026-11-23 — L'EFFORT COMMERCIAL PASSE AUX ÉPICERIES ; LES RESTAURANTS OUEST-AFRICAINS PASSENT EN INBOUND
+
+*(Décidé par Basekou en séance Claude Code le 23/11, en réponse au sujet 15 du digest.)* `[figé 23/11]`
+
+⛔ **Les trois rendez-vous d'octobre (Le Goût de Ça, Mauya, Chez Magie) : on ne relance personne.**
+🍲 **Restaurants ouest-africains : on attend l'inbound pour l'instant** — plus de prospection sortante vers eux.
+🛒 **Nouveau cycle de prospection : les épiceries « muslim friendly »**, c'est-à-dire qui ont une clientèle musulmane. **Les efforts commerciaux se concentrent sur elles.**
+- **Comment les reconnaître** *(critère de Basekou)* : **par les produits en rayon** — des produits **exotiques** ⇒ forte probabilité d'une clientèle musulmane ; des produits **halal** ⇒ idem.
+- **Ce qui reste à faire, et Basekou veut avancer dès le 23/11** : ① choisir comment identifier les épiceries à contacter ; ② préparer un script de prospection ; ③ lister et démarcher les établissements. **Confié à une session dédiée** (prompt donné à Basekou le 23/11).
+- 📌 **Stock déjà au dossier** (16/11) : Bel Air (Bel Air Camp, Villeurbanne) · l'épicerie de la mosquée de Vénissieux (visite envisagée le 27/11, `canal-mosquee.md`) · Bachut · l'épicerie « en bas de chez la dame » (ouverture du 07/11).
+⚠️ **Ce que cette décision remplace** : le conseil du 16/11 avait sorti les épiceries du périmètre jusqu'au 8/02 ; **Basekou les y remet le 23/11.** Le plafond B2B de 2 h par semaine et le signal d'arrêt B2B du 30/11 *(pensé pour Amine et Marion)* ne sont pas rediscutés ici.
+
+## 🛒 2026-11-23 — PROSPECTION DES ÉPICERIES : FINALITÉ, MÉTHODE, PREMIÈRE RECHERCHE
+
+*(Descendu de la file ÉTAT le 24/11 ; posé le 23/11 entre 11h55 et 13h20 par la session prospection (Cowork), sur décisions de Basekou.)*
+
+✅ **Les épiceries sont rouvertes** : *« pour l'instant, on rouvre, on fait un effort de plus sur les épiceries »*. `[figé 23/11]` ⚠️ La session a demandé si le plafond B2B de 2 h par semaine et le signal d'arrêt du 30/11 valent aussi pour elles : **question posée, sans réponse.**
+
+🎯 **La finalité de la prospection terrain** `[figé 23/11]` : **créer une vraie relation et trouver des partenaires commerciaux**, des personnes qui ont compris ce qu'on veut véhiculer et qui portent le produit au-delà de nous. ⚠️ **Correction de Basekou** : faire goûter tout de suite **n'est pas l'argument le plus fort** *(le prompt de prospection du 23/11 disait l'inverse ; c'est cette correction qui fait foi)*.
+
+🧭 **La méthode d'identification, validée** `[figé 23/11]` :
+- **La preuve vient des rayons, en trois niveaux** : A = vu sur place · B = photo datée · C = déclaratif.
+- Ensuite : le **froid**, les **petits producteurs** déjà en rayon, **qui décide**, le **potentiel de partenaire**.
+- **Un fait = une ligne**, avec sa source et sa date, dans le texte de la page Notion. Tri : **à visiter / à vérifier / écartée**.
+- **Zone** : Lyon fait partie des priorités, avec Vénissieux, Villeurbanne et Vaulx-en-Velin.
+- **Recherche large, puis 10 à 12 épiceries retenues pour la semaine.** Boucheries halal : plus tard. Grandes enseignes : dans la liste, non contactées pour l'instant.
+
+📒 **Première recherche** `[en discussion]` : **19 lignes ajoutées au carnet Notion** (catégorie 7, désormais **33 épiceries**). ⚠️ **Toutes au niveau C** : aucune photo de rayon lue, aucune visite. La sélection de 10 à 12 est proposée, **pas validée**.
+- **Bachut et l'épicerie « en bas de chez la dame » (ouverture du 07/11) sont la MÊME épicerie**, juste à côté de l'arrêt de tram. Nom et adresse non établis : deux candidates au carnet, Oriental Market et Tannourine.
+- **« Bel Air » n'est pas à Bel Air, et elle s'appelle « My Candy's »** (corrigé par Basekou le 24/11 ; remplace « nom proche de Candy Shop » du 23/11). Basekou a vu son compte Instagram. Lu en ligne le 24/11 par la session prospection : le site mycandys.fr est en maintenance, et la société MY CANDYS LYON a été radiée le 09/09/2026 ⇒ **aucune boutique physique active établie** ; l'adresse est à donner par Basekou.
+
+🗣️ **Ce qu'on dit du produit est à retravailler** `[en discussion]` (la réponse à « c'est quoi votre produit »), en cours dans la session prospection. Des bouteilles peuvent servir aux tests en épicerie, et la production s'adapte. ⚠️ Le même sujet est aussi travaillé par la session Com (« comment parler du projet et de nous ») : chevauchement signalé.
+
+🧊 **Ce qu'on dit au gérant sur la conservation** `[figé 23/11]` : au frigo, pas plus de 24 h hors du froid, **la date limite est écrite sur chaque bouteille**. Aucune durée n'est annoncée (`../02_produit/eau-miellee-33cl.md`).
+
+## 📞 2026-11-24 — UNE SÉANCE COMMERCIALE PAR SEMAINE, LE MARDI APRÈS-MIDI
+
+*(Descendu de la file ÉTAT le 25/11 ; posé le 24/11 à 12h44 par la session COO, sur décision de Basekou.)* `[figé 24/11]`
+
+✅ **Au moins une séance d'appels ou de rendez-vous commerciaux par semaine, à l'initiative de Basekou ; l'inbound ne compte pas.** Créneau : **le mardi de 14h à 16h**, récurrent à l'agenda depuis le 24/11.
+- **Format de découverte** : par thèmes, avec la liste des informations à obtenir, à cocher ; questions factuelles et incisives.
+- ⏳ La première séance (24/11, épiceries puis restaurants du Moyen-Orient et du Maghreb, d'après le rappel d'agenda) n'a encore aucun résultat écrit.
+
+## 🛒 2026-11-27 — RIZE MARKET : PREMIÈRE VENTE EN ÉPICERIE, TROIS MAGASINS, 40 BOUTEILLES
+
+*(Déclaré par Basekou le 27/11 au matin, pendant les livraisons ; adresses et noms tirés de ses événements d'agenda du 26/11. Basekou : « c'est pas encore bien clair ».)*
+
+✅ **Livré** `[figé 27/11]` :
+- **26/11** — 20 bouteilles au magasin de **Vaulx-en-Velin** (contact : Mikhail, responsable du magasin) ;
+- **27/11 au matin** — 12 bouteilles à **Saint-Priest** (22 rue Aristide Briand, Ibrahim) et 10 à **Vénissieux** (13 rue Gambetta, nom de la responsable à demander).
+
+🧪 **Le cadre, tel que dit le 27/11** `[en discussion]` : un **test avec le nombre de bouteilles qu'ils ont pris**, à **prix fixe** (montant : 💸 Comptabilité, section ⑭), **sur facture** — un achat, pas un dépôt. **Pour l'instant, 3 magasins sur 4 contactés.** Durée du test, prix en rayon et suite pour les autres points de vente : non établis.
+📅 **Point d'étape le mercredi 2/12 à 10h** avec Mikhail, à Vaulx : ventes, retours clients, place au froid, prix en rayon, réassort avant Paris (3-6/12), qui décide pour les autres magasins.
+⚠️ **Points ouverts** : la date de production de ces bouteilles n'est pas au dossier (date limite écrite : 09/12) ; la date limite (2 semaines) tombe avant la fin d'un test long ; la facture doit partir (précédent H7, impayé faute de facture).
+- ✅ **Précisé par Basekou le 27/11** `[figé 27/11]` : **finalement 40 bouteilles au total, et non 42** : **20 à Vaulx-en-Velin, 10 à Saint-Priest, 10 à Vénissieux** (précisé par Basekou le 27/11). Les **40 bouteilles** portent les **nouvelles étiquettes**, avec la **date limite du 09/12/2026** écrite dessus. **Tour des trois magasins le mardi 1/12 ou le mercredi 2/12**, avant le départ à Paris. **Facture faite si le magasin la demande ; paiement en liquide.**
+  ⚠️ *Signalé une fois : entre professionnels, la facture est en principe obligatoire, même payée en liquide, et c'est ce qui a manqué pour H7. L'encaissement en liquide se note en 💸 Comptabilité. Décision de Basekou consignée telle quelle.*
+
+- 📍 *(Descendu de la file ÉTAT le 29/11.)* Magasin de Vaulx-en-Velin : **61 route de Genas**. Rize Market compterait **10 points de vente** et ≈ 14 000 abonnés `[en discussion]` *(dit par Basekou à un tiers le 25/11, non confirmé par l'enseigne)*.
+
+- 📅 *(Descendu de la file ÉTAT le 30/11, relevé par la routine.)* **Le point d'étape H7 avec Francesco est déplacé au mardi 1/12, 16h-16h30** : invitation mise à jour reçue sur `basekou@ledje.fr` le 27/11 vers 9h ⇒ **le rendez-vous du vendredi 27/11 à 10h30 n'a pas eu lieu**. ⏳ Acceptation de la nouvelle date non constatée ; elle n'est pas à l'agenda Google. Le créneau suit la séance commerciale du mardi.
+- 🛒 **Rize Market, Saint-Priest : 10 bouteilles** (déclaré par Basekou le 27/11 : « 10 et 10 »). La remise de Vénissieux est aussi attestée par un reçu de course du 27/11 (arrivée 13 rue Gambetta vers 10h45) ; Saint-Priest ne l'est que par la déclaration de Basekou.
