@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: systeme
-maj: 2026-11-20
+maj: 2026-11-30
 source: "SOT Partie 11 (archive 2026-07-24) — annotations d'état 24/07"
 resume: "Les pistes ouvertes et actions en attente. ⚠️ Nettoyé le 2026-08-24 : deux items reposaient sur des décisions annulées (retour designeuse, éviction des formats sensoriels) — supprimés avec leur motif. Items 19 et 20 ajoutés le 2026-08-31 : reprendre le site sur le fond (grief non encore dicté) et le rendre mesurable (l'instrumentation ne dit ni la source, ni les pages, ni la durée). ⚠️ Item 19 : le site a été mis « en construction » le 2026-09-03 (PR #65, hors séance) avant que le grief soit écrit ; le **grief est dicté depuis le 07/09** et le site devient une **VITRINE** ; 🔕 **dépriorisé le 08/09 sur consigne de Basekou — l'item reste ouvert mais sort des relances, c'est lui qui le rouvrira.**"
 ---
@@ -119,3 +119,22 @@ Basekou a retenu six actions le 20/11, tirées de ses vidéos enregistrées (tra
 **marketingskills (Corey Haines, MIT, 53 skills en anglais, pensés pour le logiciel)** : la moitié fait doublon avec les plugins installés. Cinq apportent du neuf : `offers`, `cro`, `public-relations`, `referrals`, `pricing`. À installer un par un, pas le pack entier. ✅ **Installés le 20/11 au soir** sur demande de Basekou (`outils.md`).
 
 **Apify, second passage le 20/11** : 60 commerces à Lyon (restaurants africains, épiceries fines, traiteurs halal), 53 gardés après tri, dans `Bureau\prospection-lyon-apify-2026-11-20.csv` (hors dépôt). À verser dans Notion si Basekou s'en sert. Une piste à noter : La Maison du Miel (Lyon 4), une boutique de miel.
+
+## 2026-11-29 — Veille relancée (10 nouvelles vidéos : 5 Instagram, 5 TikTok)
+
+Lu par la session depuis Chrome, comptes perso basek.diaby et basekou.ip, en lecture seule. Pistes à confirmer par Basekou avant d'en faire des tâches.
+
+**Contenu** :
+- Partir d'un sujet large qui parle à tout le monde, puis resserrer jusqu'à lédjé (evann.chatraix, « contenu d'attention »). ⚠️ Le « problème » de départ ne touche jamais au corps ni à la santé.
+- Garder la réponse pour la fin de la vidéo (lucureau) : sert le dilemme des épisodes 0 → 1M.
+- Sur la boisson au miel, presque rien n'a encore été promis : une promesse simple suffit (clement.sao, d'après *Breakthrough Advertising*). Ses exemples (sommeil, ventre) sont des envies liées au corps, interdites ici ; les envies permises : le goût, le frais, le fait main, la tradition.
+
+**Prospection** : écrire un script d'appel pour les commerces de la liste Apify du 20/11, d'après alexisentreprend : présentation en 30 secondes, créneau proposé par une question fermée (« demain 15 h ? »), et pour chaque objection, admettre, citer un autre client, redemander (méthode d'Alex Hormozi). ⚠️ Écarter ses ruses (faire croire qu'on connaît le patron, ton sec avec la personne qui décroche) : les commerces de quartier se parlent. À relier à `../03_marche/relance-negociation-mail.md`.
+
+**Montage** : transitions en mouvement plutôt que des coupes sèches (glissement, vitesse lente puis rapide, léger flou), faisable dans CapCut avec images clés et courbes de vitesse (yass.views). À tester sur une ouverture d'épisode, sans en abuser. Galerie gratuite d'effets vidéo expliqués, citée par yann.hmd (nom prononcé « icandi », probablement Eyecannndy : à vérifier).
+
+**Site** : règle des coins arrondis, arrondi extérieur = arrondi intérieur + marge (matteocourquin). Petite finition pour la prochaine session site.
+
+**Outils** : Open Higgsfield (johan.agentic) désigne plusieurs projets communautaires, aucun officiel ; le plus cité (Anil-matcha/Open-Higgsfield-AI, MIT) fait tourner les modèles avec des clés API payantes. Rejoint la piste « générateur vidéo après Higgsfield » ; licence à vérifier avant tout usage.
+
+**Écarté** : outils d'animation en code (azagel_off, déjà tranché : Remotion ou CapCut) ; rangement des rushes (aston_4boys, déjà couvert par les outils de dérushage) ; anciens favoris TikTok (rap, 2022-2025, hors sujet).
