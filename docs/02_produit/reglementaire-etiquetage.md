@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: produit
-maj: 2026-11-16
+maj: 2026-12-01
 source: "SOT §4.4 partie étiquetage (archive 2026-07-24) + contenu légal 33cl figé 2026-07-24 (page relais) ; deux mentions résiduelles nettoyées en session le 2026-08-27 (QUID « de France », règle logo v2 caduque)"
 resume: "Étiquetage INCO de la boisson pré-mélangée, mentions obligatoires, allègements possibles ; contenu légal 33cl figé — dénomination, QUID, « sans arôme artificiel » (détail : eau-miellee-33cl.md)."
 ---
@@ -210,4 +210,4 @@ Le contenu légal de l'étiquette de la bouteille 33cl est figé — **dénomina
 ➔ **Règle : une question sans réponse ne prouve rien sur le terrain. Elle prouve seulement qu'on n'a pas la réponse.** 📌 **Même famille que le 16/11 — « un fait neuf se lit d'abord seul » — et que les 231 bouteilles, bloquant n° 1 pendant six jours alors qu'elles étaient en main.**
 
 📌 **Reste ouvert, et c'est tout ce qui reste : la « mention de TRI du PET » que la page ÉTAT porte comme à faire sur la page 1. ⚠️ À vérifier à la réception du 23/11 contre ce que Basekou déclare avoir posé — c'est peut-être le même élément, nommé autrement.**
-
+- ✅ **1/12 — Fenêtre en vernis mat : le feutre tient** (Basekou, constaté sur le lot livré chez Rize Market, nouvelles étiquettes Vistaprint).
