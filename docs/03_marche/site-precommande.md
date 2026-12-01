@@ -3,7 +3,7 @@ statut: en_cours
 domaine: marche
 maj: 2026-12-01
 source: "SOT §5.0, 5.5, 5.9 (archive 2026-07-24) — refonte décidée 2026-07-10"
-resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé."
+resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé. ➕ 01/12 : e-commerce, question ouverte [idée] le 30/11, rien de tranché."
 ---
 
 # Site — conversion & précommande
@@ -100,3 +100,7 @@ Ordre en prod : **Hero** (vidéo plein écran ; voile + texte en fondu à ~5 s) 
 - ⚠️ **Limite de l'instrument** : le 29/11 à 01h00, trois pages ouvertes en 9 secondes depuis Google (`/prestations`, `/offrir`, `/commander`) portent **trois identifiants de visite différents**. ⇒ L'identifiant recoud une navigation dans un onglet, **pas plusieurs onglets** : un parcours en plusieurs onglets compte comme plusieurs visites. Cause non tranchée (trois onglets, ou une récupération automatique).
 - ⚠️ Le double `page_view` à la microseconde est confirmé sur une troisième date (29/11). Non corrigé. `commandes` reste à 8.
 - ⏳ **1/12 — `?moi=1` n'a été ouvert sur aucun autre appareil** (Basekou). Les lignes à `interne is false` peuvent donc encore venir de ses appareils.
+
+### 📥 Descendu de la file ÉTAT le 01/12 (recopié tel quel, règle du 30/11)
+
+- *(File ÉTAT, session Produit 30/11, 18h40)* `[idée]` 🛒 **E-COMMERCE : QUESTION OUVERTE PAR BASEKOU LE 30/11, 18h35** (« comment je pourrais faire de l'ecom avec ce produit ? »). Rappels posés en séance, rien de tranché : la décision du **10/07** (`site-precommande.md`) dit **bouteille non vendue en ligne** (fermentation, poids, chaîne du froid) et **cristal de miel = produit d'expédition** ; `/commander` existe pourtant pour la bouteille depuis le 21/10, sur Lyon. ⚠️ La limite « moins de 80 km » de `demarches-admin.md` venait du régime de dérogation, que la DDPP 69 a déclaré sans objet le 28/10 ⇒ **frein réglementaire probablement levé, non vérifié** ; le frein restant est la DLC courte et le froid. Pistes exposées : e-com local à Lyon · expédition nationale après stabilisation à froid (phase industrielle) · expédier un produit sec (cristal, ou l'assemblage de miel à diluer).
