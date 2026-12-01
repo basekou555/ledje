@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: operations
-maj: 2026-11-23
+maj: 2026-11-30
 source: "SOT §4.4, §2.1 (archive 2026-07-24) + décisions 2026-07-20/21 (page relais : HACCP, CERFA, email pro) ; mention « étiquetage/DDM » corrigée en « étiquetage/DLC » le 2026-09-03 ; mail des 3 questions envoyé à la DDPP 69 le 2026-09-08 (texte lu en séance)"
 resume: "Le réglementaire à boucler avant la première vente. 🔴 **URSSAF — LE POINT DÉCLARÉ CLOS LE 24/09 EST ROUVERT : relance du 07/10 sur une dette de cotisations, avec mention d'actions de recouvrement ; déclarer n'est pas payer.** Aucune décision prise, aucun montant au dépôt. ✅✅ **AGRÉMENT : LE SUJET EST FERMÉ LE 28/10 PAR LA DDPP 69 ELLE-MÊME — ni agrément ni dérogation pour un produit à base de miel, la déclaration d'activité du 14/08 suffit.** Son courrier 2026-8172 du 01/10, qui disait l'inverse, est une **erreur retirée par son auteur** ; la DDPP 56 avait raison depuis le 18/07. ⛔ **Il n'y a RIEN à déposer : le CERFA 13982 ne concerne pas ce produit.** ⚠️ **Ça ne ferme ni le PMS, ni l'étiquetage, ni la DLC, ni l'article 13 INCO, ni la traçabilité par lot.** · **GBPH apicole ÉCARTÉ**, orientation vers le GBPH JUS DE FRUITS — lu en entier le 09/10, **inapplicable à notre pH**. 🧾 **CFE / IFER : avis 2026 disponibles, adhésion au prélèvement jusqu'au 30/11, paiement au 15/12 — aucun montant au dépôt, il n'est lisible que dans l'espace professionnel.** + les trois adresses du dossier, le code APE 53.20Z à vérifier, et l'administratif marque (domaine, email pro Zoho, INPI différé)."
 ---
@@ -335,3 +335,5 @@ resume: "Le réglementaire à boucler avant la première vente. 🔴 **URSSAF �
 - **Piste recommandée** : une PA gratuite et simple (Tiime ou Indy) ; ou bien celle de la banque si le compte pro est déjà chez Qonto ou Shine. Avant de signer, vérifier le nom sur la liste officielle. ⏳ **Choix : Basekou.**
 - ✅ **23/11 — Choix de Basekou : INDY**, sauf s'il devenait pertinent de passer le compte pro chez Qonto. Avis de la séance, même jour : **ce n'est pas pertinent maintenant**. La réception chez Qonto est gratuite même sans compte, le compte pro chez eux est payant, et rien dans le volume actuel ne le justifie. Le compte pro reste chez **Trade Republic**. ⏳ **Prochain geste (Basekou)** : vérifier qu'Indy figure sur la liste officielle des plateformes agréées, s'y inscrire, puis contrôler l'inscription à l'annuaire et en garder une trace.
 - ✅ **23/11 — Basekou a vérifié qu'Indy figure sur la liste officielle des plateformes agréées.** 📅 **L'inscription se fera le vendredi 27/11** : activer la réception, contrôler l'annuaire, garder une capture (noté dans la revue de semaine).
+
+- ⏳ **30/11 — Inscription chez Indy et adhésion à l'éco-organisme : pas faites le 27/11.** On en reparle en fin de semaine, si le temps le permet (Basekou).
