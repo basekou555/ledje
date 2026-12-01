@@ -75,6 +75,10 @@ Pour chaque fait trouvé à l'étape 1 qui n'est pas encore dans une fiche :
 5. Séparer ce qui est constaté de ce qui est déclaré par Basekou.
 6. Un commit par fiche, message clair.
 
+**Une ligne déposée par une autre session** (file, bloc de passation) **se recopie telle quelle**,
+avec son niveau : elle ne se réécrit pas (règle du 30/11, `ledje-passation`). Si elle paraît
+fausse ou floue, la signaler à Basekou.
+
 | Le fait est… | Il va… |
 |---|---|
 | Une décision | Dans `decisions-log.md` : une ligne ajoutée, jamais de réécriture |
