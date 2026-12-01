@@ -930,3 +930,4 @@ Paroi très souple *(les deux bouteilles restantes au frigo aussi)*, **qui se re
 
 - 🍾 **Lot livré chez Rize Market** *(déclaré par Basekou le 30/11)* : **42 bouteilles produites, 40 livrées, 2 oubliées au frigo** (elles y sont toujours). Nouvelles étiquettes, date limite écrite **09/12/2026**. ⏳ Jour de mise en bouteille et tenue du feutre sur la zone vernis mat : non précisés.
 - 🍾 **1/12 — Lot Rize Market, précisions de Basekou** : les bouteilles ont été *« préparées la veille pour le lendemain »* (livraisons du 26 et du 27/11 ; un tirage unique ou un par livraison : non précisé). ✅ **Le feutre tient sur la fenêtre en vernis mat** des nouvelles étiquettes.
+- 🍾 **1/12 — Lot Rize Market : UN SEUL TIRAGE** (Basekou), préparé la veille de la première livraison ⇒ **le 25/11**. Les 10 + 10 du 27/11 avaient donc deux jours. Date limite 09/12 = tirage + 14 jours.

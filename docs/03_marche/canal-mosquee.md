@@ -306,3 +306,4 @@ Identifier les volumes de consommation par mosquée → construire la courbe jus
 ⚠️ *Signalé une fois : les épiceries sont hors périmètre jusqu'au 8/02 (conseil du 16/11) ; l'épicerie de la mosquée de Vénissieux figure au stock de prospection du 16/11. La visite touche aussi le canal mosquée (stands du vendredi), qui, lui, est dans la fenêtre. C'est la décision de Basekou.*
 📌 Le même vendredi : Francesco 10h30-11h (`canal-restaurant.md`).
 - ✅ **1/12 — Basekou est allé voir la mosquée de Vénissieux** (visite envisagée le 27/11 ; date exacte et suites non précisées).
+- ↳ Précision du 1/12 : **Basekou y est allé pour prier ; rien de commercial n'en est ressorti.**
