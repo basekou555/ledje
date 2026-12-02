@@ -1,9 +1,9 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-01
+maj: 2026-12-02
 source: "SOT §5.0, 5.5, 5.9 (archive 2026-07-24) — refonte décidée 2026-07-10"
-resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé. ➕ 01/12 : e-commerce, question ouverte [idée] le 30/11, rien de tranché."
+resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé. ➕ 01/12 : e-commerce, question ouverte [idée] le 30/11, rien de tranché. ➕ 02/12 : cristal remis sur la table (idée) ; première arrivée LinkedIn ; /mentions-legales ; double page_view, 5ᵉ date."
 ---
 
 # Site — conversion & précommande
@@ -104,3 +104,8 @@ Ordre en prod : **Hero** (vidéo plein écran ; voile + texte en fondu à ~5 s) 
 ### 📥 Descendu de la file ÉTAT le 01/12 (recopié tel quel, règle du 30/11)
 
 - *(File ÉTAT, session Produit 30/11, 18h40)* `[idée]` 🛒 **E-COMMERCE : QUESTION OUVERTE PAR BASEKOU LE 30/11, 18h35** (« comment je pourrais faire de l'ecom avec ce produit ? »). Rappels posés en séance, rien de tranché : la décision du **10/07** (`site-precommande.md`) dit **bouteille non vendue en ligne** (fermentation, poids, chaîne du froid) et **cristal de miel = produit d'expédition** ; `/commander` existe pourtant pour la bouteille depuis le 21/10, sur Lyon. ⚠️ La limite « moins de 80 km » de `demarches-admin.md` venait du régime de dérogation, que la DDPP 69 a déclaré sans objet le 28/10 ⇒ **frein réglementaire probablement levé, non vérifié** ; le frein restant est la DLC courte et le froid. Pistes exposées : e-com local à Lyon · expédition nationale après stabilisation à froid (phase industrielle) · expédier un produit sec (cristal, ou l'assemblage de miel à diluer).
+
+### 📥 Descendu de la file ÉTAT le 02/12 (recopié tel quel, règle du 30/11)
+
+- *(File ÉTAT, complément de la session Produit, 01/12 17h45)* ➕ `[idée]` 🍬 **01/12, 17h35 : Basekou remet à voix haute le CRISTAL DE MIEL sur la table** (« ça fait longtemps qu'on ne s'est pas posé la question ») ; dernière ligne datée : report assumé du 08/11. Rien de rouvert formellement. ⚠️ **Mesuré le 01/12 : le code du site sur `main` (dossier `src/`) ne contient plus ni « cristal » ni « 2027 »** ; la ligne ÉTAT dit pourtant la précommande « publique » pour Ramadan 2027 ⇒ à vérifier sur le site en ligne, une absence dans le code ne prouve pas l'absence en ligne.
+- *(File ÉTAT, routine 02/12 07h10)* 🔗 `[figé]` **PREMIÈRE ARRIVÉE TRACÉE DEPUIS LINKEDIN, le 01/12 à 16h00** : `visit_id 4f5ac168`, `referrer = www.linkedin.com`, `interne is false`, accueil → scroll 50 → scroll 100 → sortie à 16h39 (≈ 38 min). **Vérifié sans borne de date : 4 événements LinkedIn dans toute la table, un seul `visit_id`.** ⚠️ Aucun `commander_view`, `commandes` reste à 8 ; et le dossier dit « LinkedIn : page créée, aucun post » ⇒ origine du clic non établie, `interne is false` ne veut pas dire « pas Basekou ». ➕ **01/12 19h30 : un `page_view` sur `/mentions-legales`**, sans referrer, `interne is false` — **seule ligne de cette page dans toute la table**. ➕ **Double `page_view` à la microseconde : CINQUIÈME DATE** (01/12 12h11:00, deux `visit_id` au même instant) ⇒ huit occurrences, non corrigé. Table à 1551 lignes, waitlist 14.
