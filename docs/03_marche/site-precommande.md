@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-02
+maj: 2026-12-03
 source: "SOT §5.0, 5.5, 5.9 (archive 2026-07-24) — refonte décidée 2026-07-10"
 resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé. ➕ 01/12 : e-commerce, question ouverte [idée] le 30/11, rien de tranché. ➕ 02/12 : cristal remis sur la table (idée) ; première arrivée LinkedIn ; /mentions-legales ; double page_view, 5ᵉ date."
 ---
@@ -109,3 +109,5 @@ Ordre en prod : **Hero** (vidéo plein écran ; voile + texte en fondu à ~5 s) 
 
 - *(File ÉTAT, complément de la session Produit, 01/12 17h45)* ➕ `[idée]` 🍬 **01/12, 17h35 : Basekou remet à voix haute le CRISTAL DE MIEL sur la table** (« ça fait longtemps qu'on ne s'est pas posé la question ») ; dernière ligne datée : report assumé du 08/11. Rien de rouvert formellement. ⚠️ **Mesuré le 01/12 : le code du site sur `main` (dossier `src/`) ne contient plus ni « cristal » ni « 2027 »** ; la ligne ÉTAT dit pourtant la précommande « publique » pour Ramadan 2027 ⇒ à vérifier sur le site en ligne, une absence dans le code ne prouve pas l'absence en ligne.
 - *(File ÉTAT, routine 02/12 07h10)* 🔗 `[figé]` **PREMIÈRE ARRIVÉE TRACÉE DEPUIS LINKEDIN, le 01/12 à 16h00** : `visit_id 4f5ac168`, `referrer = www.linkedin.com`, `interne is false`, accueil → scroll 50 → scroll 100 → sortie à 16h39 (≈ 38 min). **Vérifié sans borne de date : 4 événements LinkedIn dans toute la table, un seul `visit_id`.** ⚠️ Aucun `commander_view`, `commandes` reste à 8 ; et le dossier dit « LinkedIn : page créée, aucun post » ⇒ origine du clic non établie, `interne is false` ne veut pas dire « pas Basekou ». ➕ **01/12 19h30 : un `page_view` sur `/mentions-legales`**, sans referrer, `interne is false` — **seule ligne de cette page dans toute la table**. ➕ **Double `page_view` à la microseconde : CINQUIÈME DATE** (01/12 12h11:00, deux `visit_id` au même instant) ⇒ huit occurrences, non corrigé. Table à 1551 lignes, waitlist 14.
+- *(Digest de la routine du 03/12, la file étant pleine)* `[figé]` 🛒 **02/12 à 15h17 : une arrivée depuis Google est allée jusqu'à `/commander`** (`visit_id f44ec1bd`, `referrer = www.google.com`, `interne is false`, referrer conservé sur les 9 événements, ≈ 38 s). Vérifié sans borne de date : 5 `commander_view` à `interne is false` dans toute la table, dont 3 venus de Google (25/11, 29/11, 02/12). Aucune commande : `commandes` reste à 8.
+- *(Digest de la routine du 03/12)* `[figé]` 🎵 **03/12 à 06h56 : premier `abonnement_tiktok_click` de toute la table** (1 sur 1569, vérifié sans borne de date), `visit_id b0d5b5fa`, `referrer = www.google.com`, `interne is false` ⇒ origine non établie (`?moi=1` n'est pas ouvert sur les autres appareils de Basekou).
