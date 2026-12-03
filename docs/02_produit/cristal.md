@@ -1,9 +1,9 @@
 ---
 statut: en_cours
 domaine: produit
-maj: 2026-07-21
+maj: 2026-12-02
 source: "SOT §4.1, 4.2, 7.2bis (archive 2026-07-24) + appel Melli Ouest 2026-07-20/21 (page relais)"
-resume: "Le produit de lancement : cristal de miel (cristallisation dirigée), terminologie, points produit clés, ordre de préférence des formats, faisabilité ouverte."
+resume: "Le produit de lancement : cristal de miel (cristallisation dirigée), terminologie, points produit clés, ordre de préférence des formats, faisabilité ouverte. ➕ 02/12 : Basekou remet le cristal sur la table le 01/12 (idée, rien de rouvert)."
 ---
 
 # Cristal de miel — produit de lancement
@@ -44,3 +44,7 @@ resume: "Le produit de lancement : cristal de miel (cristallisation dirigée), t
 ## Renvois
 
 - Prix : `prix.md` · Étiquetage : `reglementaire-etiquetage.md` · Sourcing : `../04_operations/fournisseurs.md`
+
+### 📥 Descendu de la file ÉTAT le 02/12 (recopié tel quel, règle du 30/11)
+
+- *(File ÉTAT, complément de la session Produit, 01/12 17h45)* ➕ `[idée]` 🍬 **01/12, 17h35 : Basekou remet à voix haute le CRISTAL DE MIEL sur la table** (« ça fait longtemps qu'on ne s'est pas posé la question ») ; dernière ligne datée : report assumé du 08/11. Rien de rouvert formellement. ⚠️ **Mesuré le 01/12 : le code du site sur `main` (dossier `src/`) ne contient plus ni « cristal » ni « 2027 »** ; la ligne ÉTAT dit pourtant la précommande « publique » pour Ramadan 2027 ⇒ à vérifier sur le site en ligne, une absence dans le code ne prouve pas l'absence en ligne.
