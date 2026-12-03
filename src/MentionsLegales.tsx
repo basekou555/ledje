@@ -59,10 +59,23 @@ export const EDITEUR = {
   statut: 'Entrepreneur individuel',
   /** Numéro SIRET, 14 chiffres. */
   siret: '852 085 562 00019',
-  /** ⚠️ ADRESSE DU SIÈGE DÉCLARÉ, pas celle de la production.
-      Le Kbis la donne comme domicile ; la production, elle, est à Lyon.
-      C'est le siège qui fait foi pour des mentions légales. */
-  adresse: '51 rue de Kerguillette, 56100 Lorient',
+  /** ⚠️ ADRESSE LYONNAISE DE TRAVAIL, choisie par Basekou le 03/12
+      (« mets l'adresse de h7 plutôt ») À LA PLACE DU SIÈGE DÉCLARÉ.
+
+      📌 Motif : le siège du Kbis est son DOMICILE PERSONNEL, et il ne
+      voulait pas le publier. C'est son choix, et il est légitime.
+
+      ⚠️ CE QUE CE CHOIX NE FAIT PAS, ET IL FAUT LE SAVOIR : il ne change
+      PAS le siège déclaré. Le Kbis et l'avis SIRENE portent toujours
+      Lorient. Tant que le transfert n'est pas déclaré (ou une
+      domiciliation prise), le site et le registre ne disent pas la même
+      chose — c'est une démarche, pas une ligne de code.
+
+      ⚠️ Et cette adresse est celle d'un TIERS (H7, SAS 844 791 418) :
+      l'afficher suppose un droit de l'utiliser — hébergement,
+      domiciliation ou contrat. Basekou y a ses bureaux, cf. la facture
+      2026-002 du Drive, mais ça se vérifie. */
+  adresse: '70 quai Perrache, 69002 Lyon',
   /** Responsable de la publication, si différent du nom. */
   publication: '',
   /** Immatriculation au registre du commerce. */
@@ -89,7 +102,11 @@ export default function MentionsLegales() {
     ['Forme juridique', EDITEUR.statut],
     ['SIRET', EDITEUR.siret],
     ['RCS', EDITEUR.rcs],
-    ['Adresse du siège', EDITEUR.adresse],
+    /* ⚠️ « Adresse », et SURTOUT PAS « Adresse du siège » : depuis le
+       03/12 on publie l'adresse lyonnaise de travail, alors que le siège
+       déclaré reste Lorient. L'étiquette « siège » affirmerait donc une
+       FAUSSETÉ sur une page légale. */
+    ['Adresse', EDITEUR.adresse],
     ['Responsable de la publication', EDITEUR.publication],
   ].filter(([, v]) => v.trim() !== '')
 

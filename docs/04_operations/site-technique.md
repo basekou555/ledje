@@ -244,7 +244,11 @@ La migration **doit** précéder le code. Sinon ce n'est pas la nouveauté qui m
 
 ⛔ **CE QU'ON N'A PAS RECOPIÉ, ET C'EST VOLONTAIRE** : l'IBAN, le BIC et le téléphone personnel figurent dans le même document du Drive, mais **ne sont pas exigés** par des mentions légales. Une page publique ne porte que le nécessaire.
 
-🔴 **POINT LAISSÉ À BASEKOU, ET IL EST SENSIBLE : l'adresse publiée est celle du SIÈGE DÉCLARÉ — que le Kbis donne comme son DOMICILE PERSONNEL** *(51 rue de Kerguillette, 56100 Lorient)*. C'est elle qui fait foi en droit, et la production lyonnaise n'a pas ce statut. ⇒ **Publier son domicile est une conséquence réelle**, et la seule façon propre de l'éviter est une domiciliation d'entreprise. **Décision de Basekou, pas d'une session.**
+✅ **ADRESSE TRANCHÉE PAR BASEKOU LE 03/12 : c'est l'adresse lyonnaise de travail qui est publiée** *(70 quai Perrache, 69002 Lyon)*, **et non le siège déclaré**. 📌 **Motif : le siège du Kbis est son domicile personnel, et il ne voulait pas le publier.**
+
+⚠️ **CE QUE CE CHOIX NE FAIT PAS — à ne pas oublier : il ne change PAS le siège déclaré.** Le Kbis et l'avis SIRENE portent toujours **Lorient**. Tant qu'un transfert n'est pas déclaré, ou une domiciliation prise, **le site et le registre ne disent pas la même chose**. ⇒ **C'est une démarche administrative, pas une ligne de code** — à porter dans `demarches-admin.md` si on veut la fermer.
+
+⚠️ **Et cette adresse est celle d'un TIERS** *(H7, SAS 844 791 418)* : l'afficher suppose un **droit de l'utiliser** — hébergement, domiciliation ou contrat. Basekou y a ses bureaux *(facture 2026-002 du Drive)*, mais ça se vérifie.
 
 ### 🚪 Le clic d'achat de l'en-tête est tracé depuis le 2026-12-03
 
