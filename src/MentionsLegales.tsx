@@ -35,18 +35,38 @@ import { trackEvent } from './lib/supabase'
    ════════════════════════════════════════════════════════════════ */
 
 /* ⛔ NE RIEN INVENTER ICI. Chaque champ laissé vide disparaît de la page.
-   Les valeurs viennent de Basekou, pas d'une session. */
+
+   ✅ RENSEIGNÉ LE 2026-12-03, sur indication de Basekou (« tu as les infos
+   de l'entreprise dans le drive »), depuis DEUX SOURCES OFFICIELLES
+   CONCORDANTES du dossier Admin du Drive :
+     — extrait Kbis, Greffe de Lorient, à jour au 23/02/2023 ;
+     — avis de situation au répertoire SIRENE du 16/04/2026.
+   Le document « Identité de facturation — lédjé » du même dossier les
+   récapitule et tranche l'adresse à porter.
+
+   ⚠️ LA MENTION « EI » EST OBLIGATOIRE, ce n'est pas un style : depuis le
+   15/05/2022, l'article R. 526-27 du Code de commerce impose d'accoler
+   « EI » ou « Entrepreneur individuel » au nom. Ne pas la retirer.
+
+   ⛔ CE QU'ON N'A PAS RECOPIÉ, ET C'EST VOLONTAIRE : l'IBAN, le BIC et le
+   téléphone personnel figurent dans le même document du Drive mais ne sont
+   PAS exigés par les mentions légales. Une page publique ne porte que le
+   nécessaire. */
 export const EDITEUR = {
   /** Raison sociale ou nom de l'entrepreneur individuel. */
-  nom: '',
-  /** Forme juridique, ex. « entreprise individuelle ». */
-  statut: '',
+  nom: 'DIABY Basekou — EI',
+  /** Forme juridique. */
+  statut: 'Entrepreneur individuel',
   /** Numéro SIRET, 14 chiffres. */
-  siret: '',
-  /** Adresse du siège, sur une ligne. */
-  adresse: '',
+  siret: '852 085 562 00019',
+  /** ⚠️ ADRESSE DU SIÈGE DÉCLARÉ, pas celle de la production.
+      Le Kbis la donne comme domicile ; la production, elle, est à Lyon.
+      C'est le siège qui fait foi pour des mentions légales. */
+  adresse: '51 rue de Kerguillette, 56100 Lorient',
   /** Responsable de la publication, si différent du nom. */
   publication: '',
+  /** Immatriculation au registre du commerce. */
+  rcs: 'Lorient 852 085 562',
 }
 
 /** La page n'est complète — donc liable — que si l'éditeur est identifié. */
@@ -68,7 +88,8 @@ export default function MentionsLegales() {
     ['Dénomination', EDITEUR.nom],
     ['Forme juridique', EDITEUR.statut],
     ['SIRET', EDITEUR.siret],
-    ['Adresse', EDITEUR.adresse],
+    ['RCS', EDITEUR.rcs],
+    ['Adresse du siège', EDITEUR.adresse],
     ['Responsable de la publication', EDITEUR.publication],
   ].filter(([, v]) => v.trim() !== '')
 

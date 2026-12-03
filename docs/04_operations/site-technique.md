@@ -238,7 +238,13 @@ La migration **doit** précéder le code. Sinon ce n'est pas la nouveauté qui m
 
 ✅ **Garde-fou, repris du motif des réseaux dans `Chrome.tsx` : une ligne vide n'est pas rendue, et tant que `EDITEUR` est vide, AUCUN LIEN du site ne mène à cette page.** Elle reste atteignable par son URL — ce qui est déjà mieux que l'accueil servi à sa place — et elle est en `noindex`.
 
-📌 **Pour l'activer : remplir `EDITEUR` en haut de `src/MentionsLegales.tsx`.** Le lien du pied de page apparaît alors tout seul. Penser à retirer le `noindex` dans `scripts/pages.mjs`.
+✅ **COMPLÉTÉE LE MÊME JOUR**, sur indication de Basekou (« tu as les infos de l'entreprise dans le drive »), depuis **deux sources officielles concordantes** du dossier Admin du Drive : l'**extrait Kbis** (Greffe de Lorient, à jour au 23/02/2023) et l'**avis de situation SIRENE** (16/04/2026). Le garde-fou s'est ouvert tout seul : le lien du pied de page est apparu, le `noindex` a été retiré, la page est passée au sitemap (5 URL indexables au lieu de 4).
+
+⚠️ **LA MENTION « EI » EST OBLIGATOIRE, pas stylistique** : depuis le 15/05/2022, l'article R. 526-27 du Code de commerce impose d'accoler « EI » ou « Entrepreneur individuel » au nom. **Ne pas la retirer.**
+
+⛔ **CE QU'ON N'A PAS RECOPIÉ, ET C'EST VOLONTAIRE** : l'IBAN, le BIC et le téléphone personnel figurent dans le même document du Drive, mais **ne sont pas exigés** par des mentions légales. Une page publique ne porte que le nécessaire.
+
+🔴 **POINT LAISSÉ À BASEKOU, ET IL EST SENSIBLE : l'adresse publiée est celle du SIÈGE DÉCLARÉ — que le Kbis donne comme son DOMICILE PERSONNEL** *(51 rue de Kerguillette, 56100 Lorient)*. C'est elle qui fait foi en droit, et la production lyonnaise n'a pas ce statut. ⇒ **Publier son domicile est une conséquence réelle**, et la seule façon propre de l'éviter est une domiciliation d'entreprise. **Décision de Basekou, pas d'une session.**
 
 ### 🚪 Le clic d'achat de l'en-tête est tracé depuis le 2026-12-03
 
