@@ -1,9 +1,9 @@
 ---
 statut: figé
 domaine: adn
-maj: 2026-09-21
+maj: 2026-12-01
 source: "SOT §2.5, 2.5bis (archive 2026-07-24) + consignes Basekou session 2026-07-24"
-resume: "La grille autorisé/interdit (jamais d'effet sur le corps), l'allégation nutritionnelle comparative et ses conditions, les règles orales."
+resume: "La grille autorisé/interdit (jamais d'effet sur le corps), l'allégation nutritionnelle comparative et ses conditions (formule depuis le 01/12 : « jusqu'à deux fois moins de sucres qu'un soda classique »), les règles orales."
 ---
 
 # Règles de conformité (NE JAMAIS ENFREINDRE)
@@ -43,15 +43,17 @@ resume: "La grille autorisé/interdit (jamais d'effet sur le corps), l'allégati
 
 🔴 **Et le point qui interdit toute formulation plus ambitieuse : le règlement impose la comparaison à une GAMME de produits de la même catégorie, pas au plus sucré d'entre eux.** Un soda peu sucré titre ≈ 7,3 g/100 mL — **face à lui la réduction tombe à ≈ 3 %**. « Une boisson gazeuse classique » recouvre donc des produits contre lesquels l'allégation ne tient pas.
 
-### ✅ Formulation retenue (arbitrée par Basekou le 2026-09-21)
+### ✅ Formulation retenue (arbitrée par Basekou le 2026-11-30, écrite ici sur sa décision explicite du 2026-12-01)
 
-> **« Jusqu'à un tiers de sucres en moins qu'un soda classique »**
+> **« Jusqu'à deux fois moins de sucres qu'un soda classique »**
+
+*Calcul : étiquette actuelle, 5,3 g/100 mL, contre ≈ 10,6 g/100 mL pour un soda classique (session Com, 30/11 13h49). Elle remplace « jusqu'à un tiers de sucres en moins qu'un soda classique » (arbitrée le 2026-09-21), qui ne s'emploie plus.*
 
 ⚠️ **Le « jusqu'à » reste obligatoire, y compris à l'oral** — une dérive a été détectée en entretien le 12/07 *(« 4 fois moins sucrée » sans le « jusqu'à »)*.
 
 ⛔ **La formulation précédente — *« jusqu'à 4 fois moins de sucre »* — NE DOIT PLUS ÊTRE EMPLOYÉE**, ni à l'écrit ni à l'oral. Elle était fausse d'un facteur ≈ 2,7 sur la recette imprimée. ✅ **Elle n'a jamais été imprimée sur les étiquettes** *(vérifié par Basekou, étiquettes en main, le 21/09)* : la correction n'exige aucune réimpression et ne touche pas le lot en circulation. **Le risque résiduel est oral et rédactionnel.**
 
-**Conditions d'usage inchangées :** (1) comparer à une **catégorie générique** *(« un soda classique »)*, **jamais une marque nommée** — cohérent avec la ligne rouge de `combats.md`. (2) **Vérifier le chiffre sur le produit fini réel** avant toute publication — **toujours non rempli** : les 7,1 g/100 mL restent un calcul *(INCO art. 31.4 l'admet pour la déclaration nutritionnelle)*, pas une mesure de laboratoire sur la boisson.
+**Conditions d'usage inchangées :** (1) comparer à une **catégorie générique** *(« un soda classique »)*, **jamais une marque nommée** — cohérent avec la ligne rouge de `combats.md`. (2) **Vérifier le chiffre sur le produit fini réel** avant toute publication — **toujours non rempli** : les 5,3 g/100 mL de l'étiquette restent un calcul *(INCO art. 31.4 l'admet pour la déclaration nutritionnelle)*, pas une mesure de laboratoire sur la boisson.
 
 ## Terminologie verrouillée
 

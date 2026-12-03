@@ -1,9 +1,9 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-11-23
+maj: 2026-12-03
 source: "SOT §5.0, 5.5, 5.9 (archive 2026-07-24) — refonte décidée 2026-07-10"
-resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé."
+resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé. ➕ 01/12 : e-commerce, question ouverte [idée] le 30/11, rien de tranché. ➕ 02/12 : cristal remis sur la table (idée) ; première arrivée LinkedIn ; /mentions-legales ; double page_view, 5ᵉ date."
 ---
 
 # Site — conversion & précommande
@@ -78,3 +78,37 @@ Ordre en prod : **Hero** (vidéo plein écran ; voile + texte en fondu à ~5 s) 
 ⚠️ **Conséquence** : « zéro `commander_view` venu d'Instagram » n'est pas un constat de terrain, c'est **une colonne qui ne peut pas le voir**. L'énoncé de la #141 *« le trafic social n'atteint jamais la page de commande »* **n'est pas mesurable en l'état** — écart signalé, il se rouvre une fois la mesure réparée.
 📌 *Explication évidente écartée d'abord : ces trois arrivées `ig` du 20/11 au soir tombent le jour où Basekou était connecté à TikTok et Instagram depuis son PC ⇒ probablement un essai de son propre lien en bio. Attribuées à personne.*
 ➡️ **Travail confié à la session site** (brief donné à Basekou le 23/11) : garder la source tout au long de la visite, et poser l'instrumentation décidée le 16/11 (référent, chemin de page, identifiant de visite) pour distinguer le trafic de Basekou.
+
+## ✅ 2026-11-24 — LA MESURE EST RÉPARÉE ET EN LIGNE (#151)
+
+✅ **PR #151 fusionnée par Basekou le 24/11 à 09h19.** La source, le référent externe et un identifiant de visite sont lus **une fois à l'arrivée** et gardés pour toute la visite ; trois colonnes (`referrer`, `page_path`, `visit_id`) et un repère `interne` existent en base. ✅ **Vérifié en base sur l'aperçu le 23/11 à 13h41** (routine) : `utm_source=tk` conservé de `/` à `/commander`, même `visit_id`, `interne = true`.
+⏳ **Dernier geste humain** : ouvrir le site avec **`?moi=1` une fois sur chaque appareil de Basekou**, sinon son trafic reste mêlé à celui des visiteurs.
+⛔ **Piège de lecture** : `null` n'est pas `false`. Les ≈ 1 477 lignes d'avant le 23/11 restent indistinctes. Un comptage de vrais visiteurs s'écrit `where interne is false`.
+⛔ **L'énoncé de la #141, « le trafic social n'atteint jamais la page de commande », est RETIRÉ** : il ne pouvait pas être mesuré, et la ligne du 20/11 le contredit. La mesure redevient possible à partir du 24/11.
+⚠️ **Reste aveugle** : le clic vers `/commander` depuis l'en-tête n'est pas tracé (seul `hero_commander_click` existe). Non tranché.
+
+## 🔬 2026-11-25/26 — Deux visites externes ont atteint la page de commande (descendu de la file ÉTAT le 29/11)
+
+- **25/11 à 15h07 (Paris)** : une visite venue de Google, 18 événements, est allée de l'accueil aux prestations puis jusqu'à `/commander`.
+- **26/11 à 11h14 (Paris)** : une visite venue d'Instagram (`l.instagram.com`) est allée jusqu'à `/commander` en ≈ 74 s, puis vers `/prestations`. **C'est la seule vue de la page de commande venue d'Instagram de toute la base**, sur 325 événements `ig` depuis le 28/09 (vérifié sans borne de date).
+- **Aucune commande** : la table `commandes` reste à 8.
+- ⚠️ `interne = false` veut dire « appareil non marqué », pas « ce n'est pas Basekou ». ⚠️ Le double `page_view` à la microseconde (24 et 25/11) n'est pas corrigé. Les 5 événements `tk` sont tous de Basekou (`interne = true`).
+
+## 🔬 2026-11-29 — Première arrivée depuis Facebook, et une limite de la mesure (descendu de la file ÉTAT le 30/11)
+
+- **29/11 à 22h42** : une visite arrive depuis Facebook (`m.facebook.com`) et s'arrête à l'accueil. **C'est la seule ligne Facebook de toute la base** (vérifié sans borne de date par la routine).
+- ⚠️ **Limite de l'instrument** : le 29/11 à 01h00, trois pages ouvertes en 9 secondes depuis Google (`/prestations`, `/offrir`, `/commander`) portent **trois identifiants de visite différents**. ⇒ L'identifiant recoud une navigation dans un onglet, **pas plusieurs onglets** : un parcours en plusieurs onglets compte comme plusieurs visites. Cause non tranchée (trois onglets, ou une récupération automatique).
+- ⚠️ Le double `page_view` à la microseconde est confirmé sur une troisième date (29/11). Non corrigé. `commandes` reste à 8.
+- ⏳ **1/12 — `?moi=1` n'a été ouvert sur aucun autre appareil** (Basekou). Les lignes à `interne is false` peuvent donc encore venir de ses appareils.
+
+### 📥 Descendu de la file ÉTAT le 01/12 (recopié tel quel, règle du 30/11)
+
+- *(File ÉTAT, session Produit 30/11, 18h40)* `[idée]` 🛒 **E-COMMERCE : QUESTION OUVERTE PAR BASEKOU LE 30/11, 18h35** (« comment je pourrais faire de l'ecom avec ce produit ? »). Rappels posés en séance, rien de tranché : la décision du **10/07** (`site-precommande.md`) dit **bouteille non vendue en ligne** (fermentation, poids, chaîne du froid) et **cristal de miel = produit d'expédition** ; `/commander` existe pourtant pour la bouteille depuis le 21/10, sur Lyon. ⚠️ La limite « moins de 80 km » de `demarches-admin.md` venait du régime de dérogation, que la DDPP 69 a déclaré sans objet le 28/10 ⇒ **frein réglementaire probablement levé, non vérifié** ; le frein restant est la DLC courte et le froid. Pistes exposées : e-com local à Lyon · expédition nationale après stabilisation à froid (phase industrielle) · expédier un produit sec (cristal, ou l'assemblage de miel à diluer).
+
+### 📥 Descendu de la file ÉTAT le 02/12 (recopié tel quel, règle du 30/11)
+
+- *(File ÉTAT, complément de la session Produit, 01/12 17h45)* ➕ `[idée]` 🍬 **01/12, 17h35 : Basekou remet à voix haute le CRISTAL DE MIEL sur la table** (« ça fait longtemps qu'on ne s'est pas posé la question ») ; dernière ligne datée : report assumé du 08/11. Rien de rouvert formellement. ⚠️ **Mesuré le 01/12 : le code du site sur `main` (dossier `src/`) ne contient plus ni « cristal » ni « 2027 »** ; la ligne ÉTAT dit pourtant la précommande « publique » pour Ramadan 2027 ⇒ à vérifier sur le site en ligne, une absence dans le code ne prouve pas l'absence en ligne.
+- *(File ÉTAT, routine 02/12 07h10)* 🔗 `[figé]` **PREMIÈRE ARRIVÉE TRACÉE DEPUIS LINKEDIN, le 01/12 à 16h00** : `visit_id 4f5ac168`, `referrer = www.linkedin.com`, `interne is false`, accueil → scroll 50 → scroll 100 → sortie à 16h39 (≈ 38 min). **Vérifié sans borne de date : 4 événements LinkedIn dans toute la table, un seul `visit_id`.** ⚠️ Aucun `commander_view`, `commandes` reste à 8 ; et le dossier dit « LinkedIn : page créée, aucun post » ⇒ origine du clic non établie, `interne is false` ne veut pas dire « pas Basekou ». ➕ **01/12 19h30 : un `page_view` sur `/mentions-legales`**, sans referrer, `interne is false` — **seule ligne de cette page dans toute la table**. ➕ **Double `page_view` à la microseconde : CINQUIÈME DATE** (01/12 12h11:00, deux `visit_id` au même instant) ⇒ huit occurrences, non corrigé. Table à 1551 lignes, waitlist 14.
+- *(Digest de la routine du 03/12, la file étant pleine)* `[figé]` 🛒 **02/12 à 15h17 : une arrivée depuis Google est allée jusqu'à `/commander`** (`visit_id f44ec1bd`, `referrer = www.google.com`, `interne is false`, referrer conservé sur les 9 événements, ≈ 38 s). Vérifié sans borne de date : 5 `commander_view` à `interne is false` dans toute la table, dont 3 venus de Google (25/11, 29/11, 02/12). Aucune commande : `commandes` reste à 8.
+- *(Digest de la routine du 03/12)* `[figé]` 🎵 **03/12 à 06h56 : premier `abonnement_tiktok_click` de toute la table** (1 sur 1569, vérifié sans borne de date), `visit_id b0d5b5fa`, `referrer = www.google.com`, `interne is false` ⇒ origine non établie (`?moi=1` n'est pas ouvert sur les autres appareils de Basekou).
+- ✅ **03/12 — Le clic abonnement TikTok du 03/12 et l'arrivée LinkedIn du 01/12 : ce n'était pas Basekou** (déclaré le 03/12) ⇒ visites externes.
