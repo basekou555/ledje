@@ -228,6 +228,48 @@ La migration **doit** précéder le code. Sinon ce n'est pas la nouveauté qui m
 
 ✅ **Éprouvé au navigateur en 375 px, cycle complet** : visiteur → `?moi=1` → survit sans paramètre → survit sur `/commander` → `?moi=0` → redevenu visiteur. ⚠️ **Au moment où le repère se pose, un `page_exit` part encore à `false` : ce n'est pas un défaut, il appartient à la page qu'on quittait.**
 
+### ⚖️ `/mentions-legales` — créée le 2026-12-03, et INCOMPLÈTE EXPRÈS
+
+📊 **Motif mesuré** : le 01/12 à 19h30, un `page_view` sur `/mentions-legales`, **seule ligne de cette page dans toute la table**. Quelqu'un les a cherchées.
+
+⛔ **Ce qu'il recevait était pire que rien** : le routeur n'avait pas d'entrée pour ce chemin, il retombait sur `<App />`, et l'URL répondait **200 avec la page d'accueil**.
+
+⚠️ **L'IDENTITÉ DE L'ÉDITEUR N'EST PAS ÉCRITE, ET C'EST DÉLIBÉRÉ.** Raison sociale, statut, SIRET et adresse **ne sont nulle part dans ce dépôt** — le journal répète que « aucune donnée de ce statut n'entre dans cette fiche ». Les écrire de mémoire reviendrait à publier une identité légale fausse sur un site qui encaisse.
+
+✅ **Garde-fou, repris du motif des réseaux dans `Chrome.tsx` : une ligne vide n'est pas rendue, et tant que `EDITEUR` est vide, AUCUN LIEN du site ne mène à cette page.** Elle reste atteignable par son URL — ce qui est déjà mieux que l'accueil servi à sa place — et elle est en `noindex`.
+
+📌 **Pour l'activer : remplir `EDITEUR` en haut de `src/MentionsLegales.tsx`.** Le lien du pied de page apparaît alors tout seul. Penser à retirer le `noindex` dans `scripts/pages.mjs`.
+
+### 🚪 Le clic d'achat de l'en-tête est tracé depuis le 2026-12-03
+
+⛔ **Il ne l'était pas**, et c'est la porte d'achat présente sur **toutes** les pages.
+
+📊 **Conséquence mesurée : 2 `hero_commander_click` pour 38 `commander_view`.** On en déduisait que presque personne ne clique pour aller commander — en réalité **la plupart passaient par une porte qu'on ne comptait pas**.
+
+🎯 **C'est la même erreur de forme que le zéro de `/commander` corrigé le 23/11** : un chiffre bas qui dit « les gens ne le font pas » alors que l'instrument ne regarde pas. ⇒ **Avant de conclure d'un petit nombre, vérifier que l'événement existe.**
+
+✅ Nouvel événement : `header_commander_click`. Chaîne vérifiée au navigateur : `header_commander_click@/` → `page_exit` → `commander_view@/commander`.
+
+### ⚠️ LIMITE CONNUE, ASSUMÉE : un onglet = une visite
+
+**`visit_id` vit dans `sessionStorage`**, qui est **propre à chaque onglet**. Trois pages ouvertes en parallèle depuis un moteur de recherche produisent donc **trois visites**, pas une. Observé le 29/11 (trois onglets en 9 s) et le 02/12 (deux `visit_id` à 3 s d'écart, sans referrer).
+
+📌 **Ce n'est pas un défaut à corriger, c'est le prix d'un choix** : `sessionStorage` mesure **une visite**, `localStorage` mesurerait **un visiteur** — donc un suivi durable, ce que le site s'interdit *(« pas de cookies invasifs »)*. ⇒ **Changer ça n'est pas une correction technique, c'est une décision de Basekou sur la nature de la mesure.**
+
+⚠️ **Conséquence à garder en tête en lisant les chiffres : le nombre de visites est un MAJORANT du nombre de visiteurs.**
+
+### ❓ NON ÉLUCIDÉ : le double `page_view` à la microseconde
+
+Observé les 24, 25, 29, 30/11 et 01/12 — **huit occurrences**, deux `page_view` séparés de 1 à 554 **microsecondes**, avec **deux `visit_id` différents**.
+
+⛔ **L'hypothèse du « double montage » (React `StrictMode`) est ÉCARTÉE par le code** : `visite()` lit le stockage, crée l'identifiant et **l'écrit avant de rendre la main**. Un second montage relirait donc le premier identifiant. Un double montage donnerait deux lignes au **même** `visit_id`.
+
+⇒ **Deux identifiants différents veulent dire DEUX DOCUMENTS** chargés quasi simultanément (pré-visite du navigateur, robot, double requête). Trouver lequel demande une reproduction au navigateur.
+
+📌 **Faux ami écarté au passage** : `created_at` vaut `now()`, donc deux lignes d'une **même transaction** porteraient un horodatage **identique**. Ici ils diffèrent — ce sont bien deux transactions.
+
+*(Ne s'est pas reproduit depuis le 01/12.)*
+
 ### ⚠️ Ce qui reste aveugle
 
 **Aucun événement ne trace un clic vers `/commander` depuis l'en-tête** : il n'existe que `hero_commander_click` (2 lignes dans toute la table). Le tunnel « arrivée → page de commande » n'a donc qu'une seule porte instrumentée sur deux.

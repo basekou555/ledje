@@ -1,4 +1,5 @@
 import { trackEvent } from './lib/supabase'
+import { MENTIONS_COMPLETES } from './MentionsLegales'
 
 /* ════════════════════════════════════════════════════════════════
    lédjé — l'en-tête et le pied de page, partagés par les pages vitrine.
@@ -149,7 +150,20 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
             (Basekou). La page /avis reste en ligne — elle sert aux
             dégustations et son QR circule — elle n'est simplement plus
             l'action principale du site. */}
-        <a className="v-header-cta" href="/commander">
+        {/* ⛔ 2026-12-03 — CE BOUTON N'ÉTAIT PAS TRACÉ, et c'est la porte
+            d'achat présente sur TOUTES les pages.
+            📊 Conséquence mesurée : 2 `hero_commander_click` pour 38
+            `commander_view`. On en déduisait que presque personne ne clique
+            pour aller commander — en réalité la plupart passaient par ici,
+            et personne ne comptait.
+            🎯 Même erreur de forme que le zéro de /commander corrigé le
+            23/11 : un chiffre bas qui dit « les gens ne le font pas » alors
+            que l'instrument ne regarde pas. */}
+        <a
+          className="v-header-cta"
+          href="/commander"
+          onClick={() => trackEvent('header_commander_click')}
+        >
           Commander
         </a>
       </nav>
@@ -189,6 +203,17 @@ export function SiteFooter({ reveal = false }: { reveal?: boolean }) {
         <p className="v-footer-mail">
           <a href="mailto:basekou@ledje.fr">basekou@ledje.fr</a>
         </p>
+        {/* ⚠️ LE LIEN N'APPARAÎT QUE SI LA PAGE EST COMPLÈTE — même motif
+            que les réseaux ci-dessus. Tant que l'éditeur n'est pas
+            renseigné dans `MentionsLegales.tsx`, on ne met pas en avant une
+            page d'informations légales qui n'en porte pas. La page reste
+            atteignable par son URL : c'est déjà mieux que l'accueil servi
+            à sa place. */}
+        {MENTIONS_COMPLETES && (
+          <p className="v-footer-liens">
+            <a href="/mentions-legales">Mentions légales</a>
+          </p>
+        )}
         <p className="v-footer-legal">
           Le miel est déconseillé aux enfants de moins d’un an.<br />
           © {new Date().getFullYear()} lédjé

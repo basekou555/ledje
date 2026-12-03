@@ -8,6 +8,7 @@ import Offrir from './Offrir.tsx'
 import Prestations from './Prestations.tsx'
 import Commander from './Commander.tsx'
 import CommandeConfirmee from './CommandeConfirmee.tsx'
+import MentionsLegales from './MentionsLegales.tsx'
 import App from './App.tsx'
 
 /* Routage minimal par pathname (SPA — Vercel réécrit déjà tout vers index.html).
@@ -57,6 +58,9 @@ function Page() {
   if (path === '/commander') return <Commander />
   if (path === '/commande-confirmee') return <CommandeConfirmee />
   if (path === '/construction') return <Construction />
+  /* 2026-12-03 : sans cette entrée, `/mentions-legales` retombait sur
+     <App /> et répondait 200 AVEC LA PAGE D'ACCUEIL. Mesuré le 01/12. */
+  if (path === '/mentions-legales') return <MentionsLegales />
   return <App />
 }
 

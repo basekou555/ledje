@@ -83,6 +83,16 @@ const PAGES = [
     robots: 'noindex, follow',
   },
   {
+    /* 2026-12-03 : la page existe enfin. `noindex` tant que l'éditeur
+       n'est pas renseigné — on ne pousse pas dans Google une page
+       d'informations légales incomplète. À retirer quand elle le sera. */
+    fichier: 'mentions-legales.html',
+    titre: 'Mentions légales — lédjé',
+    description: 'Éditeur, hébergement, données personnelles.',
+    url: '/mentions-legales',
+    robots: 'noindex, follow',
+  },
+  {
     // ⛔ Page d'APRÈS paiement : on n'y arrive que par la redirection de
     // Stripe. Indexée, elle annoncerait un paiement qui n'a pas eu lieu.
     fichier: 'commande-confirmee.html',
