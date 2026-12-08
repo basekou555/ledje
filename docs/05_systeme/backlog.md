@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: systeme
-maj: 2026-11-30
+maj: 2026-12-08
 source: "SOT Partie 11 (archive 2026-07-24) — annotations d'état 24/07"
 resume: "Les pistes ouvertes et actions en attente. ⚠️ Nettoyé le 2026-08-24 : deux items reposaient sur des décisions annulées (retour designeuse, éviction des formats sensoriels) — supprimés avec leur motif. Items 19 et 20 ajoutés le 2026-08-31 : reprendre le site sur le fond (grief non encore dicté) et le rendre mesurable (l'instrumentation ne dit ni la source, ni les pages, ni la durée). ⚠️ Item 19 : le site a été mis « en construction » le 2026-09-03 (PR #65, hors séance) avant que le grief soit écrit ; le **grief est dicté depuis le 07/09** et le site devient une **VITRINE** ; 🔕 **dépriorisé le 08/09 sur consigne de Basekou — l'item reste ouvert mais sort des relances, c'est lui qui le rouvrira.**"
 ---
@@ -155,3 +155,19 @@ Lu par la session depuis Chrome, comptes perso basek.diaby et basekou.ip, en lec
 **Outils** : Open Higgsfield (johan.agentic) désigne plusieurs projets communautaires, aucun officiel ; le plus cité (Anil-matcha/Open-Higgsfield-AI, MIT) fait tourner les modèles avec des clés API payantes. Rejoint la piste « générateur vidéo après Higgsfield » ; licence à vérifier avant tout usage.
 
 **Écarté** : outils d'animation en code (azagel_off, déjà tranché : Remotion ou CapCut) ; rangement des rushes (aston_4boys, déjà couvert par les outils de dérushage) ; anciens favoris TikTok (rap, 2022-2025, hors sujet).
+
+## 2026-12-08 — Veille relancée (5 nouveautés Instagram, 6 favoris TikTok)
+
+Lu par la session depuis Chrome, en lecture seule. Deux navigateurs sont connectés : TikTok basekou.ip est dans l'un, Instagram basek.diaby dans l'autre ; its.ledje occupe le reste. Vérifier le compte avant de lire.
+
+**Contenu (envoyé à la session Monteur le 08/12)** :
+- **Phrase d'ancrage** juste après l'accroche, pour dire au spectateur pourquoi ça le concerne : « si toi aussi… », l'urgence, ce que ça coûte, l'habitude remise en question (lagenerationf, partie 3). ⚠️ La dernière ne glisse jamais vers la santé.
+- **Déroulé en 4 temps** : moment vécu, ce que le problème coûte, le déclic (« je croyais que… en fait… »), la solution qu'on applique (lagenerationf, partie 2, d'après la théorie de Kolb). Colle à la structure d'épisode 0 → 1M.
+- **35 sujets qui créent du lien** (alexpaulgeorges) : réserve de sujets pour la série 0 → 1M (premier client, failli abandonner, coulisses…). ⚠️ Feu vert de Basekou avant de tourner « premier mois à 10 000 € » (chiffre d'affaires), « les mythes du secteur » (risque d'allégation santé) et « opinions tranchées sur le secteur » (aucun concurrent nommé).
+- **Inspiration de forme** (mlk.bsn_, compte qui marche bien) : face caméra, texte dit d'un souffle, voix posée, une seule idée. Le fond est religieux : hors du compte lédjé tant que la règle actuelle tient. Lié à la réflexion du 07/12 sur le positionnement, non tranchée.
+
+**Événement** : gala du Centre d'Excellence An-Nour, 19/12 à Lyon (affiche, inscription en bio). Si c'est un dîner assis, il tombe dans les « galas à dîner assis » que `../03_marche/canal-evenementiel.md` propose d'écarter (tri non tranché). À Basekou de dire.
+
+**Écarté** : favoris TikTok récents = quatre vidéos de Basekou lui-même, un sujet de santé (don de selles) et un clip Twitch de foot ; rien pour la veille.
+
+**Outil** : la transcription a pris 20 à 40 min par vidéo au lieu d'une ou deux, parce que quatre programmes Python tournaient en même temps sur le PC. Pour la prochaine veille, lancer la lecture quand le PC est libre.
