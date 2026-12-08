@@ -176,14 +176,18 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
    dans App.tsx. Sur une page qui ne l'instancie pas, la classe laisserait
    le contenu invisible pour toujours — c'est exactement le piège qui avait
    fait disparaître les titres le 2026-09-08. */
-export function SiteFooter({ reveal = false }: { reveal?: boolean }) {
+/* `tagline` : la signature du pied de page. Passée à false sur l'accueil
+   depuis le 2026-12-08, où elle est remontée en exergue sous l'accroche
+   (App.tsx) — deux fois la même phrase sur une seule page, non. Les autres
+   pages la gardent ici : c'est leur seul porteur. */
+export function SiteFooter({ reveal = false, tagline = true }: { reveal?: boolean; tagline?: boolean }) {
   return (
     <footer className="v-footer" role="contentinfo">
       <div className={reveal ? 'container reveal' : 'container'}>
         <p className="v-footer-brand">
           <img src="/brand/wordmark-cream.svg" alt="lédjé" width={2208} height={1040} loading="lazy" />
         </p>
-        <p className="v-footer-tagline">{SIGNATURE}</p>
+        {tagline && <p className="v-footer-tagline">{SIGNATURE}</p>}
         {SOCIALS.some((s) => s.url) && (
           <nav className="v-footer-social" aria-label="Nos réseaux">
             {SOCIALS.filter((s) => s.url).map((s) => (

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { submitEmail, trackEvent } from './lib/supabase'
-import { SiteHeader, SiteFooter, HANDLE, INSTAGRAM_URL, TIKTOK_URL } from './Chrome'
+import { SiteHeader, SiteFooter, SIGNATURE, HANDLE, INSTAGRAM_URL, TIKTOK_URL } from './Chrome'
 
 /* ════════════════════════════════════════════════════════════════
    lédjé — vitrine
@@ -178,6 +178,22 @@ export default function App() {
               <span className="v-line"><span className="v-line-in v-line-1">De l’eau et du miel.</span></span>
               <span className="v-line"><span className="v-line-in v-line-2">Rien de plus.</span></span>
             </h1>
+            {/* ⚠️ 2026-12-08 — LA SIGNATURE EN EXERGUE, ET C'EST LE SEUL
+                ENDROIT DE LA PAGE QUI NOMME SON LECTEUR.
+                Constat du 08/12 : l'accueil décrivait un produit sur huit
+                blocs et ne disait jamais À QUI il parle ; le seul marqueur
+                du persona (le pratiquant, docs/01_adn/cibles-et-contenu.md)
+                était cette ligne, tout en bas du pied de page — donc
+                invisible pour qui n'arrive pas au bout du scroll.
+                Elle n'est pas réécrite : c'est la constante SIGNATURE,
+                déplacée. Rien d'inventé.
+                ⚠️ Elle reste marquée PROVISOIRE (identite-verbale.md §7.1).
+                La promouvoir au premier écran l'expose beaucoup plus qu'au
+                pied de page : si elle change, elle change ici d'abord.
+                Le pied de page de l'accueil ne la répète donc plus
+                (`tagline={false}` plus bas) — la repasser à `true` suffit
+                à retrouver les deux. */}
+            <p className="v-hero-signature v-fade v-fade-3">{SIGNATURE}</p>
             {/* ⚠️ 2026-11-24 — BOUTON PLEIN, ET C'EST UNE CORRECTION DE
                 HIÉRARCHIE : il était en CONTOUR alors que « S'abonner sur
                 Instagram », juste en dessous, est PLEIN. Sur une page qui
@@ -362,55 +378,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* ══ ÉVÉNEMENTS — l'appel vers /prestations ══
-
-            Ajouté le 2026-10-08 : la page prestations existait mais n'était
-            annoncée QUE par l'en-tête, et un prospect qui arrive sur
-            l'accueil ne clique pas forcément dans la barre. Ici c'est un
-            APPEL, pas la page : trois lignes et un lien, le détail vit sur
-            /prestations.
-
-            ⚠️ Volontairement, ce bloc ne parle PAS du canal mosquée. Sa
-            section d'accueil avait été retirée le 06/10 quand il est devenu
-            une page, et la façade est précisément l'endroit le plus sensible
-            au regard de la règle du 06/10 sur le registre religieux
-            (docs/01_adn/identite-verbale.md). Le lien « Offrir » de l'en-tête
-            reste, lui, présent sur toutes les pages — la porte existe déjà. */}
-        <section className="v-section" id="evenements" aria-labelledby="evenements-title">
-          <div className="container container--wide reveal reveal--right">
-            <div className="v-split">
-              <div className="v-split-main">
-                <p className="v-eyebrow">Événements</p>
-                <h2 id="evenements-title" className="v-title v-title--xl">
-                  <span className="v-line"><span className="v-line-in v-line-1">Vous organisez</span></span>
-                  <span className="v-line"><span className="v-line-in v-line-2">quelque chose ?</span></span>
-                </h2>
-                <p className="v-text v-text--lead">
-                  Kermesse, fête d’école, journée portes ouvertes : on apporte
-                  de l’eau miellée fraîche, et on s’adapte à votre
-                  organisation.
-                </p>
-              </div>
-
-              <aside className="v-aside v-split-side">
-                <p className="v-aside-title">Quatre façons de faire</p>
-                <p>
-                  On vient faire goûter, on fournit les bouteilles, on met
-                  votre nom sur l’étiquette, ou on apporte carafes et verres.
-                  Elles se combinent.
-                </p>
-                <a
-                  className="btn-ghost"
-                  href="/prestations"
-                  onClick={() => trackEvent('accueil_prestations_click')}
-                >
-                  Voir les formules
-                </a>
-              </aside>
-            </div>
-          </div>
-        </section>
-
         {/* ══ RESTER EN CONTACT — l'avis en second rideau ══ */}
         <section className="v-section v-section--soft" id="contact" aria-labelledby="contact-title">
           <div className="container container--wide reveal reveal--left">
@@ -494,7 +461,7 @@ export default function App() {
       </main>
 
       {/* ══ 4 · L'UNIVERS — par évocation, discret ══ */}
-      <SiteFooter reveal />
+      <SiteFooter reveal tagline={false} />
     </>
   )
 }

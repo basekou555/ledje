@@ -306,6 +306,20 @@ img, svg, video { display: block; max-width: 100%; }
   color: var(--gold-ink);
   margin-bottom: 1.6rem;
 }
+/* La signature en exergue, sous l'accroche (2026-12-08). Même traitement
+   que dans le pied de page — italique du titrage, encre dorée — pour qu'on
+   la reconnaisse d'une page à l'autre : c'est la même phrase. Mais plus
+   petite que l'accroche et moins contrastée que le corps, parce qu'elle
+   nomme le lecteur, elle ne vend pas. */
+.v-hero-signature {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: clamp(0.95rem, 3.4vw, 1.05rem);
+  line-height: 1.4;
+  color: var(--gold-ink);
+  margin: 0 auto 1.5rem;
+  max-width: 22ch;
+}
 .v-hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
 
 /* Apparition immédiate et brève — le visiteur doit lire tout de suite. */
