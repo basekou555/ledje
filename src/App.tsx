@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { submitEmail, trackEvent } from './lib/supabase'
-import { SiteHeader, SiteFooter, SIGNATURE, HANDLE, INSTAGRAM_URL, TIKTOK_URL } from './Chrome'
+import { SiteHeader, SiteFooter, HANDLE, INSTAGRAM_URL, TIKTOK_URL } from './Chrome'
 
 /* ════════════════════════════════════════════════════════════════
    lédjé — vitrine
@@ -178,22 +178,32 @@ export default function App() {
               <span className="v-line"><span className="v-line-in v-line-1">De l’eau et du miel.</span></span>
               <span className="v-line"><span className="v-line-in v-line-2">Rien de plus.</span></span>
             </h1>
-            {/* ⚠️ 2026-12-08 — LA SIGNATURE EN EXERGUE, ET C'EST LE SEUL
-                ENDROIT DE LA PAGE QUI NOMME SON LECTEUR.
-                Constat du 08/12 : l'accueil décrivait un produit sur huit
-                blocs et ne disait jamais À QUI il parle ; le seul marqueur
-                du persona (le pratiquant, docs/01_adn/cibles-et-contenu.md)
-                était cette ligne, tout en bas du pied de page — donc
-                invisible pour qui n'arrive pas au bout du scroll.
-                Elle n'est pas réécrite : c'est la constante SIGNATURE,
-                déplacée. Rien d'inventé.
-                ⚠️ Elle reste marquée PROVISOIRE (identite-verbale.md §7.1).
-                La promouvoir au premier écran l'expose beaucoup plus qu'au
-                pied de page : si elle change, elle change ici d'abord.
-                Le pied de page de l'accueil ne la répète donc plus
-                (`tagline={false}` plus bas) — la repasser à `true` suffit
-                à retrouver les deux. */}
-            <p className="v-hero-signature v-fade v-fade-3">{SIGNATURE}</p>
+            {/* ⚠️ 2026-12-08 — LA LIGNE QUI NOMME LE LECTEUR.
+                Constat du 08/12 : l'accueil décrivait la boisson sur sept
+                blocs sur huit et ne disait jamais À QUI il parle ; le seul
+                marqueur du persona (le pratiquant,
+                docs/01_adn/cibles-et-contenu.md) était la signature du pied
+                de page, c'est-à-dire la dernière ligne de la page — donc
+                invisible pour qui ne scrolle pas jusqu'au bout, et les
+                04–07/12 comptent 16 arrivées DIRECTEMENT sur /commander.
+
+                « nos » fait tout le travail : celui qui est dedans se
+                reconnaît, celui qui ne l'est pas ne se sent pas mis dehors.
+                Aucune allégation, aucun marqueur religieux explicite
+                (conformite.md, combats.md) — c'est la condition pour que
+                cette ligne tienne à l'endroit le plus exposé du site.
+
+                📌 Variante choisie par Basekou le 08/12 parmi trois. Elle
+                occupe LA PLACE : la signature avait d'abord été remontée
+                ici, mais deux lignes en italique sous l'accroche refaisaient
+                le problème à l'envers. La signature reste donc au pied de
+                page, où `identite-verbale.md` §7.1 la donne pour provisoire.
+
+                🔎 Le modèle vient d'une lecture de sites comparables le
+                08/12 : Isla Délice nomme son lecteur dès son H1 par un
+                « on » (« Tout ce qu'on aime · Certifié Halal »), là où Le
+                Petit Béret ne le nomme pas et nomme la catégorie. */}
+            <p className="v-hero-signature v-fade v-fade-3">Pensée pour nos tables.</p>
             {/* ⚠️ 2026-11-24 — BOUTON PLEIN, ET C'EST UNE CORRECTION DE
                 HIÉRARCHIE : il était en CONTOUR alors que « S'abonner sur
                 Instagram », juste en dessous, est PLEIN. Sur une page qui
@@ -461,7 +471,7 @@ export default function App() {
       </main>
 
       {/* ══ 4 · L'UNIVERS — par évocation, discret ══ */}
-      <SiteFooter reveal tagline={false} />
+      <SiteFooter reveal />
     </>
   )
 }

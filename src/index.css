@@ -306,11 +306,10 @@ img, svg, video { display: block; max-width: 100%; }
   color: var(--gold-ink);
   margin-bottom: 1.6rem;
 }
-/* La signature en exergue, sous l'accroche (2026-12-08). Même traitement
-   que dans le pied de page — italique du titrage, encre dorée — pour qu'on
-   la reconnaisse d'une page à l'autre : c'est la même phrase. Mais plus
-   petite que l'accroche et moins contrastée que le corps, parce qu'elle
-   nomme le lecteur, elle ne vend pas. */
+/* La ligne qui nomme le lecteur, sous l'accroche (2026-12-08). Italique du
+   titrage et encre dorée : elle appartient à la voix de la marque, pas au
+   corps du texte. Plus petite que l'accroche, moins contrastée que le
+   corps — elle situe, elle ne vend pas. */
 .v-hero-signature {
   font-family: var(--font-title);
   font-style: italic;
