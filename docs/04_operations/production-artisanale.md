@@ -933,3 +933,4 @@ Paroi très souple *(les deux bouteilles restantes au frigo aussi)*, **qui se re
 - 🍾 **1/12 — Lot Rize Market : UN SEUL TIRAGE** (Basekou), préparé la veille de la première livraison ⇒ **le 25/11**. Les 10 + 10 du 27/11 avaient donc deux jours. Date limite 09/12 = tirage + 14 jours.
 - 🍾 **03/12 — Lot du 02/12 : 26 bouteilles, toutes avec les ANCIENNES étiquettes** (Basekou). ⚠️ Rappel une fois : les anciennes étiquettes portent un QUID de 8 % pour 6 % réel (usage décidé le 17/11 pour le lot du 19/11). Date limite écrite et nombre parti à Paris : non précisés.
 - 🍾 **08/12 — Basekou : « on a écoulé un tiers du deuxième carton mais pas qu'un seule vente de bouteilles sur Paris, beaucoup de gifting »** (déclaré le 08/12, recopié tel quel). Retour de bouteilles de Paris et commande d'un nouveau carton : non précisés.
+  - ↳ **Correction de Basekou le 08/12 : « non une seule vente à Paris (je me suis trompé) »** ⇒ **une seule vente à Paris**, le reste en gifting.
