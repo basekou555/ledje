@@ -83,6 +83,16 @@ const PAGES = [
     robots: 'noindex, follow',
   },
   {
+    /* 2026-12-03 : créée le matin en `noindex` faute d'identité d'éditeur,
+       complétée l'après-midi depuis le Kbis et l'avis SIRENE du Drive.
+       ⇒ `noindex` RETIRÉ : la page est complète, et une page de mentions
+       légales a vocation à être trouvée. */
+    fichier: 'mentions-legales.html',
+    titre: 'Mentions légales — lédjé',
+    description: 'Éditeur, hébergement, données personnelles.',
+    url: '/mentions-legales',
+  },
+  {
     // ⛔ Page d'APRÈS paiement : on n'y arrive que par la redirection de
     // Stripe. Indexée, elle annoncerait un paiement qui n'a pas eu lieu.
     fichier: 'commande-confirmee.html',
