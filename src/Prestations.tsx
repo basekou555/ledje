@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { SiteHeader, SiteFooter, SOCIALS } from './Chrome'
 import { trackEvent } from './lib/supabase'
+import { useMesurePage } from './lib/mesure'
 import DemandeForm from './DemandeForm'
 
 /* ════════════════════════════════════════════════════════════════
@@ -68,17 +69,22 @@ const PRESTATIONS = [
 ]
 
 export default function Prestations() {
-  useEffect(() => {
     // Mesure : sans ça, on compte les CLICS qui mènent ici (header, accueil)
     // mais jamais les ARRIVÉES. Relevé le 2026-10-16 — depuis la mise en
     // ligne du 08/10, ces deux pages n'émettaient aucun événement de vue :
     // impossible de savoir si quelqu'un les a lues.
-    trackEvent('prestations_view')
     // ⚠️ Plus de `document.title` ici depuis le 2026-10-27 : le titre est
     // désormais posé dans le HTML SERVI (`scripts/pages.mjs`), qui est le
     // seul que lisent les robots de prévisualisation. L'écraser en JS
     // remettait l'ancien titre, plus court, dans l'onglet et dans Google.
-  }, [])
+  /* 2026-12-08 : le défilement et la sortie sont mesurés ici aussi, via le
+     crochet commun `useMesurePage` (`src/lib/mesure.ts`), qui émet aussi
+     l'événement de vue. Cette page n'émettait qu'UNE ligne — un visiteur
+     qui la lisait entière laissait la même trace que celui qui la fermait
+     aussitôt. Les commentaires datés de l'ancien effet sont conservés
+     au-dessus : ils expliquent pourquoi la mesure existe, et pourquoi le
+     titre ne se pose plus en JavaScript. */
+  useMesurePage('prestations_view')
 
   return (
     <>
