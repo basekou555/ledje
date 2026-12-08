@@ -309,6 +309,23 @@ export default function App() {
                     <dt>Contenance</dt>
                     <dd>33 cl</dd>
                   </div>
+                  {/* ⚠️ 2026-12-08 — L'ORIGINE NOMMÉE, ET LA FORMULE EST
+                      IMPOSÉE, PAS CHOISIE.
+                      La règle du 21/10 (grille-contenu.md) interdit de
+                      NOMMER LA MIELLERIE ; la seule formulation autorisée au
+                      dépôt est « un apiculteur français, à une heure de
+                      Lyon » — et « à une heure » est la version close le
+                      30/11, qui a tranché la contradiction avec les
+                      « 40 min » du flyer. Ne pas la réécrire de mémoire.
+                      🔎 Ajoutée après la lecture de Blume Honey Water, qui
+                      cite sa région de récolte et trois apiculteurs par leur
+                      nom : la provenance nommée est la preuve la moins
+                      chère du marché, et la seule que la conformité nous
+                      laisse prendre telle quelle. */}
+                  <div className="v-spec">
+                    <dt>Origine</dt>
+                    <dd>Un apiculteur français, à une heure de Lyon</dd>
+                  </div>
                 </dl>
                 {/* La mention « miel déconseillé aux enfants de moins d'un an »
                     n'est pas répétée ici : elle figure en pied de page, et une
@@ -385,6 +402,35 @@ export default function App() {
                 </figure>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ══ OÙ EN TROUVER — les points de vente ══
+
+            Ajouté le 2026-12-08, dans le créneau laissé libre par le bloc
+            « Événements ». Motif tiré de la lecture de Blume Honey Water :
+            son localisateur de revendeurs est dans la NAVIGATION
+            PRINCIPALE, avant le panier. Chez nous, le site ne disait RIEN
+            des trois épiceries — donc un acheteur qui ne veut pas commander
+            en ligne n'avait aucun moyen de trouver une bouteille.
+
+            ⚠️ TROIS MAGASINS RIZE MARKET, fait `[figé 30/11]` du journal
+            (« présent dans 3 épiceries » = les 3 Rize Market). Les villes
+            seulement : AUCUNE ADRESSE n'existe au dépôt, et une adresse
+            fausse sur un site qui encaisse se paie.
+            ⚠️ Aucun lien sortant : la décision du 23/10 l'interdit avant
+            paiement. Les noms suffisent, on ne clique pas ailleurs.
+            📌 « Et d'autres à venir » : demandé par Basekou le 08/12. */}
+        <section className="v-section" id="ou-en-trouver" aria-labelledby="ou-title">
+          <div className="container container--wide reveal reveal--up">
+            <p className="v-eyebrow">Où en trouver</p>
+            <h2 id="ou-title" className="v-title">
+              <span className="v-line"><span className="v-line-in v-line-1">Aussi en épicerie.</span></span>
+            </h2>
+            <p className="v-text v-text--lead">
+              Dans les trois magasins Rize Market — Vaulx-en-Velin,
+              Vénissieux, Saint-Priest. Et d’autres à venir.
+            </p>
           </div>
         </section>
 
