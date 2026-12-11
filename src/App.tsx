@@ -167,6 +167,32 @@ export default function App() {
               <span className="v-line"><span className="v-line-in v-line-1">De l’eau et du miel.</span></span>
               <span className="v-line"><span className="v-line-in v-line-2">Rien de plus.</span></span>
             </h1>
+            {/* ⚠️ 2026-12-08 — LA LIGNE QUI NOMME LE LECTEUR.
+                Constat du 08/12 : l'accueil décrivait la boisson sur sept
+                blocs sur huit et ne disait jamais À QUI il parle ; le seul
+                marqueur du persona (le pratiquant,
+                docs/01_adn/cibles-et-contenu.md) était la signature du pied
+                de page, c'est-à-dire la dernière ligne de la page — donc
+                invisible pour qui ne scrolle pas jusqu'au bout, et les
+                04–07/12 comptent 16 arrivées DIRECTEMENT sur /commander.
+
+                « nos » fait tout le travail : celui qui est dedans se
+                reconnaît, celui qui ne l'est pas ne se sent pas mis dehors.
+                Aucune allégation, aucun marqueur religieux explicite
+                (conformite.md, combats.md) — c'est la condition pour que
+                cette ligne tienne à l'endroit le plus exposé du site.
+
+                📌 Variante choisie par Basekou le 08/12 parmi trois. Elle
+                occupe LA PLACE : la signature avait d'abord été remontée
+                ici, mais deux lignes en italique sous l'accroche refaisaient
+                le problème à l'envers. La signature reste donc au pied de
+                page, où `identite-verbale.md` §7.1 la donne pour provisoire.
+
+                🔎 Le modèle vient d'une lecture de sites comparables le
+                08/12 : Isla Délice nomme son lecteur dès son H1 par un
+                « on » (« Tout ce qu'on aime · Certifié Halal »), là où Le
+                Petit Béret ne le nomme pas et nomme la catégorie. */}
+            <p className="v-hero-signature v-fade v-fade-3">Pensée pour nos tables.</p>
             {/* ⚠️ 2026-11-24 — BOUTON PLEIN, ET C'EST UNE CORRECTION DE
                 HIÉRARCHIE : il était en CONTOUR alors que « S'abonner sur
                 Instagram », juste en dessous, est PLEIN. Sur une page qui
@@ -272,6 +298,23 @@ export default function App() {
                     <dt>Contenance</dt>
                     <dd>33 cl</dd>
                   </div>
+                  {/* ⚠️ 2026-12-08 — L'ORIGINE NOMMÉE, ET LA FORMULE EST
+                      IMPOSÉE, PAS CHOISIE.
+                      La règle du 21/10 (grille-contenu.md) interdit de
+                      NOMMER LA MIELLERIE ; la seule formulation autorisée au
+                      dépôt est « un apiculteur français, à une heure de
+                      Lyon » — et « à une heure » est la version close le
+                      30/11, qui a tranché la contradiction avec les
+                      « 40 min » du flyer. Ne pas la réécrire de mémoire.
+                      🔎 Ajoutée après la lecture de Blume Honey Water, qui
+                      cite sa région de récolte et trois apiculteurs par leur
+                      nom : la provenance nommée est la preuve la moins
+                      chère du marché, et la seule que la conformité nous
+                      laisse prendre telle quelle. */}
+                  <div className="v-spec">
+                    <dt>Origine</dt>
+                    <dd>Un apiculteur français, à une heure de Lyon</dd>
+                  </div>
                 </dl>
                 {/* La mention « miel déconseillé aux enfants de moins d'un an »
                     n'est pas répétée ici : elle figure en pied de page, et une
@@ -351,52 +394,32 @@ export default function App() {
           </div>
         </section>
 
-        {/* ══ ÉVÉNEMENTS — l'appel vers /prestations ══
+        {/* ══ OÙ EN TROUVER — les points de vente ══
 
-            Ajouté le 2026-10-08 : la page prestations existait mais n'était
-            annoncée QUE par l'en-tête, et un prospect qui arrive sur
-            l'accueil ne clique pas forcément dans la barre. Ici c'est un
-            APPEL, pas la page : trois lignes et un lien, le détail vit sur
-            /prestations.
+            Ajouté le 2026-12-08, dans le créneau laissé libre par le bloc
+            « Événements ». Motif tiré de la lecture de Blume Honey Water :
+            son localisateur de revendeurs est dans la NAVIGATION
+            PRINCIPALE, avant le panier. Chez nous, le site ne disait RIEN
+            des trois épiceries — donc un acheteur qui ne veut pas commander
+            en ligne n'avait aucun moyen de trouver une bouteille.
 
-            ⚠️ Volontairement, ce bloc ne parle PAS du canal mosquée. Sa
-            section d'accueil avait été retirée le 06/10 quand il est devenu
-            une page, et la façade est précisément l'endroit le plus sensible
-            au regard de la règle du 06/10 sur le registre religieux
-            (docs/01_adn/identite-verbale.md). Le lien « Offrir » de l'en-tête
-            reste, lui, présent sur toutes les pages — la porte existe déjà. */}
-        <section className="v-section" id="evenements" aria-labelledby="evenements-title">
-          <div className="container container--wide reveal reveal--right">
-            <div className="v-split">
-              <div className="v-split-main">
-                <p className="v-eyebrow">Événements</p>
-                <h2 id="evenements-title" className="v-title v-title--xl">
-                  <span className="v-line"><span className="v-line-in v-line-1">Vous organisez</span></span>
-                  <span className="v-line"><span className="v-line-in v-line-2">quelque chose ?</span></span>
-                </h2>
-                <p className="v-text v-text--lead">
-                  Kermesse, fête d’école, journée portes ouvertes : on apporte
-                  de l’eau miellée fraîche, et on s’adapte à votre
-                  organisation.
-                </p>
-              </div>
-
-              <aside className="v-aside v-split-side">
-                <p className="v-aside-title">Quatre façons de faire</p>
-                <p>
-                  On vient faire goûter, on fournit les bouteilles, on met
-                  votre nom sur l’étiquette, ou on apporte carafes et verres.
-                  Elles se combinent.
-                </p>
-                <a
-                  className="btn-ghost"
-                  href="/prestations"
-                  onClick={() => trackEvent('accueil_prestations_click')}
-                >
-                  Voir les formules
-                </a>
-              </aside>
-            </div>
+            ⚠️ TROIS MAGASINS RIZE MARKET, fait `[figé 30/11]` du journal
+            (« présent dans 3 épiceries » = les 3 Rize Market). Les villes
+            seulement : AUCUNE ADRESSE n'existe au dépôt, et une adresse
+            fausse sur un site qui encaisse se paie.
+            ⚠️ Aucun lien sortant : la décision du 23/10 l'interdit avant
+            paiement. Les noms suffisent, on ne clique pas ailleurs.
+            📌 « Et d'autres à venir » : demandé par Basekou le 08/12. */}
+        <section className="v-section" id="ou-en-trouver" aria-labelledby="ou-title">
+          <div className="container container--wide reveal reveal--up">
+            <p className="v-eyebrow">Où en trouver</p>
+            <h2 id="ou-title" className="v-title">
+              <span className="v-line"><span className="v-line-in v-line-1">Aussi en épicerie.</span></span>
+            </h2>
+            <p className="v-text v-text--lead">
+              Dans les trois magasins Rize Market — Vaulx-en-Velin,
+              Vénissieux, Saint-Priest. Et d’autres à venir.
+            </p>
           </div>
         </section>
 
