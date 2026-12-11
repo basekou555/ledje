@@ -838,11 +838,11 @@ Ce que le terrain apprend sur la catégorie et sur les acheteurs — à alimente
 *(Déclaré par Basekou le 27/11 au matin, pendant les livraisons ; adresses et noms tirés de ses événements d'agenda du 26/11. Basekou : « c'est pas encore bien clair ».)*
 
 ✅ **Livré** `[figé 27/11]` :
-- **26/11** — 20 bouteilles au magasin de **Vaulx-en-Velin** (contact : Mikhail, responsable du magasin) ;
+- **26/11** — 20 bouteilles au magasin de **Vaulx-en-Velin** (contact : Mikail, responsable du magasin) ;
 - **27/11 au matin** — 12 bouteilles à **Saint-Priest** (22 rue Aristide Briand, Ibrahim) et 10 à **Vénissieux** (13 rue Gambetta, nom de la responsable à demander).
 
 🧪 **Le cadre, tel que dit le 27/11** `[en discussion]` : un **test avec le nombre de bouteilles qu'ils ont pris**, à **prix fixe** (montant : 💸 Comptabilité, section ⑭), **sur facture** — un achat, pas un dépôt. **Pour l'instant, 3 magasins sur 4 contactés.** Durée du test, prix en rayon et suite pour les autres points de vente : non établis.
-📅 **Point d'étape le mercredi 2/12 à 10h** avec Mikhail, à Vaulx : ventes, retours clients, place au froid, prix en rayon, réassort avant Paris (3-6/12), qui décide pour les autres magasins.
+📅 **Point d'étape le mercredi 2/12 à 10h** avec Mikail, à Vaulx : ventes, retours clients, place au froid, prix en rayon, réassort avant Paris (3-6/12), qui décide pour les autres magasins.
 ⚠️ **Points ouverts** : la date de production de ces bouteilles n'est pas au dossier (date limite écrite : 09/12) ; la date limite (2 semaines) tombe avant la fin d'un test long ; la facture doit partir (précédent H7, impayé faute de facture).
 - ✅ **Précisé par Basekou le 27/11** `[figé 27/11]` : **finalement 40 bouteilles au total, et non 42** : **20 à Vaulx-en-Velin, 10 à Saint-Priest, 10 à Vénissieux** (précisé par Basekou le 27/11). Les **40 bouteilles** portent les **nouvelles étiquettes**, avec la **date limite du 09/12/2026** écrite dessus. **Tour des trois magasins le mardi 1/12 ou le mercredi 2/12**, avant le départ à Paris. **Facture faite si le magasin la demande ; paiement en liquide.**
   ⚠️ *Signalé une fois : entre professionnels, la facture est en principe obligatoire, même payée en liquide, et c'est ce qui a manqué pour H7. L'encaissement en liquide se note en 💸 Comptabilité. Décision de Basekou consignée telle quelle.*
@@ -879,7 +879,7 @@ Source : enregistrement Grain du 24/11 (35 min), puis réponses de Basekou le 1/
 
 - *(File ÉTAT, routine 02/12 07h10)* 📅 `[figé]` **NOUVELLE INVITATION DE FRANCESCO reçue sur Zoho le 01/12 à 16h53 : « Point d'étape Basekou x Francesco », jeudi 18/02/2027 14h-14h45. ABSENTE de l'agenda Google** (vérifié) ⇒ acceptation non constatée. Elle arrive ≈ 23 min après la fin du point de 16h-16h30, **ce qui prouve par ricochet que ce point a eu lieu** ; ce qui s'y est dit n'est lisible nulle part (ni Grain, ni Granola, ni mail).
 - *(File ÉTAT, routine 02/12 07h10)* 🛒 `[figé]` **Rize Saint-Priest : Ibrahim a dit le 01/12 qu'il donnerait les ventes en fin de semaine** ; rappel posé au vendredi 4/12 17h, et demander où sont placées les bouteilles. Fait écrit par Basekou dans une description d'agenda, nulle part ailleurs.
-- ✅ **03/12 — Point Rize de Vaulx du 2/12 à 10h : n'a pas eu lieu** ; Basekou et Mikhail se sont appelés le mardi 1/12, « c'était suffisant ».
+- ✅ **03/12 — Point Rize de Vaulx du 2/12 à 10h : n'a pas eu lieu** ; Basekou et Mikail se sont appelés le mardi 1/12, « c'était suffisant ».
 - ✅ **03/12 — Point Francesco du 1/12 : il a dit de relancer Sana** (H7). Un débrief de ce rendez-vous reste à faire avec Basekou. Invitation du 18/02/2027 14h-14h45 **ajoutée à l'agenda Google le 03/12** à la demande de Basekou.
 
 ### 📥 Descendu de la file ÉTAT le 08/12 (recopié tel quel, règle du 30/11)
