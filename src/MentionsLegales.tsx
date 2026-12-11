@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { SiteHeader, SiteFooter } from './Chrome'
 import { trackEvent } from './lib/supabase'
+import { useMesurePage } from './lib/mesure'
 
 /* ════════════════════════════════════════════════════════════════
    MENTIONS LÉGALES — créées le 2026-12-03.
@@ -93,9 +94,11 @@ const HEBERGEUR = {
 }
 
 export default function MentionsLegales() {
-  useEffect(() => {
-    trackEvent('mentions_legales_view')
-  }, [])
+  /* 2026-12-08 : défilement et sortie mesurés ici aussi, via le crochet
+     commun `useMesurePage` (`src/lib/mesure.ts`). Cette page n'émettait
+     qu'un seul événement — un visiteur qui la lisait entière laissait la
+     même trace que celui qui la fermait aussitôt. */
+  useMesurePage('mentions_legales_view')
 
   const lignes = [
     ['Dénomination', EDITEUR.nom],

@@ -280,6 +280,26 @@ Observé les 24, 25, 29, 30/11 et 01/12 — **huit occurrences**, deux `page_vie
 
 *(Ne s'est pas reproduit depuis le 01/12.)*
 
+### 📏 LE DÉFILEMENT ET LA SORTIE SONT MESURÉS SUR TOUTES LES PAGES (2026-12-08)
+
+⛔ **Avant : seule `App.tsx` les mesurait.** `/commander`, `/offrir`, `/prestations`, `/avis` et `/mentions-legales` n'émettaient **qu'un** événement, leur `*_view`.
+
+📊 **Conséquence mesurée du 04 au 07/12** : 16 visites entrées directement sur `/commander` n'avaient qu'une ligne — **non par désintérêt, mais parce que la page n'avait rien d'autre à dire**. ⇒ **Un visiteur qui lisait toute la page de commande laissait exactement la même trace que celui qui la fermait aussitôt.** Sur la page qui vend.
+
+✅ **La mécanique est extraite dans `src/lib/mesure.ts` (`useMesurePage`)**, en un seul exemplaire, et appelée par les six pages. Elle émet l'événement de vue, `scroll_50`, `scroll_100` et `page_exit` avec le temps passé.
+
+📌 **Les noms restent communs** (`scroll_50`, `scroll_100`, `page_exit`) : chaque ligne porte `page_path` depuis le 23/11, donc on distingue les pages **sans multiplier les noms**. Un nom par page aurait rendu tout comptage global impossible.
+
+#### ⚠️ Deux défauts corrigés en l'extrayant
+
+**(1) `beforeunload` n'est pas fiable sur mobile.** iOS ne le garantit pas quand on change d'application ou qu'on ferme l'onglet — et **91 % du trafic est mobile, dont 67 % iOS**. 📊 **Le symptôme était dans les chiffres sans qu'on l'ait nommé : 132 `page_exit` pour 662 `page_view`, soit une sortie sur cinq.**
+
+✅ On écoute désormais **`visibilitychange` (passage à `hidden`) et `pagehide`**. 🎯 **Avantage décisif : à cet instant la page est ENCORE VIVANTE, donc la requête a le temps de partir** — un envoi pendant `beforeunload` est souvent tué avec la page. Un garde empêche le doublon, les deux événements pouvant survenir pour une même sortie.
+
+**(2) Division par zéro sur une page plus courte que l'écran.** L'ancien calcul donnait `pct = Infinity`, donc **`scroll_50` ET `scroll_100` partaient aussitôt, sans que personne ait rien fait**. Cas réel : `/mentions-legales` sur un grand écran. ✅ **On n'émet plus rien quand il n'y a pas de quoi défiler — un faux « il a tout lu » est pire que pas de mesure.** Vérifié : page de 1750 px dans un écran de 3000 px ⇒ `mentions_legales_view` seul.
+
+⚠️ **Les `scroll_*` et `page_exit` d'avant le 08/12 ne concernent QUE l'accueil**, et leur `page_exit` est sous-compté. **Toute comparaison avant/après est faussée** : la hausse viendra de l'instrument, pas des visiteurs.
+
 ### ⚠️ Ce qui reste aveugle
 
 **Aucun événement ne trace un clic vers `/commander` depuis l'en-tête** : il n'existe que `hero_commander_click` (2 lignes dans toute la table). Le tunnel « arrivée → page de commande » n'a donc qu'une seule porte instrumentée sur deux.
