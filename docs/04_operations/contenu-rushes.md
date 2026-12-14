@@ -1,7 +1,7 @@
 ---
 statut: hypothèse
 domaine: operations
-maj: 2026-12-08
+maj: 2026-12-14
 source: "Session Claude Code du 2026-10-21 (17h-18h CEST, branche claude/exciting-babbage-hm0xps), construite sur chaine-contenu.md, contenu-drive.md, grille-contenu.md, conformite.md, identite-visuelle.md, le decisions-log (2026-08-20 → 2026-10-17) et le SOT archivé (Partie 6). PROPOSITION — rien n'y est tranché par Basekou."
 resume: "Le système rushes → pièces : trois objets (le rush indexé, la recette, le gabarit de format), six étapes dont trois outillées dans tools/contenu/, ce que le cerveau impose déjà, le premier lot proposé sur les trois gisements, et dix arbitrages — cinq rendus par Basekou le 21/10 au soir (PC, Bureau + disque, tiers, conformité cas par cas), cinq ouverts. ➕ § 11 (13/11) : le premier test d'accroches mesuré (S-09) — l'ouverture à la voix garde le mieux, ouvrir sur la fin perd la moitié des gens dès la 1ʳᵉ seconde ; observation à retester. ➕ 08/12 : ledje.mp4 (8 Go, Aboubakr) téléchargé avant expiration."
 ---
@@ -285,3 +285,5 @@ pour le système (les choix faits vidéo par vidéo restent dans la discussion d
 
 - *(File ÉTAT, Routine 07/12, source Zoho)* `[figé 07/12]` 📦 **`ledje.mp4`, 8 Go, reçu par SwissTransfer sur `basekou@ledje.fr` le 05/12 à 23h05, envoyé depuis `aboubacarsoukouna17@gmail.com`. LE LIEN EXPIRE LE 09/12 À 00h00.** ⚠️ Lu d'abord seul : ce qui est vérifié est l'adresse de l'expéditeur, le nom du fichier, la taille et la date d'expiration. **Le dossier ne porte aucune adresse mail d'Aboubakr**, donc le rapprochement se fait par le prénom et par le nom du fichier : **à confirmer par Basekou**. Aucune autre copie connue au dossier. ⇒ `contenu-rushes.md`
 - ✅ **08/12 — `ledje.mp4` téléchargé par Basekou ; c'est bien Aboubakr qui l'a envoyé.** Emplacement de rangement non précisé.
+- ✅ **14/12 — `Ledje.mp4` de Brian (364 Mo, SwissTransfer du 13/12) : téléchargé par Basekou** avant l'expiration du 16/12. Emplacement de rangement non précisé.
+- ✅ **14/12 — Rangement des fichiers lourds (`ledje.mp4` d'Aboubakr, `Ledje.mp4` de Brian) : dossier « rush » du PC, avec une copie sur le disque dur externe** (Basekou).
