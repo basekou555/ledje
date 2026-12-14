@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SiteHeader, SiteFooter, INSTAGRAM_URL } from './Chrome'
 import { trackEvent } from './lib/supabase'
+import { useMesurePage } from './lib/mesure'
 import { lienCanal } from './lib/canaux'
 import { lireMemo } from './Commander'
 
@@ -72,13 +73,18 @@ export default function CommandeConfirmee() {
   // c'est la fonction serveur `commande-payee` qui la contrôle.
   const session = new URLSearchParams(location.search).get('s') ?? ''
 
-  useEffect(() => {
     // ⚠️ Plus de `document.title` ici depuis le 2026-10-27 : le titre est
     // désormais posé dans le HTML SERVI (`scripts/pages.mjs`), qui est le
     // seul que lisent les robots de prévisualisation. L'écraser en JS
     // remettait l'ancien titre, plus court, dans l'onglet et dans Google.
-    trackEvent('commande_payee_retour')
-  }, [])
+  /* 2026-12-08 : le défilement et la sortie sont mesurés ici aussi, via le
+     crochet commun `useMesurePage` (`src/lib/mesure.ts`), qui émet aussi
+     l'événement de vue. Cette page n'émettait qu'UNE ligne — un visiteur
+     qui la lisait entière laissait la même trace que celui qui la fermait
+     aussitôt. Les commentaires datés de l'ancien effet sont conservés
+     au-dessus : ils expliquent pourquoi la mesure existe, et pourquoi le
+     titre ne se pose plus en JavaScript. */
+  useMesurePage('commande_payee_retour')
 
   return (
     <>

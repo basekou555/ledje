@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { submitAvis, trackEvent } from './lib/supabase'
+import { useMesurePage } from './lib/mesure'
 
 /* Page ledje.fr/avis — recueil d'avis après dégustation.
    L'ordre des questions est volontaire (le fait avant l'intention, la
@@ -43,9 +44,11 @@ export default function Avis() {
   const [done, setDone] = useState(false)
   const doneRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    trackEvent('avis_view')
-  }, [])
+  /* 2026-12-08 : défilement et sortie mesurés ici aussi, via le crochet
+     commun `useMesurePage` (`src/lib/mesure.ts`). Cette page n'émettait
+     qu'un seul événement — un visiteur qui la lisait entière laissait la
+     même trace que celui qui la fermait aussitôt. */
+  useMesurePage('avis_view')
 
   useEffect(() => {
     if (done && doneRef.current) {

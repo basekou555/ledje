@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { submitEmail, trackEvent } from './lib/supabase'
+import { useMesurePage } from './lib/mesure'
 import { SiteHeader, SiteFooter, HANDLE, INSTAGRAM_URL, TIKTOK_URL } from './Chrome'
 
 /* ════════════════════════════════════════════════════════════════
@@ -47,25 +48,13 @@ export default function App() {
   const [email, setEmail] = useState('')
   const [formState, setFormState] = useState<FormState>('idle')
 
-  const pageStart = useRef(Date.now())
-  const scroll50 = useRef(false)
-  const scroll100 = useRef(false)
-
-  useEffect(() => {
-    trackEvent('page_view')
-    const onScroll = () => {
-      const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100
-      if (!scroll50.current && pct >= 50) { scroll50.current = true; trackEvent('scroll_50') }
-      if (!scroll100.current && pct >= 95) { scroll100.current = true; trackEvent('scroll_100') }
-    }
-    const onUnload = () => trackEvent('page_exit', Math.round((Date.now() - pageStart.current) / 1000))
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('beforeunload', onUnload)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('beforeunload', onUnload)
-    }
-  }, [])
+  /* 2026-12-08 : cette mécanique vivait ici, en un seul exemplaire, et
+     l'accueil était donc la SEULE page mesurée. Elle est extraite telle
+     quelle dans `src/lib/mesure.ts` pour servir à toutes les pages —
+     avec deux défauts corrigés au passage, documentés là-bas :
+     `beforeunload` peu fiable sur mobile, et la division par zéro sur une
+     page plus courte que l'écran. */
+  useMesurePage('page_view')
 
   // Parallaxe du hero : la vidéo défile moins vite que le texte, ce qui crée
   // de la profondeur. Calculé en rAF et seulement tant que le hero est visible.
