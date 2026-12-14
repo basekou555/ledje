@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: operations
-maj: 2026-12-01
+maj: 2026-12-14
 source: "SOT §4.4, §2.1 (archive 2026-07-24) + décisions 2026-07-20/21 (page relais : HACCP, CERFA, email pro) ; mention « étiquetage/DDM » corrigée en « étiquetage/DLC » le 2026-09-03 ; mail des 3 questions envoyé à la DDPP 69 le 2026-09-08 (texte lu en séance)"
 resume: "Le réglementaire à boucler avant la première vente. 🔴 **URSSAF — LE POINT DÉCLARÉ CLOS LE 24/09 EST ROUVERT : relance du 07/10 sur une dette de cotisations, avec mention d'actions de recouvrement ; déclarer n'est pas payer.** Aucune décision prise, aucun montant au dépôt. ✅✅ **AGRÉMENT : LE SUJET EST FERMÉ LE 28/10 PAR LA DDPP 69 ELLE-MÊME — ni agrément ni dérogation pour un produit à base de miel, la déclaration d'activité du 14/08 suffit.** Son courrier 2026-8172 du 01/10, qui disait l'inverse, est une **erreur retirée par son auteur** ; la DDPP 56 avait raison depuis le 18/07. ⛔ **Il n'y a RIEN à déposer : le CERFA 13982 ne concerne pas ce produit.** ⚠️ **Ça ne ferme ni le PMS, ni l'étiquetage, ni la DLC, ni l'article 13 INCO, ni la traçabilité par lot.** · **GBPH apicole ÉCARTÉ**, orientation vers le GBPH JUS DE FRUITS — lu en entier le 09/10, **inapplicable à notre pH**. 🧾 **CFE / IFER : avis 2026 disponibles, adhésion au prélèvement jusqu'au 30/11, paiement au 15/12 — aucun montant au dépôt, il n'est lisible que dans l'espace professionnel.** + les trois adresses du dossier, le code APE 53.20Z à vérifier, et l'administratif marque (domaine, email pro Zoho, INPI différé). ➕ 01/12 : factures 2026-001 = H7, 2026-002 = O'Daba ; encaissements au 30/11 ; Indy pas fait."
 ---
@@ -342,3 +342,6 @@ resume: "Le réglementaire à boucler avant la première vente. 🔴 **URSSAF �
 
 - *(File ÉTAT, Basekou 30/11, session COO 13h13)* `[figé]` **NUMÉROTATION DES FACTURES TRANCHÉE : 2026-001 = H7, 2026-002 = O'Daba** (Basekou : « c'est écrit dans le Drive » ; vérifié le 30/11 : `facture-2026-001-h7.pdf` et `facture-2026-002-odaba.pdf`, dossier Drive « Factures émises », émises le 16/10). Clot la question ouverte le 01/10. ⚠️ Les deux PDF ne portent pas la même adresse d'émetteur (Lorient sur la 001, quai Perrache sur la 002). `[figé]` **Encaissements au 30/11** : Stripe relisible, aucun paiement depuis le 17/10 ; Rize payé en liquide ; **Amine relancé le 30/11, pas payé** ; **inscription Indy pas faite**. `[en discussion]` **H7** : Basekou en parlera peut-être à Francesco le 1/12 (facturer, ou passer en dégustation offerte par écrit). Montants : 💸 Comptabilité §⑮.
 - ↳ La même ligne est recopiée dans `canal-restaurant.md` (H7).
+- `[figé]` **14/12 — RC pro : pas rouverte pour l'instant, faute de budget** (Basekou). Risque assumé, daté.
+- `[figé]` **14/12 — Mentions légales : on garde l'adresse de Lyon, sujet non rouvert** (Basekou).
+- ⏳ **14/12 — Indy : à faire pendant les fêtes**, « on aura un peu plus de temps » (Basekou).

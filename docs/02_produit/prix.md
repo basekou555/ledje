@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: produit
-maj: 2026-10-19
+maj: 2026-12-14
 source: "SOT §1.7 + §5.0 (archive 2026-07-24) ; plafond B2C 2026-07-20 et grilles par canal 2026-07-24 (page relais + arbitrage Basekou)"
 resume: "Cible ≤ 2 €/cristal, précommande (1 €/cristal, min. 5 €), prix bouteille 33cl par canal (B2C en ligne : pack de 6 à 10 € = 2 € la bouteille payée + 1 offerte ; unité 2,50 € / C2B2C / B2B), et le piège : ne jamais communiquer sur le coût de revient."
 ---
@@ -179,3 +179,4 @@ Canette 1,50 € · Monster 3,50 € · Prime 3 €.
 - **B2B restaurateurs** : seul canal où l'on négocie réellement — prix de cession > 1,50 €, **plancher 1,50 € (⚠️ interne, jamais diffusé)**, concessions en bouteilles offertes — cf. `../03_marche/canal-restaurant.md`.
 
 Vigilance posée : coût de revient artisanal ≠ industriel — ne pas ancrer la communauté sur un prix intenable, ni vendre à perte pour le volume.
+- 💶 `[figé]` **14/12 — Grille énoncée par Basekou** : vente directe **2 €** la bouteille ; par un intermédiaire, prix public conseillé **≈ 1,50 € à 2,50 €**, au cas par cas. Le prix de cession à l'intermédiaire ⇒ 💸 Comptabilité.
