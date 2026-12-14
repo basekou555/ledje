@@ -239,3 +239,4 @@ resume: "Le canal qui VEND : un événement communautaire a écoulé 77 bouteill
 - ✅ **14/12 — Bilan du marché de Noël du 12/12, déclaré par Basekou** : *« on en a fait 52, il me reste 21 bouteilles »*. Les paiements par carte du jour sont lus dans Stripe (6 réussis, montants ⇒ 💸 Comptabilité) ; part en espèces, prix au stand et retours des clients : non précisés.
 - ✅ **Froid sur le stand** : de la glace achetée chez Promocash Lyon Gerland (compte ouvert le 11/12) pour la glacière. `[figé]` **Pour les prochains stands : des pains de glace plutôt que de la glace** (Basekou, 14/12).
   - ↳ **Précisé le 14/12 : 29 bouteilles vendues** au marché du 12/12 ; tout ce qui n'est pas dans Stripe a été payé en espèces. Coût de l'emplacement ⇒ 💸 Comptabilité.
+  - ↳ **Prix public au stand : 2 € la bouteille, « comme d'habitude »** (Basekou, 14/12).
