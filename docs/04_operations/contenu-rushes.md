@@ -1,9 +1,9 @@
 ---
 statut: hypothèse
 domaine: operations
-maj: 2026-12-14
+maj: 2026-12-15
 source: "Session Claude Code du 2026-10-21 (17h-18h CEST, branche claude/exciting-babbage-hm0xps), construite sur chaine-contenu.md, contenu-drive.md, grille-contenu.md, conformite.md, identite-visuelle.md, le decisions-log (2026-08-20 → 2026-10-17) et le SOT archivé (Partie 6). PROPOSITION — rien n'y est tranché par Basekou."
-resume: "Le système rushes → pièces : trois objets (le rush indexé, la recette, le gabarit de format), six étapes dont trois outillées dans tools/contenu/, ce que le cerveau impose déjà, le premier lot proposé sur les trois gisements, et dix arbitrages — cinq rendus par Basekou le 21/10 au soir (PC, Bureau + disque, tiers, conformité cas par cas), cinq ouverts. ➕ § 11 (13/11) : le premier test d'accroches mesuré (S-09) — l'ouverture à la voix garde le mieux, ouvrir sur la fin perd la moitié des gens dès la 1ʳᵉ seconde ; observation à retester. ➕ 08/12 : ledje.mp4 (8 Go, Aboubakr) téléchargé avant expiration."
+resume: "Le système rushes → pièces : trois objets (le rush indexé, la recette, le gabarit de format), six étapes dont trois outillées dans tools/contenu/, ce que le cerveau impose déjà, le premier lot proposé sur les trois gisements, et dix arbitrages — cinq rendus par Basekou le 21/10 au soir (PC, Bureau + disque, tiers, conformité cas par cas), cinq ouverts. ➕ § 11 (13/11) : le premier test d'accroches mesuré (S-09) — l'ouverture à la voix garde le mieux, ouvrir sur la fin perd la moitié des gens dès la 1ʳᵉ seconde ; observation à retester. ➕ 08/12 : ledje.mp4 (8 Go, Aboubakr) téléchargé avant expiration. ➕ 15/12 : la vidéo du 11/12 au soir n'est plus au Drive, probablement des rushes de la série (non vérifié)."
 ---
 
 # Le système rushes → pièces — proposition
@@ -287,3 +287,7 @@ pour le système (les choix faits vidéo par vidéo restent dans la discussion d
 - ✅ **08/12 — `ledje.mp4` téléchargé par Basekou ; c'est bien Aboubakr qui l'a envoyé.** Emplacement de rangement non précisé.
 - ✅ **14/12 — `Ledje.mp4` de Brian (364 Mo, SwissTransfer du 13/12) : téléchargé par Basekou** avant l'expiration du 16/12. Emplacement de rangement non précisé.
 - ✅ **14/12 — Rangement des fichiers lourds (`ledje.mp4` d'Aboubakr, `Ledje.mp4` de Brian) : dossier « rush » du PC, avec une copie sur le disque dur externe** (Basekou).
+
+### 15/12 — Réponse de Basekou
+
+- 🎬 **15/12 — La vidéo `20261211_190205.mp4` (3,28 Go, déposée au Drive « Lédjé contenu » le 12/12 à 14h20) n'est plus dans le Drive.** Selon Basekou, sans certitude : « c'étaient des rushes de la série, je pense ». Contenu non vérifié.
