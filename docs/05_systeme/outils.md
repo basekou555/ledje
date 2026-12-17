@@ -126,7 +126,7 @@ Les outils génériques de boîte mail passent par IMAP, fermé sur le plan grat
 
 **Le besoin, dit par Basekou** : *« il me faut un outil qui va chercher les vidéos que j'enregistre sur les réseaux sociaux, qui les lit et qui me propose un plan d'action pour le projet ou pour ma productivité »*.
 
-**Ce qui a été construit** : une trame, `ledje-veille`, et deux scripts dans `tools/veille/`. **État : écrits le 19/11, jamais lancés sur de vraies vidéos.**
+**Ce qui a été construit** : une trame, `ledje-veille`, et deux scripts dans `tools/veille/`. **État : écrits le 19/11, essayés le 20/11 sur trois liens** (résultat ci-dessous, sous « Premier essai »).
 
 | Temps | Qui | Avec quoi |
 |---|---|---|
@@ -146,6 +146,32 @@ Les outils génériques de boîte mail passent par IMAP, fermé sur le plan grat
 - La chaîne n'est pas automatique : c'est Basekou qui lance Claude Chrome à chaque lot.
 - `yt-dlp` est à installer sur le PC ; c'est la seule dépendance nouvelle.
 - Les vidéos appartiennent à leurs auteurs : usage privé d'analyse, fichier supprimé après lecture, rien au dépôt.
+
+**Premier essai, le 20/11** (un Instagram, un TikTok, un lien mort)
+
+- **Instagram : fonctionne de bout en bout**, sans connexion — contrairement à la limite supposée plus haut.
+- **TikTok : échoue** pour tous les liens (yt-dlp 2026.10.26, « Unexpected response from webpage request »). Le lien mort donne le même message. Piste non essayée : `--impersonate`, qui demande `curl_cffi`.
+- `lire.py` plantait à la transcription (PyAV 19 incompatible avec faster-whisper 1.2.1) : corrigé, le son passe par ffmpeg.
+- Claude Chrome était connecté sur **its.ledje**, qui n'a pas les collections « IA » et « Création de contenu ». La vraie veille se fera sur le compte personnel de Basekou.
+- `yt-dlp` est installé sur le PC.
+
+**30/11 : TikTok passe.** yt-dlp mis à jour (2026.11.24) et `curl_cffi` installé (`pip install curl_cffi`). Sans `curl_cffi`, même la dernière version échoue avec le même message ; avec lui, yt-dlp se présente comme Chrome tout seul, sans option ni cookies. Testé sur un lien (matteocourquin) : titre, durée et sous-titres français récupérés.
+
+**Ce que la veille du 20/11 a fait entrer** (38 vidéos lues ; détail des choix dans `backlog.md`, section du 20/11)
+
+| Outil | Où | État au 20/11 |
+|---|---|---|
+| `stop-slop` (hardikpandya, MIT, commit 8da1f03) | `.claude/skills/stop-slop/`, plus `references/francais.md` ajouté pour lédjé | Au dépôt, **non essayé** sur une vraie légende |
+| Agent Desktop (Vercel Labs, Apache-2.0) | PC de Basekou, `npm install -g agent-desktop`, version 1.3.1 | Installé, accès accessibilité accordé, lecture des applications vérifiée. **Non essayé sur CapCut** : à faire CapCut ouvert, sur signal de Basekou. Agit sans prendre la souris (« headless »), mais ne pas le lancer pendant qu'il travaille sans son accord |
+| Openverse | `tools/contenu/pc/bruitages.py` | Essayé : cherche, télécharge, note la source. Domaine public seulement (CC0, PDM). 20 résultats au plus par recherche sans compte (au-delà : erreur 401) |
+| `/ig-human` (Instagram Agent Skill) | — | **Non retenu** : ses scripts et son lexique sont en anglais, `stop-slop` couvre le même besoin plus simplement |
+| Impeccable (pbakaus, Apache-2.0) | `npx impeccable detect <url>`, sans installation durable ; télémétrie coupée (`~/.impeccable/config.json`) | **Essayé sur ledje.fr** : contraste de l'or #a9740f sur crème à 3,9:1 (il faut 4,5:1), police Inter jugée trop commune, un mot seul en fin de paragraphe. Le plus utile des cinq. Mode « live » : régler `IMPECCABLE_LIVE_COPY_AGENT=chat`, sinon son bouton peut lancer Claude sans garde-fou |
+| Taste (Leonxlnx, MIT) | lu, non installé | **Essayé en critique** : remarques justes (apparition au défilement, premier écran sans fait concret, offre trop bas), mais il impose un style (modèles, palette tirée au hasard). À prendre comme grille de critique, jamais comme constructeur |
+| Awesome Design (VoltAgent, MIT) | lu | Fichiers `DESIGN.md` de marques, presque toutes tech. Utile pour des chiffres (espacements, boutons), pas pour une direction. Ne pas copier l'identité d'une autre marque |
+| Playwright CLI (Microsoft, Apache-2.0) | `npm install -g @playwright/cli`, installé | **Essayé** : captures mobile pleine page de ledje.fr. Fait doublon avec le navigateur de la session |
+| img2threejs | — | **Écarté** : ne tourne pas sous Windows |
+| marketingskills : `offers`, `cro`, `public-relations`, `referrals`, `pricing` (coreyhaines31, MIT, commit 5b2b400) | `.claude/skills/<nom>/`, sans leurs `evals/` ; contexte lédjé dans `.claude/product-marketing.md` | Ajoutés le 20/11 à la demande de Basekou, **non essayés**. En anglais et pensés pour le logiciel : les fiches du dépôt passent avant eux, conformité obligatoire |
+| Apify, Google Maps Scraper | connecteur Apify | **Essayé** : 15 commerces en une minute pour environ 0,08 $ (plafond minimum 0,50 $ par lancement). Pas de données personnelles de dirigeants |
 
 ## 🧹 Configuration Claude — tri du 2026-11-10
 

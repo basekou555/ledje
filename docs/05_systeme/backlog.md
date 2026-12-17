@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: systeme
-maj: 2026-11-29
+maj: 2026-12-08
 source: "SOT Partie 11 (archive 2026-07-24) — annotations d'état 24/07"
 resume: "Les pistes ouvertes et actions en attente. ⚠️ Nettoyé le 2026-08-24 : deux items reposaient sur des décisions annulées (retour designeuse, éviction des formats sensoriels) — supprimés avec leur motif. Items 19 et 20 ajoutés le 2026-08-31 : reprendre le site sur le fond (grief non encore dicté) et le rendre mesurable (l'instrumentation ne dit ni la source, ni les pages, ni la durée). ⚠️ Item 19 : le site a été mis « en construction » le 2026-09-03 (PR #65, hors séance) avant que le grief soit écrit ; le **grief est dicté depuis le 07/09** et le site devient une **VITRINE** ; 🔕 **dépriorisé le 08/09 sur consigne de Basekou — l'item reste ouvert mais sort des relances, c'est lui qui le rouvrira.**"
 ---
@@ -80,6 +80,46 @@ Les instructions du projet disent « une fiche appartient à une session ; avant
 
 **Question close.** Une passation ne se dépose plus dans la file : elle s'écrit en un bloc daté dans la section « Passations à descendre » de la page ÉTAT, créée le 17/11, plafonnée à deux passations en attente. La file garde son plafond de dix lignes pour les faits isolés. Les deux se vident par une séance Claude Code, qui descend puis supprime ; elle les compte à sa propre passation (`ledje-passation`, variante A, point 5). Décision de Basekou du 17/11.
 
+## 2026-11-20 — Retenu après la veille enregistrée (38 vidéos lues)
+
+Basekou a retenu six actions le 20/11, tirées de ses vidéos enregistrées (trame `ledje-veille`).
+
+1. **Refaire les profils Instagram et TikTok** : nom avec le service et la ville, bio, stories à la une en parcours (« Commence ici », « Où la trouver », « Questions », « Retours », « Coulisses »), un post épinglé « Commence ici ». Source : Serwaa, tom_lans. ✅ **Textes choisis par Basekou le 20/11 (version A des deux côtés)** : Instagram, nom « lédjé · eau miellée », bio « Eau miellée faite à la main à Lyon. / De l'eau de source et du miel français. Rien de plus. / Commande ici ⬇️ », lien `?utm_source=ig` ; TikTok, nom « lédjé · eau miellée », bio « Je lance lédjé, une eau miellée faite à la main à Lyon 🍯 », lien `?utm_source=tk`. Reste à faire : les stories à la une (la « process » actuelle a une musique, contraire à la règle « pas de musique ») et les épinglés. Le compte TikTok de la marque est `@its.ledje` (relevé le 20/11).
+2. **L'effet « boisson qui s'illumine » dans CapCut** (stevenwommack) : photo de bouteilles sous-exposée, détourage CapCut, luminosité remontée bouteille par bouteille, texte calé sur l'allumage. **Premier pas** : la photo, au prochain tournage.
+3. **La veille ×3 sur les comptes de la niche** : vues des 12 derniers reels, médiane du compte, reels à 3 fois la médiane, accroches reprises en version lédjé. Point de départ : `Ledje rush bureau\_montages\recherche-comptes-niche-2026-11-04.md`. **Premier pas** : relevé Instagram par Claude Chrome (le 04/11, sans connexion, aucune vue n'était visible).
+4. **Des textes moins « IA »** : skill `stop-slop` ajouté au dépôt (MIT), avec un complément français. À comparer avec ChatGPT sur une légende avant d'en faire un passage obligé.
+5. **Agent Desktop** (Vercel Labs, Apache-2.0) : installé sur le PC le 20/11, version 1.3.1. **Non essayé sur CapCut** : il faut CapCut ouvert, donc sur signal de Basekou.
+6. **Bruitages libres Openverse** : `tools/contenu/pc/bruitages.py`, domaine public seulement. Essayé le 20/11 (trois sons téléchargés).
+
+**Écartés le même jour, à ne pas reproposer sans fait nouveau** : « commente un mot, reçois le lien » par ManyChat (gratuit limité à 25 contacts par mois depuis mars 2026) ; OmniRoute (envoie les conversations chez d'autres fournisseurs) ; ReelCut Editor (payant, doublon de la chaîne de montage) ; le second cerveau Instagram de 0xloucash (exige les identifiants du compte).
+
+### 2026-11-20 (soir) — Ce que Basekou ajoute après lecture du tableau
+
+**Le site n'est plus une vitrine : on peut commander dessus** (Basekou, 20/11). Ce qui est écrit ailleurs au dépôt sur la « vitrine » (décision du 08/09, item 19) est dépassé. Et même vitrine, il se perfectionne.
+
+**Idées de posts Instagram retenues** (Basekou : « bonne idée pour les posts, même si ce ne sont pas des pubs »). Tirées des formats de pubs fixes d'amine.slprotocole, adaptés à lédjé :
+- « N'achète pas lédjé si… » (tu veux des bulles, tu veux très sucré) ;
+- « Lettre du fondateur » ;
+- capture d'une commande sur ledje.fr (« Screen du panier ») ;
+- « Brouillon » dessiné à la main : eau + miel = lédjé ;
+- « Pose tes questions » ;
+- « Notes iPhone » (la liste du jour de production) ;
+- « Affiche disparu » (la dernière bouteille du lot) ;
+- « Témoignage client » (avec l'accord de la personne) ;
+- ⚠️ « Nous vs Eux » : jamais un concurrent nommé ; face à « un soda classique », seule la formule de `../01_adn/conformite.md` sur le sucre, mot pour mot.
+
+**Idées de contenu retenues** : le défi « mets pause au bon moment », dont l'image cachée donne un avantage (robertmckeaveney ; jeu d'adresse, pas de hasard) ; les effets Canva pour les carrousels (flou « verre dépoli », image qui sort du cadre, puzzle, animation sur trajectoire : social.julie, anas_graphics07, creativebee) ; le zoom « de l'espace jusqu'au lieu » (sdlabs.ai, générateur vidéo ; le texte à l'écran ne se génère pas par IA). Antoine (spambusiness) : Basekou se reconnaît dans son style, une anecdote personnelle reliée au sujet, racontée longtemps.
+
+**Les règles de Myriam Fernandes** (négocier, relancer, écrire un mail) entrent dans les process : `../03_marche/relance-negociation-mail.md`.
+
+**Outils de design essayés sur ledje.fr le 20/11** (détail dans `outils.md`) : Impeccable a trouvé deux défauts réels (texte or #a9740f sur crème à 3,9:1 au lieu de 4,5:1 ; police Inter jugée trop commune) ; Taste donne une critique utile mais impose un style ; Awesome Design sert de référence de chiffres (espacements, boutons) ; Playwright CLI marche mais fait doublon avec le navigateur de la session ; img2threejs ne tourne pas sous Windows. **Point à vérifier en session site** : sur une capture pleine page, plusieurs blocs restent vides (apparition au défilement) ; à voir sur un vrai téléphone avant de corriger.
+
+**Contacts d'entreprises par Apify, essayé le 20/11** : Google Maps Scraper, 15 épiceries « africaines » à Lyon en une minute, pour environ 0,08 $ (minimum de 0,50 $ de plafond par lancement). 13 numéros de téléphone, 4 adresses mail, 4 comptes Instagram. Aucune donnée personnelle de dirigeant demandée (option payante, et RGPD). La liste n'est pas au dépôt : elle va dans Notion si Basekou s'en sert.
+
+**marketingskills (Corey Haines, MIT, 53 skills en anglais, pensés pour le logiciel)** : la moitié fait doublon avec les plugins installés. Cinq apportent du neuf : `offers`, `cro`, `public-relations`, `referrals`, `pricing`. À installer un par un, pas le pack entier. ✅ **Installés le 20/11 au soir** sur demande de Basekou (`outils.md`).
+
+**Apify, second passage le 20/11** : 60 commerces à Lyon (restaurants africains, épiceries fines, traiteurs halal), 53 gardés après tri, dans `Bureau\prospection-lyon-apify-2026-11-20.csv` (hors dépôt). À verser dans Notion si Basekou s'en sert. Une piste à noter : La Maison du Miel (Lyon 4), une boutique de miel.
+
 ## 2026-11-24 — À regarder en profondeur avec Basekou : comment le SOT gère ce qui est remplacé
 
 *(Demandé par Basekou le 24/11 : « faudra qu'on regarde ce système en profondeur pour le SOT ».)* `[en discussion]`
@@ -96,3 +136,38 @@ Les instructions du projet disent « une fiche appartient à une session ; avant
 ## 2026-11-25 — `[idée]` L'industrialisation, évoquée en visio
 
 *(Descendu de la file ÉTAT le 29/11.)* Pistes évoquées le 25/11 : un prêt d'honneur ou un investisseur spécialisé en alimentaire, et le passage à la **canette** (minimum de commande ≈ 5 000 à 10 000 unités) plutôt qu'à la bouteille (≈ 100 000). Rien n'est décidé. Montants : 💸 Comptabilité.
+
+## 2026-11-29 — Veille relancée (10 nouvelles vidéos : 5 Instagram, 5 TikTok)
+
+Lu par la session depuis Chrome, comptes perso basek.diaby et basekou.ip, en lecture seule. Pistes à confirmer par Basekou avant d'en faire des tâches.
+
+**Contenu** :
+- Partir d'un sujet large qui parle à tout le monde, puis resserrer jusqu'à lédjé (evann.chatraix, « contenu d'attention »). ⚠️ Le « problème » de départ ne touche jamais au corps ni à la santé.
+- Garder la réponse pour la fin de la vidéo (lucureau) : sert le dilemme des épisodes 0 → 1M.
+- Sur la boisson au miel, presque rien n'a encore été promis : une promesse simple suffit (clement.sao, d'après *Breakthrough Advertising*). Ses exemples (sommeil, ventre) sont des envies liées au corps, interdites ici ; les envies permises : le goût, le frais, le fait main, la tradition.
+
+**Prospection** : écrire un script d'appel pour les commerces de la liste Apify du 20/11, d'après alexisentreprend : présentation en 30 secondes, créneau proposé par une question fermée (« demain 15 h ? »), et pour chaque objection, admettre, citer un autre client, redemander (méthode d'Alex Hormozi). ⚠️ Écarter ses ruses (faire croire qu'on connaît le patron, ton sec avec la personne qui décroche) : les commerces de quartier se parlent. À relier à `../03_marche/relance-negociation-mail.md`.
+
+**Montage** : transitions en mouvement plutôt que des coupes sèches (glissement, vitesse lente puis rapide, léger flou), faisable dans CapCut avec images clés et courbes de vitesse (yass.views). À tester sur une ouverture d'épisode, sans en abuser. Galerie gratuite d'effets vidéo expliqués, citée par yann.hmd (nom prononcé « icandi », probablement Eyecannndy : à vérifier).
+
+**Site** : règle des coins arrondis, arrondi extérieur = arrondi intérieur + marge (matteocourquin). Petite finition pour la prochaine session site.
+
+**Outils** : Open Higgsfield (johan.agentic) désigne plusieurs projets communautaires, aucun officiel ; le plus cité (Anil-matcha/Open-Higgsfield-AI, MIT) fait tourner les modèles avec des clés API payantes. Rejoint la piste « générateur vidéo après Higgsfield » ; licence à vérifier avant tout usage.
+
+**Écarté** : outils d'animation en code (azagel_off, déjà tranché : Remotion ou CapCut) ; rangement des rushes (aston_4boys, déjà couvert par les outils de dérushage) ; anciens favoris TikTok (rap, 2022-2025, hors sujet).
+
+## 2026-12-08 — Veille relancée (5 nouveautés Instagram, 6 favoris TikTok)
+
+Lu par la session depuis Chrome, en lecture seule. Deux navigateurs sont connectés : TikTok basekou.ip est dans l'un, Instagram basek.diaby dans l'autre ; its.ledje occupe le reste. Vérifier le compte avant de lire.
+
+**Contenu (envoyé à la session Monteur le 08/12)** :
+- **Phrase d'ancrage** juste après l'accroche, pour dire au spectateur pourquoi ça le concerne : « si toi aussi… », l'urgence, ce que ça coûte, l'habitude remise en question (lagenerationf, partie 3). ⚠️ La dernière ne glisse jamais vers la santé.
+- **Déroulé en 4 temps** : moment vécu, ce que le problème coûte, le déclic (« je croyais que… en fait… »), la solution qu'on applique (lagenerationf, partie 2, d'après la théorie de Kolb). Colle à la structure d'épisode 0 → 1M.
+- **35 sujets qui créent du lien** (alexpaulgeorges) : réserve de sujets pour la série 0 → 1M (premier client, failli abandonner, coulisses…). ⚠️ Feu vert de Basekou avant de tourner « premier mois à 10 000 € » (chiffre d'affaires), « les mythes du secteur » (risque d'allégation santé) et « opinions tranchées sur le secteur » (aucun concurrent nommé).
+- **Inspiration de forme** (mlk.bsn_, compte qui marche bien) : face caméra, texte dit d'un souffle, voix posée, une seule idée. Le fond est religieux : hors du compte lédjé tant que la règle actuelle tient. Lié à la réflexion du 07/12 sur le positionnement, non tranchée.
+
+**Événement** : gala du Centre d'Excellence An-Nour, 19/12 à Lyon (affiche, inscription en bio). Si c'est un dîner assis, il tombe dans les « galas à dîner assis » que `../03_marche/canal-evenementiel.md` propose d'écarter (tri non tranché). À Basekou de dire.
+
+**Écarté** : favoris TikTok récents = quatre vidéos de Basekou lui-même, un sujet de santé (don de selles) et un clip Twitch de foot ; rien pour la veille.
+
+**Outil** : la transcription a pris 20 à 40 min par vidéo au lieu d'une ou deux, parce que quatre programmes Python tournaient en même temps sur le PC. Pour la prochaine veille, lancer la lecture quand le PC est libre.
