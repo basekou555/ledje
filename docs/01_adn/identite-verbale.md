@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: adn
-maj: 2026-12-14
+maj: 2026-12-20
 source: "Base de connaissance de marque V1 (sections 10, 11, 12) comme texte de base, complétée par la fiche antérieure (SOT §2.1-2.4) et les décisions Com datées : 2026-07-20 mots du goût, 2026-07-29 tutoiement et langue, 2026-07-30 « accessible », 2026-07-31 casse et accents, 2026-08-17 étymologie diakanké, signature et accroche non tranchées"
 resume: "Comment Lédjé parle : le nom, la personnalité, le ton, le langage et le lexique, l'architecture des messages. ⚠️ La signature ET l'accroche ne sont PAS tranchées. ✅ **2026-10-06 — LA RÈGLE RELIGION REÇOIT SON CRITÈRE OPÉRATIONNEL (positionnement arrêté par Basekou) : la sunna se nomme À L'ORAL et SEULEMENT devant un public dont on sait qu'il est musulman ; jamais sur les réseaux, jamais sur un support écrit public — y compris une affiche en mosquée. Deux critères : le CANAL et la CONNAISSANCE DU PUBLIC. Ce n'est pas un assouplissement du 29/07, c'est sa condition d'application.** ⚠️ **Second registre réservé à l'oral après les arguments de santé (30/09) — même forme, donc même limite : une règle orale ne laisse aucune trace.**"
 ---
@@ -88,6 +88,8 @@ Simple · direct · chaleureux · sûr de lui (ne pas s'excuser d'exister) · é
 **Elle s'exprime en français**, sans anglicismes de façade *(acté le 2026-07-29)* : sa force est d'être d'ici.
 
 On **élève**, on ne dénonce pas, on ne donne pas de leçons.
+
+**La rencontre comme manière de parler** *(décidé par Basekou le 2026-12-20)* : la rencontre est le cœur de l'univers et l'état d'esprit de toute la communication (ligne détaillée dans `../03_marche/grille-contenu.md`). Pour le ton, ça veut dire : parler **avec** plutôt qu'**à** (plus de questions et d'invitations, moins d'affirmations) ; considérer chaque réponse à un commentaire ou à un message comme une rencontre ; laisser plus de place aux gens rencontrés qu'à la marque elle-même.
 
 | La marque est… | La marque n'est pas… |
 |---|---|

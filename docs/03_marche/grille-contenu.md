@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-15
+maj: 2026-12-20
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11. ➕ 01/12 : profils IG/TikTok restés sur une branche non fusionnée ; brief Aboubakr fermé, formats et live ; call Brian ; plans et 8 lieux du tournage de Paris. ➕ 14/12 : programmation de la semaine du 14 au 20/12 proposée par la session Com (en discussion). ➕ 15/12 : la semaine du 14 au 20/12 tourne sur une hypothèse de la session Com, Basekou n'ayant pas tranché. ➕ 15/12 : la programmation de la semaine n'a pas été lancée."
 ---
@@ -35,6 +35,28 @@ resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiab
 Le contenu n'a pas à vendre aujourd'hui. Il doit rendre **crédible et désirable**.
 
 **Les hooks parlent uniquement au consommateur.** Aucun contenu n'est dédié aux professionnels — le restaurateur tire sa réassurance en passant, il n'est pas l'audience adressée.
+
+## L'état d'esprit des réseaux : la rencontre *(décidé par Basekou le 2026-12-20, ≈ 01h55-01h58)*
+
+**La rencontre est le cœur de l'univers de lédjé**, et elle devient **l'état d'esprit de tous les réseaux** (Instagram, TikTok) **et de la manière de communiquer**. Ce n'est pas une série : c'est une ligne qui traverse tous les formats et les quatre niveaux. On commence par le contenu, le plus accessible ; l'identité visuelle suivra et s'ajustera.
+
+**La ligne** : chaque contenu montre une rencontre — entre le miel et l'eau, entre des gens, entre ce qu'on a reçu et la vie d'aujourd'hui. *(Origine : la « grande idée » de `../visual/ledje-visual-language.md` et l'intention posée dès juin-juillet 2026, « créer un univers autour de quelque chose de simple », restées peu appliquées jusqu'ici.)*
+
+**La question filtre** : *qu'est-ce qui se rencontre ici ?* Sans réponse, le contenu n'est pas dans l'univers, même s'il est bon.
+
+**Les trois angles**, tous permis :
+
+| Angle | Ce qui se rencontre | Où il travaille surtout |
+|---|---|---|
+| Les matières | le miel touche l'eau (la goutte, le nuage doré, le verre qui s'éclaire) | le geste, la sensation — l'instant miel-eau comme **signature visuelle récurrente** |
+| Les gens | ce que la bouteille provoque : une discussion, une découverte, une table partagée | le produit en situation, le terrain, les rushes de la série relus avec ce prisme |
+| Les mondes | ce qu'on a reçu (la maison, les boissons de la famille, l'Afrique de l'Ouest, le Maghreb) et la vie d'aujourd'hui (la ville, le snack, le trajet) | l'écrit, le nom (« lé, le miel. djé, l'eau. »), le niveau 4 |
+
+**Dans la manière de parler** (détail dans `../01_adn/identite-verbale.md` § 3) : on parle **avec**, pas **à** ; répondre aux commentaires et aux messages fait partie de l'univers ; les gens qu'on rencontre apparaissent plus souvent que la marque *(personnes filmées autres que Basekou : au cas par cas, règle inchangée)*.
+
+**Ce qui ne change pas** : la conformité, la religion jamais à l'écrit, aucune nostalgie ni caricature (filtres du territoire).
+
+**Le test « compris sans un mot »** (brief moodboards, juillet 2026), jamais appliqué jusqu'ici, sert désormais de test aux pièces qui portent cette ligne.
 
 ---
 
@@ -247,6 +269,7 @@ Dans l'ordre. Le premier est éliminatoire.
 3. **Territoire** — les cinq questions filtres (`../01_adn/territoire-de-marque.md`), en particulier « est-ce que Lédjé pourrait réellement dire cette phrase comme ça ? ».
 4. **Identité** — est-ce que ça installe une image visuelle qui va changer ?
 5. **Ton** — on tutoie, en français, on élève sans donner de leçon.
+6. **Rencontre** — qu'est-ce qui se rencontre ici ? *(ajouté le 2026-12-20, cf. « L'état d'esprit des réseaux »)*
 
 ---
 
