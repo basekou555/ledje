@@ -258,6 +258,8 @@ Conséquence assumée : **le volume viendra des formats IA** (l'évidence, le d�
 
 🔴 **L'ACCROCHE « De l'eau et du miel. Rien de plus. » N'A JAMAIS ÉTÉ TRANCHÉE.** **L'item 1 du backlog est SUSPENDU depuis le 19/08 — *« l'accroche n'est pas tranchée, la décision du 24/07 a été annulée »* — et son rouvreur est Basekou.** ➡️ **Le flyer tranche donc DE FAIT ce que le backlog tient pour ouvert.** 📌 **Ce n'est pas un reproche : un support doit bien dire quelque chose. Mais si cette accroche part en public, elle cesse d'être une option.**
 
+📌 **2026-12-20 — Basekou pose la phrase du projet : « De l'eau, du miel, rien de plus. »** *(journal du 20/12)*. Elle diffère d'un mot de la formulation de l'étiquette O'Daba. Ce qu'elle tranche pour l'accroche du site (backlog item 1) reste à dire par Basekou à la session Site ; rien n'est réécrit ici.
+
 ⛔ **DEUX CHOSES QUE JE NE PEUX PAS JUGER SUR UNE IMAGE, et que je ne juge donc pas** : ① **si la photo de bouteille est la PHOTO IA à remplacer** *(règle du 02/09, suspendue le 09/09 avec condition de sortie — remplie depuis le lot étiqueté du 30/09)* ; ② **vers quoi pointe le QR code.** 📌 **Les deux se répondent en une phrase de Basekou.**
 
 ## Le filtre avant publication
@@ -447,3 +449,8 @@ Pas les vues. Deux signaux comptent à ce stade : **un restaurateur démarché a
 - *(File ÉTAT, Session Com 14/12, ≈ 17h25)* `[en discussion]` 🎬 **SEMAINE DU 14 AU 20/12 : HYPOTHÈSE PRISE PAR LA SESSION COM, Basekou n'ayant pas tranché** (« j'ai pas compris les questions et l'intérêt », 14/12 ≈ 17h20). On publie la semaine du 11/12 telle quelle, 18h30 sur `@its.ledje` (TikTok et Instagram) : lun 14 extrait 04 · mar 15 « trouve la bouteille » v3 · mer 16 extrait 06 · jeu 17 marché du 12/12 (rushes à localiser ; à défaut, la vidéo de Brian `Ledje.mp4`) · ven 18 extrait 05 · sam 19 extrait 09. Les 5 extraits mis de côté ne sortent pas cette semaine : 02 (« deux semaines de durée de vie »), 08 (cristal, « premiers au monde », Holy nommé), 10 (« médecine prophétique », « le seul au monde ») écartés ; 03 (la sunna, sa peur de « vendre de la religion ») en réserve tant que le positionnement n'est pas tranché ; 07 (blague de 9 s) en réserve. Programmation confiée à la session contenu (PC). ⇒ `grille-contenu.md`
 
 - ⛔ **15/12 — La programmation de la semaine du 14 au 20/12 n'a PAS été lancée** (Basekou, 15/12 ≈ 16h30). Rien n'est publié depuis lundi : l'hypothèse de la session Com ci-dessus n'a pas été appliquée.
+
+### 📥 Reçu du fil Com le 20/12 ≈ 02h00 (recopié tel quel, règle du 30/11)
+
+- `[constaté 20/12]` 📱 **Audit du compte Instagram @its.ledje** : 7 publications, 198 abonnés, uniquement du niveau 1, aucune rencontre, trois familles visuelles et un fond vert contraire à la palette de travail. Les mentions « 100 % naturelle » et « sans conservateur » sont publiées sans être couvertes par `conformite.md`, c'est à vérifier. *(Vérifié par MAJ SOT le 20/12 : `conformite.md` ne cite ni « naturel » ni « conservateur ». Point signalé à Basekou, non tranché.)*
+- `[idée]` 🖼️ Un prompt d'image de feed type « rencontre » est dans `/mnt/project-files/com/prompt-feed-rencontre_2026-12-20.md`, sans verdict pour l'instant. *(Il entre à `ledje-asset-log.md` une fois jugé par Basekou.)*
