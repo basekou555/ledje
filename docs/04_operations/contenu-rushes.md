@@ -3,7 +3,7 @@ statut: hypothèse
 domaine: operations
 maj: 2026-12-19
 source: "Session Claude Code du 2026-10-21 (17h-18h CEST, branche claude/exciting-babbage-hm0xps), construite sur chaine-contenu.md, contenu-drive.md, grille-contenu.md, conformite.md, identite-visuelle.md, le decisions-log (2026-08-20 → 2026-10-17) et le SOT archivé (Partie 6). PROPOSITION — rien n'y est tranché par Basekou."
-resume: "Le système rushes → pièces : trois objets (le rush indexé, la recette, le gabarit de format), six étapes dont trois outillées dans tools/contenu/, ce que le cerveau impose déjà, le premier lot proposé sur les trois gisements, et dix arbitrages — cinq rendus par Basekou le 21/10 au soir (PC, Bureau + disque, tiers, conformité cas par cas), cinq ouverts. ➕ § 11 (13/11) : le premier test d'accroches mesuré (S-09) — l'ouverture à la voix garde le mieux, ouvrir sur la fin perd la moitié des gens dès la 1ʳᵉ seconde ; observation à retester. ➕ 08/12 : ledje.mp4 (8 Go, Aboubakr) téléchargé avant expiration. ➕ 15/12 : la vidéo du 11/12 au soir n'est plus au Drive, probablement des rushes de la série (non vérifié). ➕ 19/12 : écart, la vidéo du 11/12 est toujours au Drive (non supprimée). ➕ 19/12 : la vidéo du 11/12 est bien au Drive, Basekou doit la regarder."
+resume: "Le système rushes → pièces : trois objets (le rush indexé, la recette, le gabarit de format), six étapes dont trois outillées dans tools/contenu/, ce que le cerveau impose déjà, le premier lot proposé sur les trois gisements, et dix arbitrages — cinq rendus par Basekou le 21/10 au soir (PC, Bureau + disque, tiers, conformité cas par cas), cinq ouverts. ➕ § 11 (13/11) : le premier test d'accroches mesuré (S-09) — l'ouverture à la voix garde le mieux, ouvrir sur la fin perd la moitié des gens dès la 1ʳᵉ seconde ; observation à retester. ➕ 08/12 : ledje.mp4 (8 Go, Aboubakr) téléchargé avant expiration. ➕ 15/12 : la vidéo du 11/12 au soir n'est plus au Drive, probablement des rushes de la série (non vérifié). ➕ § 12 (19/12) : nouvelle méthode de montage de la série — un premier jet avec toutes les bonnes prises numérotées à l'écran, Basekou choisit en le regardant (un aller-retour) ; tri des plans d'insertion ; audit des rushes du 11/12 et consignes de tournage ; rushes 17/12 et 18/12 sur PC + disque D:. ➕ 19/12 : écart, la vidéo du 11/12 est toujours au Drive (non supprimée). ➕ 19/12 : la vidéo du 11/12 est bien au Drive, Basekou doit la regarder."
 ---
 
 # Le système rushes → pièces — proposition
@@ -299,3 +299,42 @@ pour le système (les choix faits vidéo par vidéo restent dans la discussion d
 ### 19/12 — Réponses de Basekou au digest
 
 - 🎬 **19/12 — La vidéo `20261211_190205.mp4` est toujours au Drive** (compte `basekou.diaby.pro`, non supprimée, inchangée depuis le 12/12, vérifiée en séance). Le constat du 15/12 était faux pour ce fichier. Basekou doit la regarder.
+## 12. Montage de la série : la méthode du 19/12 *(décidée par Basekou)*
+
+**Pourquoi** : sur l'épisode 1 v4 (tournage du 11/12, 16/12), Basekou relève des mots coupés au
+milieu, des coupes mal calées, des « euh » restés, et des insertions qui reprennent toujours les
+mêmes passages. Il corrige trop, faute de structure : « il faut qu'on structure aussi tout ça ».
+Retours consignés dans `_montages\regles-montage.json` (PC), le 19/12.
+
+- `[figé 19/12]` **Un premier jet, puis le choix de Basekou : un seul aller-retour.** Le premier jet
+  retire du rush tout ce qui est inutile (blancs, passages ratés, moments entre deux prises) et garde
+  **toutes les prises complètes**, chacune numérotée à l'écran (ex. « 3-B » = phrase 3, 2ᵉ prise).
+  Coupes sur les silences, son et lumière réglés, insertions proposées dans la vidéo avec la mention
+  « proposition ». Basekou regarde, dicte ses choix (« 3-B, 4-A… »), on monte la version presque
+  finale. *Remplace le choix des prises sur papier : « j'ai aucun moyen de savoir c'est quoi les
+  meilleures prises sans les voir ».*
+- `[figé 19/12]` **Plans d'insertion** : produit ⇒ banque d'images libre si générique, IA si c'est la
+  bouteille Lédjé (à partir de vraies photos, rien d'inventé) ; écrans ⇒ captures faites par Claude ;
+  lui et sa vie ⇒ il filme une courte liste réutilisable (~10 plans) ; entre-deux ⇒ photos du
+  téléphone, ou rester face caméra. La liste de 74 plans « à filmer » de `episodes.json` n'est pas
+  tenue : « la plupart je vais pas les faire ».
+- `[figé 19/12]` **Contrôles bloquants à ajouter** à `_outils/verifier_regles.py` avant livraison :
+  mot coupé à une coupe interne, « euh », plan répété (lien avec la base Notion « Banque de plans »,
+  colonne « Utilisé dans »). Aujourd'hui l'outil ne contrôle que le début et la fin : c'est pourquoi
+  la v4 est passée à 0 ❌. **Pas encore fait.**
+- **Exemple sur l'épisode 1 (19/12, avant la méthode du premier jet)** : un découpage écrit,
+  `_montages\serie-0-1M\E1-2026-12-11\decoupage-E1_2026-12-19.html` (23 phrases, 18 plans uniques,
+  8 questions à Basekou). Sert de matière au premier jet ; ses 8 questions restent ouvertes.
+- **Audit des rushes du 11/12 (mesuré, rien écouté à l'oreille)** : 4K HEVC ~300 Mo/min ; son trop
+  fort (−10 LUFS, crêtes +0,9 dBTP, saturé sur plus de la moitié des secondes) ; ~30 reprises en
+  6 min 40, presque toutes sans silence avant (médiane 0,06 s) ; ~4,5 « euh »/min ; image nette mais
+  visage ~0,8 diaph plus sombre que le fond ; regard souvent hors objectif.
+  **Consignes proposées pour les prochains tournages** : 1 s de silence bouche fermée avant et après
+  chaque phrase ; quand ça accroche, s'arrêter et reprendre toute la phrase ; baisser le gain du micro
+  (crêtes sous −6 dB, test de 10 s) ; dire le numéro de prise ; tenir 2 s de regard caméra à la fin ;
+  un fichier par partie ; filmer ses plans « toi » le jour même, en deux variantes.
+- **Rushes du 17/12 (22 vidéos, ~27 Go, 76 min) et du 18/12 (8 vidéos)** : copiés du téléphone sur
+  le PC (`_rushes-nouveaux\serie-tournage-2026-12-17` et `-18`) et sur `D:\LEDJE\_rushes-nouveaux\`,
+  taille et durée vérifiées fichier par fichier le 19/12. Le 18/12 est transcrit ; le 17/12 l'était à
+  12 sur 22 au moment de la passation (les 10 restantes tournaient). Basekou peut effacer ces vidéos
+  du téléphone. **Reste à faire** : rattacher les prises du 17 et du 18/12 aux épisodes 7 à 17.
