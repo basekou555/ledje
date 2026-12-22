@@ -338,3 +338,4 @@ Retours consignés dans `_montages\regles-montage.json` (PC), le 19/12.
   taille et durée vérifiées fichier par fichier le 19/12. Le 18/12 est transcrit ; le 17/12 l'était à
   12 sur 22 au moment de la passation (les 10 restantes tournaient). Basekou peut effacer ces vidéos
   du téléphone. **Reste à faire** : rattacher les prises du 17 et du 18/12 aux épisodes 7 à 17.
+- `[déclaré 20/12]` **Tournage de la saison 1 terminé** (fait du 20/12 transmis par le fil COO le 22/12).
