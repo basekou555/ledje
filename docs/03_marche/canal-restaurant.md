@@ -914,3 +914,7 @@ Source : enregistrement Grain du 24/11 (35 min), puis réponses de Basekou le 1/
 ### 19/12 — Réponses de Basekou au digest
 
 - 🛒 **19/12 — Signal d'arrêt épiceries (échu le 16/12) : pas encore appliqué.** Basekou doit recontacter les trois magasins Rize Market ; il n'a pas parlé avec eux cette semaine et pense qu'ils n'ont plus de bouteilles en stock.
+
+### 23/12 — Réponse de Basekou au digest
+
+- 🛒 `[en discussion]` **La tournée d'épiceries dans Lyon prévue le 23/12 n'a pas été faite**, et Basekou pense qu'elle va être remise en question.

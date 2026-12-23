@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-20
+maj: 2026-12-23
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11. ➕ 01/12 : profils IG/TikTok restés sur une branche non fusionnée ; brief Aboubakr fermé, formats et live ; call Brian ; plans et 8 lieux du tournage de Paris. ➕ 14/12 : programmation de la semaine du 14 au 20/12 proposée par la session Com (en discussion). ➕ 15/12 : la semaine du 14 au 20/12 tourne sur une hypothèse de la session Com, Basekou n'ayant pas tranché. ➕ 15/12 : la programmation de la semaine n'a pas été lancée."
 ---
@@ -456,3 +456,7 @@ Pas les vues. Deux signaux comptent à ce stade : **un restaurateur démarché a
 - `[idée]` 🖼️ Un prompt d'image de feed type « rencontre » est dans `/mnt/project-files/com/prompt-feed-rencontre_2026-12-20.md`, sans verdict pour l'instant. *(Il entre à `ledje-asset-log.md` une fois jugé par Basekou.)*
 - `[constaté 20/12]` 🎵 **Audit TikTok de @its.ledje** (≈ 02h25) : 5 vidéos, 80 abonnés, 345 j'aime, des vues plates entre 1 100 et 1 200 par vidéo. Basekou est seul face caméra sur 3 vidéos sur 5. Une seule vidéo montre le geste miel-eau. Les couvertures ne sont pas homogènes. `[idée]` Propositions du fil Com : sa voix, mais toujours face à quelqu'un ; l'instant miel-eau comme signature d'ouverture ; des couvertures unifiées.
 - `[idée]` 🖼️ Image de feed type « rencontre » générée dans ChatGPT : `/mnt/project-files/com/feed-rencontre-chatgpt_2026-12-20.png`. Le liquide y est trop foncé et l'étiquette vierge. Verdict de Basekou en attente avant l'asset-log.
+
+### 23/12 — Réponse de Basekou au digest
+
+- 📉 `[déclaré 23/12]` **Aucun contenu posté sur Instagram depuis le 20/12** (Basekou). À mettre en face de l'arrêt du trafic relevé par la routine le 23/12 : 2 visites en 24 h, aucune venue d'Instagram.
