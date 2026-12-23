@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-15
+maj: 2026-12-20
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11. ➕ 01/12 : profils IG/TikTok restés sur une branche non fusionnée ; brief Aboubakr fermé, formats et live ; call Brian ; plans et 8 lieux du tournage de Paris. ➕ 14/12 : programmation de la semaine du 14 au 20/12 proposée par la session Com (en discussion). ➕ 15/12 : la semaine du 14 au 20/12 tourne sur une hypothèse de la session Com, Basekou n'ayant pas tranché. ➕ 15/12 : la programmation de la semaine n'a pas été lancée."
 ---
@@ -35,6 +35,28 @@ resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiab
 Le contenu n'a pas à vendre aujourd'hui. Il doit rendre **crédible et désirable**.
 
 **Les hooks parlent uniquement au consommateur.** Aucun contenu n'est dédié aux professionnels — le restaurateur tire sa réassurance en passant, il n'est pas l'audience adressée.
+
+## L'état d'esprit des réseaux : la rencontre *(décidé par Basekou le 2026-12-20, ≈ 01h55-01h58)*
+
+**La rencontre est le cœur de l'univers de lédjé**, et elle devient **l'état d'esprit de tous les réseaux** (Instagram, TikTok) **et de la manière de communiquer**. Ce n'est pas une série : c'est une ligne qui traverse tous les formats et les quatre niveaux. On commence par le contenu, le plus accessible ; l'identité visuelle suivra et s'ajustera.
+
+**La ligne** : chaque contenu montre une rencontre — entre le miel et l'eau, entre des gens, entre ce qu'on a reçu et la vie d'aujourd'hui. *(Origine : la « grande idée » de `../visual/ledje-visual-language.md` et l'intention posée dès juin-juillet 2026, « créer un univers autour de quelque chose de simple », restées peu appliquées jusqu'ici.)*
+
+**La question filtre** : *qu'est-ce qui se rencontre ici ?* Sans réponse, le contenu n'est pas dans l'univers, même s'il est bon.
+
+**Les trois angles**, tous permis :
+
+| Angle | Ce qui se rencontre | Où il travaille surtout |
+|---|---|---|
+| Les matières | le miel touche l'eau (la goutte, le nuage doré, le verre qui s'éclaire) | le geste, la sensation — l'instant miel-eau comme **signature visuelle récurrente** |
+| Les gens | ce que la bouteille provoque : une discussion, une découverte, une table partagée | le produit en situation, le terrain, les rushes de la série relus avec ce prisme |
+| Les mondes | ce qu'on a reçu (la maison, les boissons de la famille, l'Afrique de l'Ouest, le Maghreb) et la vie d'aujourd'hui (la ville, le snack, le trajet) | l'écrit, le nom (« lé, le miel. djé, l'eau. »), le niveau 4 |
+
+**Dans la manière de parler** (détail dans `../01_adn/identite-verbale.md` § 3) : on parle **avec**, pas **à** ; répondre aux commentaires et aux messages fait partie de l'univers ; les gens qu'on rencontre apparaissent plus souvent que la marque *(personnes filmées autres que Basekou : au cas par cas, règle inchangée)*.
+
+**Ce qui ne change pas** : la conformité, la religion jamais à l'écrit, aucune nostalgie ni caricature (filtres du territoire).
+
+**Le test « compris sans un mot »** (brief moodboards, juillet 2026), jamais appliqué jusqu'ici, sert désormais de test aux pièces qui portent cette ligne.
 
 ---
 
@@ -236,6 +258,8 @@ Conséquence assumée : **le volume viendra des formats IA** (l'évidence, le d�
 
 🔴 **L'ACCROCHE « De l'eau et du miel. Rien de plus. » N'A JAMAIS ÉTÉ TRANCHÉE.** **L'item 1 du backlog est SUSPENDU depuis le 19/08 — *« l'accroche n'est pas tranchée, la décision du 24/07 a été annulée »* — et son rouvreur est Basekou.** ➡️ **Le flyer tranche donc DE FAIT ce que le backlog tient pour ouvert.** 📌 **Ce n'est pas un reproche : un support doit bien dire quelque chose. Mais si cette accroche part en public, elle cesse d'être une option.**
 
+📌 **2026-12-20 — Basekou pose la phrase du projet : « De l'eau, du miel, rien de plus. »** *(journal du 20/12)*. Elle diffère d'un mot de la formulation de l'étiquette O'Daba. Ce qu'elle tranche pour l'accroche du site (backlog item 1) reste à dire par Basekou à la session Site ; rien n'est réécrit ici.
+
 ⛔ **DEUX CHOSES QUE JE NE PEUX PAS JUGER SUR UNE IMAGE, et que je ne juge donc pas** : ① **si la photo de bouteille est la PHOTO IA à remplacer** *(règle du 02/09, suspendue le 09/09 avec condition de sortie — remplie depuis le lot étiqueté du 30/09)* ; ② **vers quoi pointe le QR code.** 📌 **Les deux se répondent en une phrase de Basekou.**
 
 ## Le filtre avant publication
@@ -247,6 +271,7 @@ Dans l'ordre. Le premier est éliminatoire.
 3. **Territoire** — les cinq questions filtres (`../01_adn/territoire-de-marque.md`), en particulier « est-ce que Lédjé pourrait réellement dire cette phrase comme ça ? ».
 4. **Identité** — est-ce que ça installe une image visuelle qui va changer ?
 5. **Ton** — on tutoie, en français, on élève sans donner de leçon.
+6. **Rencontre** — qu'est-ce qui se rencontre ici ? *(ajouté le 2026-12-20, cf. « L'état d'esprit des réseaux »)*
 
 ---
 
@@ -424,3 +449,10 @@ Pas les vues. Deux signaux comptent à ce stade : **un restaurateur démarché a
 - *(File ÉTAT, Session Com 14/12, ≈ 17h25)* `[en discussion]` 🎬 **SEMAINE DU 14 AU 20/12 : HYPOTHÈSE PRISE PAR LA SESSION COM, Basekou n'ayant pas tranché** (« j'ai pas compris les questions et l'intérêt », 14/12 ≈ 17h20). On publie la semaine du 11/12 telle quelle, 18h30 sur `@its.ledje` (TikTok et Instagram) : lun 14 extrait 04 · mar 15 « trouve la bouteille » v3 · mer 16 extrait 06 · jeu 17 marché du 12/12 (rushes à localiser ; à défaut, la vidéo de Brian `Ledje.mp4`) · ven 18 extrait 05 · sam 19 extrait 09. Les 5 extraits mis de côté ne sortent pas cette semaine : 02 (« deux semaines de durée de vie »), 08 (cristal, « premiers au monde », Holy nommé), 10 (« médecine prophétique », « le seul au monde ») écartés ; 03 (la sunna, sa peur de « vendre de la religion ») en réserve tant que le positionnement n'est pas tranché ; 07 (blague de 9 s) en réserve. Programmation confiée à la session contenu (PC). ⇒ `grille-contenu.md`
 
 - ⛔ **15/12 — La programmation de la semaine du 14 au 20/12 n'a PAS été lancée** (Basekou, 15/12 ≈ 16h30). Rien n'est publié depuis lundi : l'hypothèse de la session Com ci-dessus n'a pas été appliquée.
+
+### 📥 Reçu du fil Com le 20/12 ≈ 02h00 (recopié tel quel, règle du 30/11)
+
+- `[constaté 20/12]` 📱 **Audit du compte Instagram @its.ledje** : 7 publications, 198 abonnés, uniquement du niveau 1, aucune rencontre, trois familles visuelles et un fond vert contraire à la palette de travail. Les mentions « 100 % naturelle » et « sans conservateur » sont publiées sans être couvertes par `conformite.md`, c'est à vérifier. *(Vérifié par MAJ SOT le 20/12 : `conformite.md` ne cite ni « naturel » ni « conservateur ». Point signalé à Basekou, non tranché.)*
+- `[idée]` 🖼️ Un prompt d'image de feed type « rencontre » est dans `/mnt/project-files/com/prompt-feed-rencontre_2026-12-20.md`, sans verdict pour l'instant. *(Il entre à `ledje-asset-log.md` une fois jugé par Basekou.)*
+- `[constaté 20/12]` 🎵 **Audit TikTok de @its.ledje** (≈ 02h25) : 5 vidéos, 80 abonnés, 345 j'aime, des vues plates entre 1 100 et 1 200 par vidéo. Basekou est seul face caméra sur 3 vidéos sur 5. Une seule vidéo montre le geste miel-eau. Les couvertures ne sont pas homogènes. `[idée]` Propositions du fil Com : sa voix, mais toujours face à quelqu'un ; l'instant miel-eau comme signature d'ouverture ; des couvertures unifiées.
+- `[idée]` 🖼️ Image de feed type « rencontre » générée dans ChatGPT : `/mnt/project-files/com/feed-rencontre-chatgpt_2026-12-20.png`. Le liquide y est trop foncé et l'étiquette vierge. Verdict de Basekou en attente avant l'asset-log.

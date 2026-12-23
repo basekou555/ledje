@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: adn
-maj: 2026-08-20
+maj: 2026-12-22
 source: "Base de connaissance de marque V1 (sections 1.2, 2, 3, 6, 13, 14, 15, 16, 22) comme texte de base, complétée par la fiche antérieure (SOT §1.1, 1.2, 1.3, 1.5) et les décisions datées : 2026-07-20 valeurs, 2026-07-30 positionnement affiné et vision 3 ans, 2026-07-31 hiérarchie des motivations"
 resume: "Vision, mission, catégorie, valeurs, proposition de valeur, hiérarchie des motivations, expérience de marque et principes de décision. ⚠️ fiche évolutive, pas un socle figé."
 ---
@@ -138,6 +138,18 @@ L'ensemble doit finalement produire quelque chose de plus grand que le simple pl
 C'est cette cohérence que Lédjé cherche à rendre **désirable**.
 
 ---
+
+## 🧭 2026-12-22 — Le cap de l'année 1 *(bloc du fil COO, recopié tel quel, règle du 30/11)*
+
+*Source : séance cap menée par Basekou avec ChatGPT le 21/12 à 18h34, confirmée dans le projet le 22/12 ; page https://claude.ai/artifact/LfGNXssNiQD2Yq3CQDaeBi. Le plan de janvier semaine par semaine est un brouillon dans la page, **non validé** : il n'entre pas ici.*
+
+- `[figé 22/12, 10h14]` **B2C d'abord « pour l'instant »** : les particuliers sont le moteur commercial de l'année 1. Les épiceries et les pros servent de relais et ne portent pas ses résultats. Cela clôt la question « qui est le leader » ouverte le 21/12.
+- `[figé 22/12, 11h35]` **Indicateur du product market fit : 10 % de réacheteurs au minimum, 20 % visés fin avril 2027.** Calcul : clients ayant commandé au moins deux fois ÷ clients ayant déjà eu un drop pour racheter.
+- `[retenu 21/12, non contredit]` **Le modèle : des drops mensuels annoncés à une base de contacts** (avec consentement). Volume de validation : 460 bouteilles par mois, 230 au minimum, 1000 à 1500 en ambition.
+- `[retenu 21/12]` **Le Ramadan sert à recruter des clients et à construire la base de contacts, pas à faire du volume.** Les marchés sont prioritaires, les ftours en mosquée viennent en complément si l'occasion se présente, et le gifting sert à attirer. L'objectif des 1000 bouteilles (17/11) est abandonné comme objectif. La règle mosquées du 20/12, suspendue, est remplacée par ce point.
+- `[retenu 21/12]` **La bouteille de miel scellé est une solution transitoire pour la vente à distance**, pas le produit visé.
+- `[retenu 21/12]` **Temps : 30 h par semaine de référence jusqu'en mai-juin.** Le contenu doit servir les ventes.
+- `[22/12, offert ou payant pas figé]` **Test de livraison en janvier chez 5 à 10 personnes**, dans plusieurs villes, « sûrement » en partie offert et en partie payant.
 
 # Renvois
 
