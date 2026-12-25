@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-20
+maj: 2026-12-25
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11. ➕ 01/12 : profils IG/TikTok restés sur une branche non fusionnée ; brief Aboubakr fermé, formats et live ; call Brian ; plans et 8 lieux du tournage de Paris. ➕ 14/12 : programmation de la semaine du 14 au 20/12 proposée par la session Com (en discussion). ➕ 15/12 : la semaine du 14 au 20/12 tourne sur une hypothèse de la session Com, Basekou n'ayant pas tranché. ➕ 15/12 : la programmation de la semaine n'a pas été lancée."
 ---
@@ -243,7 +243,7 @@ Conséquence assumée : **le volume viendra des formats IA** (l'évidence, le d�
 
 ⚠️ **UN SEUL POINT À SURVEILLER, et je le pose une fois sans en faire une alerte : « une boisson plus LÉGÈRE », placé juste sous « ⅓ moins de sucre ».** **La grille autorise le goût « léger et frais » (sensoriel) et interdit « allégé / light / minceur » (réglementé).** ➡️ **« Plus légère » n'est littéralement aucun des termes interdits, mais son voisinage avec le chiffre de sucre l'ancre du côté de la COMPOSITION plutôt que du sensoriel.** 📌 **Jugement de limite, pas une infraction : signalé pour que Basekou le voie, pas pour bloquer.**
 
-⚠️ **« 100 % naturelle » n'est ni autorisé ni interdit par la grille — il n'y figure tout simplement pas, et n'a jamais été arbitré.** 📌 **Ce n'est pas une allégation de santé ; c'est une affirmation ABSOLUE sur un terme qui n'a pas de définition réglementaire pour une boisson. À trancher une fois pour toutes, parce qu'il reviendra sur chaque support.**
+⚠️ **« 100 % naturelle » n'est ni autorisé ni interdit par la grille — il n'y figure tout simplement pas, et n'a jamais été arbitré.** 📌 **Ce n'est pas une allégation de santé ; c'est une affirmation ABSOLUE sur un terme qui n'a pas de définition réglementaire pour une boisson. À trancher une fois pour toutes, parce qu'il reviendra sur chaque support.** ✅ **Tranché le 25/12 : autorisé sous condition de recette, voir `../01_adn/conformite.md`.**
 
 ### 🔴 CE QUI NE VA PAS N'EST PAS LA CONFORMITÉ — c'est l'exactitude
 
@@ -452,7 +452,11 @@ Pas les vues. Deux signaux comptent à ce stade : **un restaurateur démarché a
 
 ### 📥 Reçu du fil Com le 20/12 ≈ 02h00 (recopié tel quel, règle du 30/11)
 
-- `[constaté 20/12]` 📱 **Audit du compte Instagram @its.ledje** : 7 publications, 198 abonnés, uniquement du niveau 1, aucune rencontre, trois familles visuelles et un fond vert contraire à la palette de travail. Les mentions « 100 % naturelle » et « sans conservateur » sont publiées sans être couvertes par `conformite.md`, c'est à vérifier. *(Vérifié par MAJ SOT le 20/12 : `conformite.md` ne cite ni « naturel » ni « conservateur ». Point signalé à Basekou, non tranché.)*
+- `[constaté 20/12]` 📱 **Audit du compte Instagram @its.ledje** : 7 publications, 198 abonnés, uniquement du niveau 1, aucune rencontre, trois familles visuelles et un fond vert contraire à la palette de travail. Les mentions « 100 % naturelle » et « sans conservateur » sont publiées sans être couvertes par `conformite.md`, c'est à vérifier. *(Vérifié par MAJ SOT le 20/12 : `conformite.md` ne cite ni « naturel » ni « conservateur ». Point signalé à Basekou, non tranché.)* ✅ **Tranché le 25/12 : les deux mentions sont autorisées sous condition, voir `conformite.md`.**
 - `[idée]` 🖼️ Un prompt d'image de feed type « rencontre » est dans `/mnt/project-files/com/prompt-feed-rencontre_2026-12-20.md`, sans verdict pour l'instant. *(Il entre à `ledje-asset-log.md` une fois jugé par Basekou.)*
 - `[constaté 20/12]` 🎵 **Audit TikTok de @its.ledje** (≈ 02h25) : 5 vidéos, 80 abonnés, 345 j'aime, des vues plates entre 1 100 et 1 200 par vidéo. Basekou est seul face caméra sur 3 vidéos sur 5. Une seule vidéo montre le geste miel-eau. Les couvertures ne sont pas homogènes. `[idée]` Propositions du fil Com : sa voix, mais toujours face à quelqu'un ; l'instant miel-eau comme signature d'ouverture ; des couvertures unifiées.
 - `[idée]` 🖼️ Image de feed type « rencontre » générée dans ChatGPT : `/mnt/project-files/com/feed-rencontre-chatgpt_2026-12-20.png`. Le liquide y est trop foncé et l'étiquette vierge. Verdict de Basekou en attente avant l'asset-log.
+
+### 23/12 — Réponse de Basekou au digest
+
+- 📉 `[déclaré 23/12]` **Aucun contenu posté sur Instagram depuis le 20/12** (Basekou). À mettre en face de l'arrêt du trafic relevé par la routine le 23/12 : 2 visites en 24 h, aucune venue d'Instagram.
