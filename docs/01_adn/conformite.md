@@ -1,8 +1,8 @@
 ---
 statut: figé
 domaine: adn
-maj: 2026-12-01
-source: "SOT §2.5, 2.5bis (archive 2026-07-24) + consignes Basekou session 2026-07-24"
+maj: 2026-12-25
+source: "SOT §2.5, 2.5bis (archive 2026-07-24) + consignes Basekou session 2026-07-24 ; « 100 % naturel » et « sans conservateur » ajoutés sur accord explicite de Basekou le 2026-12-25"
 resume: "La grille autorisé/interdit (jamais d'effet sur le corps), l'allégation nutritionnelle comparative et ses conditions (formule depuis le 01/12 : « jusqu'à deux fois moins de sucres qu'un soda classique »), les règles orales."
 ---
 
@@ -16,7 +16,9 @@ resume: "La grille autorisé/interdit (jamais d'effet sur le corps), l'allégati
 | « Vrai miel, non frelaté » | « Purifie », « bon pour la digestion », « renforce les défenses » |
 | La tradition comme origine du geste | La tradition comme preuve d'un effet santé |
 | Goût « léger et frais » (sensoriel) | « Allégé / light / minceur » (réglementé) |
+| « 100 % naturel(le) » et « sans conservateur » *(25/12, condition ci-dessous)* | Ces deux mentions associées à la santé ou à un effet sur le corps |
 
+- **« 100 % naturel » et « sans conservateur » (accord de Basekou, 2026-12-25)** : autorisés **tant que la recette reste eau de source + miel, sans aucun additif**. Si la recette change, les deux mentions sont à revoir. ⚠️ Avant une impression sur étiquette, faire confirmer « naturel » : la session n'a lu qu'une source secondaire de 2009, pas de texte officiel.
 - **Registre spirituel par évocation, jamais par proclamation** : pas de symbole religieux explicite ni de citation sacrée sur support commercial.
 - **À l'oral (pitch, entretiens — précision 2026-07-13)** : « tradition musulmane » acceptée ; le mot « sunna » à éviter. L'argument tradition est à exploiter, mais sans dépasser la limite fixée ci-dessus — formulations à travailler.
 - **CEP « miel-remède » (précision 2026-07-30)** : l'interdit porte sur la **communication** — aucune exploitation com d'un registre remède ou d'effet santé, sur aucun support. L'**exploration en entretien** (sonder ce Category Entry Point auprès de la cible, en test) est **autorisée** : comprendre n'est pas revendiquer. Cf. `../03_marche/mom-test.md`.
