@@ -266,3 +266,4 @@ resume: "Le canal qui VEND : un événement communautaire a écoulé 77 bouteill
 ### 25/12 — Réponse de Basekou au digest
 
 - 🎪 `[déclaré 25/12]` **Bobigny (10/04/2027) : le contact a écrit à Basekou le 24/12.** Il demande une livraison de bouteilles pour goûter le produit, puis décider de la suite. Ni quantité, ni date, ni adresse écrites. Les bouteilles du marché sont à leur date limite le 25/12 : il faut un lot neuf.
+- 🎪 `[déclaré 25/12]` **Bobigny : Basekou a répondu au contact** que le système de livraison se met en place et que **les boissons seront envoyées fin janvier**, le temps de faire les essais. Aucune date précise ni quantité n'est fixée. *(Bloc du fil Prospection et ventes, 25/12, 16h50.)*
