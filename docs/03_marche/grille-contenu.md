@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-25
+maj: 2026-12-28
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11. ➕ 01/12 : profils IG/TikTok restés sur une branche non fusionnée ; brief Aboubakr fermé, formats et live ; call Brian ; plans et 8 lieux du tournage de Paris. ➕ 14/12 : programmation de la semaine du 14 au 20/12 proposée par la session Com (en discussion). ➕ 15/12 : la semaine du 14 au 20/12 tourne sur une hypothèse de la session Com, Basekou n'ayant pas tranché. ➕ 15/12 : la programmation de la semaine n'a pas été lancée."
 ---
@@ -14,7 +14,7 @@ resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiab
 
 ⛔⛔ **POURQUOI CETTE LIGNE EXISTE, ET C'EST LE FAIT À RETENIR : AVANT CE JOUR, L'IDENTIFIANT N'ÉTAIT ÉCRIT NULLE PART DANS LE DÉPÔT.** 🎯 **Or depuis le 14/10, l'Instagram est le SEUL point de contact qui survive à un événement — aucun chemin d'achat n'existe — et c'est lui que la capture de contacts envoie chercher.** ➡️ **Le dossier organisait donc toute sa prise de contact autour d'une adresse qu'il ne connaissait pas.**
 
-⚠️ **Une session qui écrit un support — affiche, flyer, QR, pied de mail — prend cette valeur ICI et nulle part ailleurs.** 📌 **Et aucune session ne peut LIRE ce compte** *(Instagram et TikTok sont bloqués par le proxy, re-testé le 11/10)* ⇒ **toute mention de son état — nombre de publications, abonnés, stories — est déclarative, se date, et ne devient jamais un fait de référence.**
+⚠️ **Une session qui écrit un support — affiche, flyer, QR, pied de mail — prend cette valeur ICI et nulle part ailleurs.** 📌 **Et aucune session ne peut LIRE ce compte** *(Instagram et TikTok sont bloqués par le proxy, re-testé le 11/10)* ⇒ **toute mention de son état — nombre de publications, abonnés, stories — est déclarative, se date, et ne devient jamais un fait de référence.** ➕ **28/12 : ce n'est plus vrai avec Claude in Chrome.** Les statistiques d'Instagram et de TikTok sont désormais lisibles par une session, en lecture seule, par Claude in Chrome sur le PC de Basekou ; le proxy bloque toujours. Un chiffre lu ainsi se date et se cite avec sa source. Détail : `acquisition-tiktok.md`.
 
 ⛔ **TIKTOK : le compte n'est pas identifié au dépôt.** ⚠️ **Et `acquisition-tiktok.md` le donne encore comme « canal toujours inactif », sur une fiche qui n'a pas bougé depuis le 13/07** — **à recaler, Basekou déclarant publier depuis plus d'une semaine.**
 

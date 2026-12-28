@@ -1,9 +1,9 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-11-23
+maj: 2026-12-28
 source: "SOT §5.6, §8.1 canal B, Partie 11 (archive 2026-07-24)"
-resume: "Le canal d'acquisition digital : TikTok organique (des publications existent depuis l'automne 2026 — fiche à recaler, le reste date de juillet), UTM en place, canal B créateurs payés en secours (trigger fin octobre 2026)."
+resume: "Le canal d'acquisition digital : TikTok organique (des publications existent depuis l'automne 2026 — fiche à recaler, le reste date de juillet), UTM en place, canal B créateurs payés en secours (trigger fin octobre 2026). ➕ 28/12 : statistiques Instagram et TikTok lisibles par Claude in Chrome sur le PC de Basekou."
 ---
 
 # Acquisition — TikTok & canal B
@@ -44,6 +44,13 @@ Créateurs payés (seeding rémunéré) comme plan de secours si le trafic TikTo
 | Connecteur **OpusClip** | ⛔ **ÉCARTÉ : on ne l'utilise pas** — *« on n'utilise pas Opus Clip »* (Basekou, 16/11). Ce n'est pas une piste bloquée, c'est un connecteur hors outillage. *(Il répond `plan: FREE`, `has_api_access: false` — il n'aurait rien donné de toute façon.)* ⚠️ Branché sans servir : à verser au tri des connecteurs du 10/11 | **16/11** |
 
 ➡️ **Aucune métrique de plateforme n'est accessible : ni vues, ni abonnés, ni la liste de ce qui a été publié.** ⚠️ **Ça reste DÉCLARATIF, et la parade du dossier tient : Basekou dit l'état du canal, la séance le date comme déclaration.** 🎯 **C'est le second des deux trous qu'il avait nommés le 14/10, et le seul encore ouvert.**
+
+➕ **28/12 — CE CONSTAT EST DÉPASSÉ** *(vérifié vers 4h25, bloc du fil Com et branding)* : **les statistiques d'Instagram et de TikTok sont désormais lisibles par une session, en lecture seule, par Claude in Chrome sur le PC de Basekou** (compte its.ledje connecté, PC allumé et Chrome ouvert). Le proxy de la session, lui, bloque toujours les deux sites.
+- Adresses : `instagram.com/accounts/insights/` et `tiktok.com/tiktokstudio/analytics`.
+- L'âge, le genre et les villes des abonnés Instagram ne se lisent que dans l'application.
+- Au 28/12 : 213 abonnés sur Instagram, 91 sur TikTok (compte its.ledje).
+- Relevé complet : `/mnt/project-files/com/statistiques/releve_2026-12-28.md` (dossier du projet, hors dépôt).
+- **Demande de Basekou (28/12, 4h21) : se servir de ces données pour faire les choix.**
 
 ### ✅ Ce qui EST lisible, et personne ne l'avait regardé
 
