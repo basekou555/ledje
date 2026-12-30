@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-28
+maj: 2026-12-30
 source: "Reconstruite le 2026-08-20 (session Com). L'ancienne grille du 2026-07-02 est caduque : elle précédait la sortie des rôles secondaires, la hiérarchie des motivations, l'architecture des messages en 4 niveaux et le territoire en 5 ingrédients. Fusion le 2026-08-24 de deux dépôts parallèles (PR #53 et #54) — aucun contenu perdu."
 resume: "À quoi sert le contenu, les 4 niveaux et leur test, ce qui est publiable malgré l'identité non figée, les 7 formats répétables, les sujets, le partage réel/IA, les comptes, la cadence et le filtre avant publication. ➕ 13/11 : « où la trouver » = ledje.fr ; l'apiculteur « à une heure de Lyon » (contredit les 40 min du flyer, à trancher) ; plus de tournage à Lorient ; deux tournages bookés les 14-15/11 ; rien publié la semaine du 10/11. ➕ 01/12 : profils IG/TikTok restés sur une branche non fusionnée ; brief Aboubakr fermé, formats et live ; call Brian ; plans et 8 lieux du tournage de Paris. ➕ 14/12 : programmation de la semaine du 14 au 20/12 proposée par la session Com (en discussion). ➕ 15/12 : la semaine du 14 au 20/12 tourne sur une hypothèse de la session Com, Basekou n'ayant pas tranché. ➕ 15/12 : la programmation de la semaine n'a pas été lancée."
 ---
@@ -460,3 +460,15 @@ Pas les vues. Deux signaux comptent à ce stade : **un restaurateur démarché a
 ### 23/12 — Réponse de Basekou au digest
 
 - 📉 `[déclaré 23/12]` **Aucun contenu posté sur Instagram depuis le 20/12** (Basekou). À mettre en face de l'arrêt du trafic relevé par la routine le 23/12 : 2 visites en 24 h, aucune venue d'Instagram.
+
+## 🎬 2026-12-23 → 30/12 — LA SÉRIE « 0 → 1 MILLION DE BOUTEILLES » EST LANCÉE *(décisions de Basekou, fils Création de contenu et Com)*
+
+⚠️ Remplace, pour la période, la cadence du 20/08 : **deux puis trois épisodes par semaine**, plus un contenu à côté.
+
+- `[figé 23/12]` **17 épisodes, du 27/12 au 07/02**, juste avant le Ramadan. Mercredi et dimanche jusqu'au 10/01, puis mardi, jeudi et dimanche. Rien ne sort ni ne se programme sans son accord.
+- `[constaté]` **Épisode 1 en ligne le 27/12 à 21h** (Instagram et TikTok), le 29/12 sur Facebook. ⇒ « Rien posté depuis le 20/12 » n'est plus vrai.
+- `[figé 30/12, 0h42]` **Publication à 18h au lieu de 21h**, à partir de l'épisode 2 : Basekou voit son audience surtout présente de 18h à minuit.
+- `[constaté 30/12]` **Épisode 2 programmé pour le 30/12 à 18h** sur les trois réseaux, avec un commentaire à épingler qui cherche des testeurs de livraison.
+- **Épisode 3, prévu le 03/01 à 18h** : titre choisi le 29/12, « Ma mère a corrigé le nom de ma marque ». ⏳ Vidéo et légende **pas encore validées**.
+- `[figé 27/12]` **Légendes courtes, parlées, avec une question directe**, sans résumer la vidéo.
+- `[figé 23/12]` **À côté de la série : de vrais moments** (vraies gens, vrais lieux, vraies tables), moins édito, plusieurs contextes. Les planches IA servent d'inspiration à reproduire en vrai. Pour la saison 1, les illustrations IA sont acceptées, dans l'univers de la page, en changeant de décor et de personnes à chaque vidéo ; Basekou valide chaque image. Règles de montage : `../04_operations/contenu-rushes.md` § 13.

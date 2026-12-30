@@ -1,7 +1,7 @@
 ---
 statut: hypothèse
 domaine: operations
-maj: 2026-12-19
+maj: 2026-12-30
 source: "Session Claude Code du 2026-10-21 (17h-18h CEST, branche claude/exciting-babbage-hm0xps), construite sur chaine-contenu.md, contenu-drive.md, grille-contenu.md, conformite.md, identite-visuelle.md, le decisions-log (2026-08-20 → 2026-10-17) et le SOT archivé (Partie 6). PROPOSITION — rien n'y est tranché par Basekou."
 resume: "Le système rushes → pièces : trois objets (le rush indexé, la recette, le gabarit de format), six étapes dont trois outillées dans tools/contenu/, ce que le cerveau impose déjà, le premier lot proposé sur les trois gisements, et dix arbitrages — cinq rendus par Basekou le 21/10 au soir (PC, Bureau + disque, tiers, conformité cas par cas), cinq ouverts. ➕ § 11 (13/11) : le premier test d'accroches mesuré (S-09) — l'ouverture à la voix garde le mieux, ouvrir sur la fin perd la moitié des gens dès la 1ʳᵉ seconde ; observation à retester. ➕ 08/12 : ledje.mp4 (8 Go, Aboubakr) téléchargé avant expiration. ➕ 15/12 : la vidéo du 11/12 au soir n'est plus au Drive, probablement des rushes de la série (non vérifié). ➕ § 12 (19/12) : nouvelle méthode de montage de la série — un premier jet avec toutes les bonnes prises numérotées à l'écran, Basekou choisit en le regardant (un aller-retour) ; tri des plans d'insertion ; audit des rushes du 11/12 et consignes de tournage ; rushes 17/12 et 18/12 sur PC + disque D:. ➕ 19/12 : écart, la vidéo du 11/12 est toujours au Drive (non supprimée). ➕ 19/12 : la vidéo du 11/12 est bien au Drive, Basekou doit la regarder."
 ---
@@ -339,3 +339,16 @@ Retours consignés dans `_montages\regles-montage.json` (PC), le 19/12.
   12 sur 22 au moment de la passation (les 10 restantes tournaient). Basekou peut effacer ces vidéos
   du téléphone. **Reste à faire** : rattacher les prises du 17 et du 18/12 aux épisodes 7 à 17.
 - `[déclaré 20/12]` **Tournage de la saison 1 terminé** (fait du 20/12 transmis par le fil COO le 22/12).
+
+## 13. Règles de montage de la série *(décidées par Basekou du 21 au 30/12)*
+
+- `[figé]` **Titre d'épisode** : « Épisode N : titre », police Alice, sans fondu ; pas de générique ni de cartons.
+- `[figé]` **Sous-titres** en Bricolage Grotesque Bold, 1 à 4 mots.
+- `[figé 27/12]` **Musique : Steady Motivation (pack Aswati) sur tous les épisodes**, très légère. Voix seules ou « halal beats », jamais d'instruments ; aucune piste sans licence connue. Plus de tic-tac.
+- `[figé]` **Images d'insertion** : elles collent au mot dit ; pas de plan impersonnel. **Chercher d'abord dans ses propres vidéos avant l'IA** (29/12).
+- `[figé 30/12]` **Vignettes** : une image à part, titre posé plus bas, yeux bien ouverts et bonne expression, trois visages au choix.
+- `[figé 24/12]` **Énergie continue** : pas de « montagnes russes » entre deux prises.
+- `[figé 30/12]` **L'histoire pose le problème avant de donner la réponse** (retour sur l'épisode 3) ; ne pas couper les phrases qui font le lien.
+- `[figé 23/12]` **Quand il retouche un épisode dans CapCut, sa version fait foi.** Les marques visibles en magasin ne se floutent plus.
+- `[constaté 25/12]` Épisodes 7 à 17 montés en première version, aucun validé.
+- 💾 `[constaté 30/12]` 31,4 Go de fichiers de travail supprimés du PC avec son accord. Les rushes restent en double (PC et disque dur) ; le premier disque refuse les fichiers de plus de 4 Go. Un deuxième disque est prévu pour une copie de secours.
