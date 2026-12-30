@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SiteHeader, SiteFooter } from './Chrome'
 import { submitCommande, trackEvent } from './lib/supabase'
 import { useMesurePage } from './lib/mesure'
+import { lieu, statutZone, type StatutZone } from './lib/zone'
+import Quantite from './Quantite'
 
 /* ════════════════════════════════════════════════════════════════
    lédjé — « Commander »
@@ -80,6 +82,22 @@ import { useMesurePage } from './lib/mesure'
    là-bas : un client qui ferme l'onglet n'envoie rien. Il est côté serveur
    — `supabase/functions/commande-payee`.
 
+   ══ LE PARCOURS EN DEUX ÉTAPES — 2026-12-30 ══
+
+   145 visites externes entre le 24/11 et le 20/12, aucun client. Basekou a
+   validé la revue du 30/12 (« fais-les tous ») :
+   ① LA VILLE D'ABORD, avec une réponse immédiate, puis les packs, puis le
+      bouton — le tout sans défiler sur un téléphone ;
+   ② le contact ENSUITE, et son bouton ouvre directement le paiement.
+      L'écran « Plus qu'à régler » disparaît : il demandait un appui de plus
+      pour la même intention. On n'envoie toujours personne chez Stripe sans
+      appui : le bouton dit « Payer ».
+   ③ « demain » n'est dit qu'UNE fois, dans le titre. Il l'était trois fois.
+   ④ la bande photo passe SOUS le formulaire (elle était au-dessus depuis le
+      16/10, sur sa demande ; il a tranché l'inverse le 30/12).
+   ⑤ hors de Lyon, un écran à part prend le numéro. Il écrit dans la même
+      table `commandes`, avec `hors_zone` — rien à changer en base.
+
    ⚠️ Et un point que Basekou a tranché en connaissance de cause : le
    réglementaire de la vente artisanale est `en_cours`, pas clos
    (`04_operations/demarches-admin.md`). Signalé, pas corrigé.
@@ -139,16 +157,6 @@ const LIENS: Record<number, string> = {
 
 const CANAUX = ['WhatsApp', 'Instagram', 'Email', 'Téléphone'] as const
 
-/* Reconnaissance de la zone de livraison.
-   ⚠️ Elle AVERTIT, elle ne BLOQUE PAS. Un test de chaîne naïf sur un nom de
-   ville refuserait de vrais clients de l'agglomération pour une faute de
-   frappe ou une commune qu'on n'a pas listée. On préfère une commande de
-   trop, qu'on filtre au contact, à un client perdu en silence. */
-const ZONE = /(^|\D)69\d{3}|lyon|villeurbanne|bron|venissieux|vénissieux|caluire|oullins|vaulx|decines|décines|meyzieu|saint-?fons|tassin|ecully|écully|rillieux|genas|chassieu/i
-
-/* 'paiement' est ce qui suit l'envoi du formulaire : UN SEUL GESTE, régler.
-   (C'était 'relance' le 22/10, avec deux gestes dont le premier faisait
-   sortir du site avant d'avoir payé — inversion du 23/10.) */
 /* Le bandeau du mode test. Il dit les trois choses qu'il faut : qu'aucun
    argent ne circule, avec quelle carte payer, et comment en sortir. */
 function BandeauTest() {
@@ -161,7 +169,14 @@ function BandeauTest() {
   )
 }
 
-type Etat = 'idle' | 'loading' | 'paiement' | 'invalid' | 'network'
+type Etat = 'idle' | 'loading' | 'invalid' | 'network'
+
+/* choix → contact → Stripe, ou choix → ailleurs → prevenu. */
+type Etape = 'choix' | 'contact' | 'ailleurs' | 'prevenu'
+
+/* Un départ vers Stripe ne doit pas attendre la mesure plus d'une seconde. */
+const attendre = (p: Promise<unknown>) =>
+  Promise.race([p.catch(() => {}), new Promise(r => setTimeout(r, 1000))])
 
 /* Le récapitulatif déposé avant de partir vers Stripe, relu par
    /commande-confirmee au retour. localStorage et pas un état React : le
@@ -199,59 +214,77 @@ function ecrireMemo(m: CommandeMemo) {
 }
 
 export default function Commander() {
+  const [etape, setEtape] = useState<Etape>('choix')
   const [packs, setPacks] = useState(1)
   const [ville, setVille] = useState('')
-  const [quand, setQuand] = useState('')
+  const [zone, setZone] = useState<StatutZone>('vide')
   const [nom, setNom] = useState('')
   const [contact, setContact] = useState('')
   const [canal, setCanal] = useState<string>('WhatsApp')
   const [message, setMessage] = useState('')
   const [etat, setEtat] = useState<Etat>('idle')
-  // Référence de la commande écrite, passée à Stripe pour rapprocher le
-  // paiement de la ligne. Nulle si l'insert n'a pas abouti.
-  const [ref, setRef] = useState<string | null>(null)
 
-    // ⚠️ Plus de `document.title` ici depuis le 2026-10-27 : le titre est
-    // désormais posé dans le HTML SERVI (`scripts/pages.mjs`), qui est le
-    // seul que lisent les robots de prévisualisation. L'écraser en JS
-    // remettait l'ancien titre, plus court, dans l'onglet et dans Google.
-  /* 2026-12-08 : le défilement et la sortie sont mesurés ici aussi, via le
-     crochet commun `useMesurePage` (`src/lib/mesure.ts`), qui émet aussi
-     l'événement de vue. Cette page n'émettait qu'UNE ligne — un visiteur
-     qui la lisait entière laissait la même trace que celui qui la fermait
-     aussitôt. Les commentaires datés de l'ancien effet sont conservés
-     au-dessus : ils expliquent pourquoi la mesure existe, et pourquoi le
-     titre ne se pose plus en JavaScript. */
+  const titre = useRef<HTMLHeadingElement>(null)
+  const champVille = useRef<HTMLInputElement>(null)
+  const zonesVues = useRef(new Set<StatutZone>())
+
+  // ⚠️ Pas de `document.title` ici (2026-10-27) : le titre est posé dans le
+  // HTML SERVI par `scripts/pages.mjs`, le seul que lisent les robots.
   useMesurePage('commander_view')
 
-  // Hors zone seulement si la ville est renseignée ET ne matche pas : un
-  // champ vide n'est pas un refus.
-  const horsZone = ville.trim().length > 2 && !ZONE.test(ville)
-  const total = packs * PRIX_PACK
-  /* null si aucun lien n'existe pour cette quantité : le bouton disparaît
-     plutôt que d'ouvrir un paiement au mauvais montant. */
-  const lienPaiement = (MODE_TEST ? LIENS_TEST : LIENS)[packs] ?? null
+  /* « On livre ici » s'affiche dès que la ville est reconnue. « Pas encore »
+     attend une pause : sinon on dirait non à quelqu'un qui tape « Ville… ». */
+  useEffect(() => {
+    const s = statutZone(ville)
+    if (s === 'ici' || s === 'vide') { setZone(s); return }
+    const t = setTimeout(() => setZone(s), 700)
+    return () => clearTimeout(t)
+  }, [ville])
 
-  async function onSubmit(e: React.FormEvent) {
+  /* Lyon ou ailleurs : la question à laquelle aucun chiffre ne répondait.
+     On compte le statut, jamais le nom de la ville. */
+  useEffect(() => {
+    if ((zone !== 'ici' && zone !== 'ailleurs') || zonesVues.current.has(zone)) return
+    zonesVues.current.add(zone)
+    trackEvent(zone === 'ici' ? 'commander_ville_lyon' : 'commander_ville_ailleurs')
+  }, [zone])
+
+  /* Retour arrière depuis Stripe : le navigateur peut rendre la page telle
+     qu'on l'a quittée, bouton bloqué sur « Un instant… ». */
+  useEffect(() => {
+    const retour = (e: PageTransitionEvent) => { if (e.persisted) setEtat('idle') }
+    window.addEventListener('pageshow', retour)
+    return () => window.removeEventListener('pageshow', retour)
+  }, [])
+
+  const total = packs * PRIX_PACK
+  /* null si aucun lien n'existe pour cette quantité : on ne part jamais
+     vers un paiement au mauvais montant. */
+  const lienPaiement = (MODE_TEST ? LIENS_TEST : LIENS)[packs] ?? null
+  const ou = lieu(ville)
+
+  function aller(e: Etape) {
+    setEtape(e)
+    setEtat('idle')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    // Le titre change : un lecteur d'écran doit l'entendre.
+    requestAnimationFrame(() => titre.current?.focus({ preventScroll: true }))
+  }
+
+  function onChoix(e: React.FormEvent) {
     e.preventDefault()
-    if (!contact.trim() || !ville.trim()) {
+    const s = statutZone(ville)
+    setZone(s)
+    if (s === 'ici') {
+      trackEvent('commander_etape_contact')
+      aller('contact')
+    } else if (s === 'ailleurs') {
+      setCanal('WhatsApp')
+      aller('ailleurs')
+    } else {
       setEtat('invalid')
-      return
+      champVille.current?.focus()
     }
-    setEtat('loading')
-    const { error, id } = await submitCommande({
-      packs, ville, horsZone, quand, nom, contact, canal, message,
-    })
-    if (error) {
-      setEtat('network')
-      return
-    }
-    setRef(id)
-    trackEvent(horsZone ? 'commande_hors_zone' : 'commande')
-    // Le récapitulatif ET le message sont déposés maintenant : après le
-    // détour par Stripe, la page de retour est un chargement neuf.
-    ecrireMemo({ packs, total, canal, prenom: nom.trim(), message: messagePret })
-    setEtat('paiement')
   }
 
   /* Le message que le client envoie à Basekou. Court exprès : il doit tenir
@@ -264,241 +297,179 @@ export default function Commander() {
     '.',
   ].join('')
 
-  /* ══ APRÈS LE FORMULAIRE : UN SEUL GESTE, RÉGLER ══
-
-     Hors zone, il n'y a rien à payer : l'écran reste une fin de parcours.
-
-     En zone, cet écran ne porte plus QU'UN bouton. Le 22/10 il en portait
-     deux, « prévenir » puis « payer » — et le premier ouvrait WhatsApp ou
-     Instagram, donc faisait sortir du site quelqu'un qui n'avait pas encore
-     payé. Basekou l'a vu en testant : « on quitte l'appli, on oublie de
-     revenir pour payer ». ⛔ Ne pas y remettre un lien qui quitte le site.
-
-     📌 Pas de redirection automatique vers Stripe : on n'envoie personne
-     sur une page de paiement sans qu'il ait appuyé. */
-  if (etat === 'paiement') {
-    return (
-      <>
-        <SiteHeader />
-        <main className="v-page" id="top">
-          <section className="v-section v-page-head">
-            <div className="container container--wide">
-              {MODE_TEST && <BandeauTest />}
-              <p className="v-eyebrow">Commander</p>
-              <h1 className="v-title v-title--huge">
-                {horsZone ? 'On te prévient.' : 'Plus qu’à régler.'}
-              </h1>
-              <p className="v-text v-text--lead">
-                {horsZone
-                  ? 'On ne livre pas encore chez toi, mais ta demande est enregistrée. Dès qu’on ouvre ta ville, tu es prévenu — par le canal que tu as choisi.'
-                  : `Ta commande est enregistrée : ${packs * BOUTEILLES_PAR_PACK} bouteilles pour ${total} €. On la prépare ce soir dès que c’est réglé.`}
-              </p>
-
-              {!horsZone && lienPaiement && (
-                <>
-                  <p className="v-page-actions">
-                    <a
-                      className="btn-primary"
-                      href={ref ? `${lienPaiement}?client_reference_id=${encodeURIComponent(ref)}` : lienPaiement}
-                      onClick={() => trackEvent('commande_paiement_stripe')}
-                    >
-                      Payer {total} €
-                    </a>
-                  </p>
-                  <p className="v-note">
-                    {packs} pack{packs > 1 ? 's' : ''} de {BOUTEILLES_PAR_PACK} bouteilles,
-                    livrées demain. Paiement par carte, sécurisé par Stripe.
-                  </p>
-                </>
-              )}
-
-              {/* Aucun lien pour cette quantité : on ne laisse pas la page
-                  muette — le contact reste la sortie. */}
-              {!horsZone && !lienPaiement && (
-                <p className="v-note">
-                  On te recontacte sur {canal} pour le règlement et l’heure de
-                  livraison.
-                </p>
-              )}
-            </div>
-          </section>
-        </main>
-        <SiteFooter />
-      </>
-    )
+  async function envoyer(horsZone: boolean) {
+    if (!contact.trim()) {
+      setEtat('invalid')
+      return null
+    }
+    setEtat('loading')
+    const { error, id } = await submitCommande({
+      packs, ville, horsZone, quand: '', nom, contact, canal, message,
+    })
+    if (error || !id) {
+      setEtat('network')
+      return null
+    }
+    return id
   }
+
+  async function onPayer(e: React.FormEvent) {
+    e.preventDefault()
+    if (!lienPaiement) return
+    const id = await envoyer(false)
+    if (!id) return
+    // Déposés maintenant : après le détour par Stripe, la page de retour est
+    // un chargement neuf.
+    ecrireMemo({ packs, total, canal, prenom: nom.trim(), message: messagePret })
+    await attendre(Promise.all([trackEvent('commande'), trackEvent('commande_paiement_stripe')]))
+    window.location.href = `${lienPaiement}?client_reference_id=${encodeURIComponent(id)}`
+  }
+
+  async function onPrevenir(e: React.FormEvent) {
+    e.preventDefault()
+    if (!(await envoyer(true))) return
+    trackEvent('commande_hors_zone')
+    aller('prevenu')
+  }
+
+  const erreurReseau = etat === 'network' && (
+    <p className="v-error" role="alert">
+      L’envoi a échoué. Réessaie, ou écris-nous à{' '}
+      <a href="mailto:basekou@ledje.fr">basekou@ledje.fr</a>.
+    </p>
+  )
+
+  const loin = etape === 'ailleurs' || etape === 'prevenu'
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader minimal />
 
       <main className="v-page" id="top">
-        {/* ══ LE HAUT DE PAGE — l'image, le prix, et c'est tout ══
+        <section className="v-cmd" aria-labelledby="cmd-title">
+          <div className={loin ? 'v-cmd-media v-cmd-media--mains' : 'v-cmd-media'}>
+            {loin ? (
+              <img
+                src="/visuals/partage.jpg"
+                alt="Une bouteille d’eau miellée passée d’une main à une autre."
+                width={1100}
+                height={1375}
+                decoding="async"
+              />
+            ) : (
+              <img
+                src="/visuals/degustation.jpg"
+                alt="Une bouteille d’eau miellée lédjé posée sur une table, au soleil."
+                width={1536}
+                height={1024}
+                fetchPriority="high"
+                decoding="async"
+              />
+            )}
+          </div>
 
-            Première version (16/10) : un titre, un paragraphe et une plaque
-            de specs. Basekou, le même jour : « la voix est ennuyeuse, il
-            manque une image, il manque comment le prix est mis en avant,
-            c'est pas joli comme ça ». Il avait raison — c'était une page de
-            formulaire, pas une page de vente.
+          <div className="v-cmd-corps">
+            {MODE_TEST && <BandeauTest />}
 
-            Donc : la bouteille à droite, le PRIX en chiffre de titre à
-            gauche, et trois faits courts. Le prix ne se range plus dans une
-            ligne de tableau au même rang que la contenance : c'est
-            l'argument, il a la taille d'un argument. */}
-        <section className="v-section v-page-head" aria-labelledby="cmd-title">
-          <div className="container container--wide">
-            <div className="v-split">
-              <div className="v-split-main">
-                {MODE_TEST && <BandeauTest />}
-                <p className="v-eyebrow">Commander</p>
-                <h1 id="cmd-title" className="v-title v-title--huge">
+            {etape === 'choix' && (
+              <form onSubmit={onChoix} noValidate>
+                <h1 id="cmd-title" ref={titre} tabIndex={-1} className="v-title v-title--xl">
                   Fraîches, chez toi demain.
                 </h1>
 
-                <p className="v-prix">
-                  <strong>{PRIX_PACK} €</strong>
-                  <span>le pack de {BOUTEILLES_PAR_PACK} bouteilles</span>
-                </p>
-
-                <p className="v-text v-text--lead">
-                  On prépare ta commande le soir même, tu es livré le
-                  lendemain. À Lyon et dans l’agglomération, pour l’instant.
-                </p>
-
-                <ul className="v-cmd-faits">
-                  <li>Préparée le soir même</li>
-                  <li>Livrée le lendemain</li>
-                  <li>De l’eau et du miel, rien d’autre</li>
-                </ul>
-
-                {/* ⚠️ 2026-11-24 — LE FORMULAIRE ÉTAIT À ~2,5 ÉCRANS DE LÀ,
-                    derrière deux visuels. Sur mobile, c'est long pour
-                    quelqu'un qui a déjà décidé d'acheter.
-
-                    ⛔ ON NE REMONTE PAS LE FORMULAIRE, et c'est délibéré :
-                    la bande qui le précède a été ajoutée le 16/10 SUR LE
-                    RETOUR DE BASEKOU (« la page est ennuyeuse »), précisément
-                    parce que la page passait « d'un prix à un formulaire sans
-                    rien donner envie entre les deux ». Remonter le formulaire
-                    défairait sa décision.
-                    ⇒ On ajoute un RACCOURCI : qui est décidé descend d'un
-                    clic, qui hésite garde la bande. */}
-                <p className="v-page-actions">
-                  <a
-                    className="btn-primary"
-                    href="#form-title"
-                    onClick={() => trackEvent('commander_raccourci_formulaire')}
-                  >
-                    Commander — {PRIX_PACK} €
-                  </a>
-                </p>
-              </div>
-
-              <div className="v-split-side">
-                <figure className="v-figure">
-                  <img
-                    src="/visuals/produit.jpg"
-                    alt="Une bouteille d’eau miellée lédjé, fraîche, posée au soleil."
-                    width={1100}
-                    height={1375}
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ══ LA BANDE — ce qu'on achète, entre le prix et le formulaire ══
-
-            Ajoutée le 2026-10-16 au second retour de Basekou : « la page est
-            ennuyeuse ». Elle l'était, et le diagnostic est structurel plutôt
-            que rédactionnel : la page n'avait que DEUX blocs, posés sur deux
-            beiges presque identiques, et elle passait d'un prix à un
-            formulaire sans rien donner envie entre les deux.
-
-            La force de ce site est l'ALTERNANCE — des bandes pleine largeur,
-            sombres, entre les sections claires. Cette page n'en avait aucune.
-            Celle-ci reprend le composant de l'accueil tel quel : même image,
-            même traitement. On ne réinvente pas un motif qui marche. ══ */}
-        <section className="v-band" aria-labelledby="gout-title">
-          <div className="v-band-media">
-            <img
-              src="/visuals/degustation.jpg"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div className="v-band-content container container--wide">
-            <p className="v-eyebrow">Ce que tu commandes</p>
-            <h2 id="gout-title" className="v-title v-title--huge">
-              Glacée, à la sortie du frigo.
-            </h2>
-            <p className="v-text v-text--lead">
-              De l’eau de source et du miel français. C’est tout. Ça se boit
-              glacé.
-            </p>
-          </div>
-        </section>
-
-        <section className="v-section v-section--soft" aria-labelledby="form-title">
-          <div className="container container--wide">
-            <h2 id="form-title" className="v-title v-title--xl">Ta commande</h2>
-
-            <form className="v-demande" onSubmit={onSubmit} noValidate>
-              <fieldset className="v-field">
-                <legend>Combien de packs</legend>
-                <div className="v-packs">
-                  {/* ⛔ 2026-11-24 — LE CHOIX S'ARRÊTAIT À 4, ET PERSONNE NE
-                      L'AVAIT VU. Le journal écrit deux fois « 1 à 6 packs »
-                      et trois fois « six liens », SIX liens de paiement
-                      existent chez Stripe (réels ET test) — mais la page
-                      n'en proposait que quatre. ⇒ Un client qui voulait 5 ou
-                      6 packs, donc LE PLUS GROS PANIER, ne pouvait pas, et
-                      deux liens payés dormaient.
-                      ⚠️ RÈGLE : une quantité n'apparaît ici que si son lien
-                      existe dans LIENS **et** LIENS_TEST. Vérifié pour 5 et 6
-                      avant d'ouvrir. */}
-                  {[1, 2, 3, 4, 5, 6].map(n => (
-                    <button
-                      key={n}
-                      type="button"
-                      className={n === packs ? 'v-pack is-on' : 'v-pack'}
-                      onClick={() => setPacks(n)}
-                      aria-pressed={n === packs}
-                    >
-                      {n}
-                      <span>{n * BOUTEILLES_PAR_PACK} bt</span>
-                    </button>
-                  ))}
+                <div className="v-field">
+                  <label htmlFor="cmd-ville">Tu es où ?</label>
+                  <div className="v-ville">
+                    <input
+                      id="cmd-ville"
+                      ref={champVille}
+                      type="text"
+                      value={ville}
+                      onChange={e => { setVille(e.target.value); setEtat('idle') }}
+                      placeholder="Ta ville ou ton code postal"
+                      autoComplete="address-level2"
+                      enterKeyHint="done"
+                      aria-invalid={etat === 'invalid'}
+                      aria-describedby="cmd-zone"
+                    />
+                    <p id="cmd-zone" className="v-ville-statut" role="status">
+                      {zone === 'ici' && '✓ On livre ici'}
+                      {zone === 'ailleurs' && 'Pas encore'}
+                      {zone === 'code' && 'Ton code postal ?'}
+                    </p>
+                  </div>
+                  {etat === 'invalid' && (
+                    <p className="v-error" role="alert">
+                      {zone === 'code'
+                        ? 'Plusieurs villes portent ce nom : mets ton code postal.'
+                        : 'Dis-nous d’abord où tu es.'}
+                    </p>
+                  )}
                 </div>
-                <p className="v-total">
-                  {packs * BOUTEILLES_PAR_PACK} bouteilles — <strong>{total} €</strong>
-                </p>
-              </fieldset>
 
-              <label className="v-field">
-                <span>Tu es où <em>*</em></span>
-                <input
-                  type="text"
-                  value={ville}
-                  onChange={e => { setVille(e.target.value); if (etat !== 'idle') setEtat('idle') }}
-                  placeholder="Ta ville ou ton code postal"
-                  autoComplete="address-level2"
+                {/* ⚠️ RÈGLE (2026-11-24) : une quantité n'est proposée que si
+                    son lien existe dans LIENS **et** LIENS_TEST. */}
+                <Quantite
+                  legende="Combien de packs ?"
+                  valeur={packs}
+                  min={1}
+                  max={6}
+                  titre={`${packs} pack${packs > 1 ? 's' : ''}`}
+                  detail={`${packs * BOUTEILLES_PAR_PACK} bouteilles de 33 cl`}
+                  onChange={setPacks}
                 />
-              </label>
 
-              {horsZone && (
-                <p className="v-horszone" role="status">
-                  On ne livre pas encore là-bas — pour l’instant c’est Lyon et
-                  l’agglomération. Laisse-nous quand même tes coordonnées :
-                  <strong> on te prévient dès qu’on ouvre ta ville.</strong>
+                <button type="submit" className="btn-primary">
+                  {zone === 'ailleurs' ? 'Être prévenu' : `Commander — ${total} €`}
+                </button>
+                <p className="v-note">Paiement par carte, sécurisé par Stripe</p>
+              </form>
+            )}
+
+            {etape === 'contact' && (
+              <form onSubmit={onPayer} noValidate>
+                <h1 id="cmd-title" ref={titre} tabIndex={-1} className="v-title v-title--xl">
+                  On te répond où ?
+                </h1>
+                <p className="v-cmd-recap">
+                  <span>
+                    {packs * BOUTEILLES_PAR_PACK} bouteilles, {ou.nom}, <strong>{total} €</strong>
+                  </span>
+                  <button type="button" className="btn-skip" onClick={() => aller('choix')}>
+                    Modifier
+                  </button>
                 </p>
-              )}
 
-              <div className="v-demande-row">
+                <fieldset className="v-field">
+                  <legend>On te contacte pour l’adresse et l’heure</legend>
+                  <div className="v-canaux">
+                    {CANAUX.map(c => (
+                      <button
+                        key={c}
+                        type="button"
+                        className={c === canal ? 'v-canal is-on' : 'v-canal'}
+                        onClick={() => { setCanal(c); setEtat('idle') }}
+                        aria-pressed={c === canal}
+                      >
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                  <input
+                    type={canal === 'Email' ? 'email' : canal === 'Instagram' ? 'text' : 'tel'}
+                    value={contact}
+                    onChange={e => { setContact(e.target.value); setEtat('idle') }}
+                    autoComplete={canal === 'Email' ? 'email' : canal === 'Instagram' ? 'off' : 'tel'}
+                    autoCapitalize="none"
+                    aria-label={canal === 'Email' ? 'Ton email' : canal === 'Instagram' ? 'Ton pseudo Instagram' : 'Ton numéro'}
+                    aria-invalid={etat === 'invalid'}
+                    placeholder={canal === 'Email' ? 'ton@email.com' : canal === 'Instagram' ? 'Ton pseudo' : '06…'}
+                  />
+                  {etat === 'invalid' && (
+                    <p className="v-error" role="alert">Il nous faut un moyen de te répondre.</p>
+                  )}
+                </fieldset>
+
                 <label className="v-field">
                   <span>Ton nom</span>
                   <input
@@ -510,71 +481,92 @@ export default function Commander() {
                   />
                 </label>
                 <label className="v-field">
-                  <span>Pour quand</span>
+                  <span>Autre chose à dire</span>
                   <input
                     type="text"
-                    value={quand}
-                    onChange={e => setQuand(e.target.value)}
-                    placeholder="« demain », « samedi »…"
+                    value={message}
+                    onChange={e => setMessage(e.target.value)}
+                    placeholder="Facultatif"
                   />
                 </label>
+
+                {erreurReseau}
+                <button type="submit" className="btn-primary" disabled={etat === 'loading'}>
+                  {etat === 'loading' ? 'Un instant…' : `Payer ${total} €`}
+                </button>
+                <p className="v-note">Paiement par carte, sécurisé par Stripe</p>
+              </form>
+            )}
+
+            {etape === 'ailleurs' && (
+              <form onSubmit={onPrevenir} noValidate>
+                <h1 id="cmd-title" ref={titre} tabIndex={-1} className="v-title v-title--xl">
+                  On n’est pas encore {ou.a}.
+                </h1>
+                <p className="v-text">
+                  Pour l’instant, on livre Lyon et son agglomération. Laisse
+                  ton numéro : on t’écrit le jour où on arrive.
+                </p>
+                <label className="v-field">
+                  <span>Ton numéro WhatsApp</span>
+                  <input
+                    type="tel"
+                    value={contact}
+                    onChange={e => { setContact(e.target.value); setEtat('idle') }}
+                    autoComplete="tel"
+                    aria-invalid={etat === 'invalid'}
+                    placeholder="06…"
+                  />
+                </label>
+                {etat === 'invalid' && (
+                  <p className="v-error" role="alert">Il nous faut ton numéro pour te prévenir.</p>
+                )}
+                {erreurReseau}
+                <button type="submit" className="btn-primary" disabled={etat === 'loading'}>
+                  {etat === 'loading'
+                    ? 'Un instant…'
+                    : ou.nom === 'chez toi' ? 'Préviens-moi' : `Préviens-moi pour ${ou.nom}`}
+                </button>
+                <button
+                  type="button"
+                  className="btn-skip v-cmd-second"
+                  onClick={() => { setVille(''); aller('choix') }}
+                >
+                  Je connais quelqu’un à Lyon
+                </button>
+              </form>
+            )}
+
+            {etape === 'prevenu' && (
+              <div>
+                <h1 id="cmd-title" ref={titre} tabIndex={-1} className="v-title v-title--xl">
+                  C’est noté.
+                </h1>
+                <p className="v-text">On t’écrit le jour où on livre {ou.a}.</p>
               </div>
-
-              <fieldset className="v-field">
-                <legend>On te répond où <em>*</em></legend>
-                <div className="v-canaux">
-                  {CANAUX.map(c => (
-                    <button
-                      key={c}
-                      type="button"
-                      className={c === canal ? 'v-canal is-on' : 'v-canal'}
-                      onClick={() => setCanal(c)}
-                      aria-pressed={c === canal}
-                    >
-                      {c}
-                    </button>
-                  ))}
-                </div>
-                <input
-                  type="text"
-                  value={contact}
-                  onChange={e => { setContact(e.target.value); if (etat !== 'idle') setEtat('idle') }}
-                  aria-invalid={etat === 'invalid' && !contact.trim()}
-                  placeholder={canal === 'Email' ? 'ton@email.com' : 'Ton numéro ou ton pseudo'}
-                />
-              </fieldset>
-
-              <label className="v-field">
-                <span>Autre chose à dire</span>
-                <textarea
-                  rows={3}
-                  value={message}
-                  onChange={e => setMessage(e.target.value)}
-                  placeholder="Facultatif"
-                />
-              </label>
-
-              {etat === 'invalid' && (
-                <p className="v-error" role="alert">
-                  Il nous faut ta ville et un moyen de te répondre.
-                </p>
-              )}
-              {etat === 'network' && (
-                <p className="v-error" role="alert">
-                  L’envoi a échoué. Réessaie, ou écris-nous à{' '}
-                  <a href="mailto:basekou@ledje.fr">basekou@ledje.fr</a>.
-                </p>
-              )}
-
-              <button type="submit" className="btn-primary" disabled={etat === 'loading'}>
-                {etat === 'loading' ? 'Un instant…' : `Commander — ${total} €`}
-              </button>
-              <p className="v-note">
-                Paiement par carte juste après, sécurisé par Stripe.
-              </p>
-            </form>
+            )}
           </div>
         </section>
+
+        {/* La bande, née le 16/10 (« la page est ennuyeuse ») : elle reste,
+            sous le formulaire. L'image change parce que celle d'avant est
+            montée en haut de page. */}
+        {etape === 'choix' && (
+          <section className="v-band" aria-labelledby="gout-title">
+            <div className="v-band-media">
+              <img src="/visuals/apres.jpg" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div className="v-band-content container container--wide">
+              <p className="v-eyebrow">Ce que tu commandes</p>
+              <h2 id="gout-title" className="v-title v-title--huge">
+                Glacée, à la sortie du frigo.
+              </h2>
+              <p className="v-text v-text--lead">
+                De l’eau de source et du miel français. C’est tout.
+              </p>
+            </div>
+          </section>
+        )}
       </main>
 
       <SiteFooter />

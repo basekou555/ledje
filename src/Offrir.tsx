@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { SiteHeader, SiteFooter, SOCIALS } from './Chrome'
 import { trackEvent } from './lib/supabase'
 import { useMesurePage } from './lib/mesure'
-import DemandeForm from './DemandeForm'
+import OffrirSoir from './OffrirSoir'
 
 /* ════════════════════════════════════════════════════════════════
    lédjé — « Offrir un lot à sa mosquée »
@@ -43,9 +43,9 @@ const INSTA = SOCIALS.find(s => s.icon === 'instagram')?.url ?? ''
 
 const ETAPES = [
   {
-    titre: 'Tu nous écris',
+    titre: 'Tu choisis le soir',
     texte:
-      'Tu dis quelle mosquée, combien de bouteilles, et pour quand. On répond avec un prix et une date.',
+      'Tu dis quelle mosquée et combien de personnes. On te répond avec un prix.',
   },
   {
     titre: 'La mosquée dit oui',
@@ -85,13 +85,27 @@ export default function Offrir() {
         <section className="v-section v-page-head" aria-labelledby="offrir-title">
           <div className="container container--wide">
             <p className="v-eyebrow">Offrir</p>
-            <h1 id="offrir-title" className="v-title v-title--huge">
-              Un lot pour ta mosquée.
+            <h1 id="offrir-title" className="v-title v-title--xl">
+              Offre un soir à ta mosquée.
             </h1>
             <p className="v-text v-text--lead">
-              Une mosquée n’achète pas ses boissons. Ce sont les fidèles qui les
-              offrent. Alors on a fait simple : tu offres un lot, on l’apporte.
+              Choisis le soir. On apporte les bouteilles, fraîches.
             </p>
+            <OffrirSoir mailto={MAIL} />
+            {INSTA && (
+              <p className="v-note">
+                Tu préfères écrire&nbsp;? <a href={MAIL}>Par mail</a>, ou en
+                message sur{' '}
+                <a
+                  href={INSTA}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('offrir_page_instagram_click')}
+                >
+                  Instagram
+                </a>
+              </p>
+            )}
           </div>
         </section>
 
@@ -132,37 +146,6 @@ export default function Offrir() {
                 <dd>33 cl</dd>
               </div>
             </dl>
-          </div>
-        </section>
-
-        <section className="v-section v-section--soft" aria-labelledby="contact-title">
-          <div className="container container--wide">
-            <h2 id="contact-title" className="v-title v-title--xl">On en parle ?</h2>
-            <p className="v-text v-text--lead">
-              Dis-nous où, combien et pour quand. On te répond avec un prix et
-              une date. Il n’y a pas de commande en ligne pour ça : on en parle
-              d’abord.
-            </p>
-            <DemandeForm
-              type="offrir"
-              labelStructure="La mosquée"
-              placeholderStructure="Son nom, ou la ville"
-              mailto={MAIL}
-            />
-            {INSTA && (
-              <p className="v-note">
-                Tu préfères écrire&nbsp;? <a href={MAIL}>Par mail</a>, ou en
-                message sur{' '}
-                <a
-                  href={INSTA}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent('offrir_page_instagram_click')}
-                >
-                  Instagram
-                </a>
-              </p>
-            )}
           </div>
         </section>
       </main>

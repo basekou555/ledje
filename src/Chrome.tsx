@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { trackEvent } from './lib/supabase'
 import { MENTIONS_COMPLETES } from './MentionsLegales'
 
@@ -112,9 +113,34 @@ export function SocialLinks({ variant = 'icons', where = 'inconnu' }: { variant?
 
    `home` : sur l'accueil le wordmark remonte en haut de page (ancre interne),
    ailleurs il ramène à l'accueil. */
-export function SiteHeader({ home = false }: { home?: boolean }) {
+/* 2026-12-30 (revue validée par Basekou) :
+   — `home` : la barre est posée SUR la photo, sans fond ni bouton, tant qu'on
+     n'a pas dépassé le haut de page. Sur téléphone elle cachait la bouteille,
+     et son bouton doublait celui du dessous ;
+   — `minimal` (/commander) : le logo seul. On n'offre pas de sortie, ni un
+     bouton « Commander » qui mène à la page où l'on est déjà. */
+export function SiteHeader({ home = false, minimal = false }: { home?: boolean; minimal?: boolean }) {
+  const [defile, setDefile] = useState(false)
+  useEffect(() => {
+    if (!home) return
+    const onScroll = () => setDefile(window.scrollY > window.innerHeight * 0.6)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [home])
+
+  if (minimal) {
+    return (
+      <header className="v-header v-header--pose v-header--fixe">
+        <a className="v-wordmark" href="/">
+          <img src="/brand/wordmark-green.svg" alt="lédjé" width={2208} height={1040} />
+        </a>
+      </header>
+    )
+  }
+
   return (
-    <header className="v-header">
+    <header className={home && !defile ? 'v-header v-header--pose' : 'v-header'}>
       <a className="v-wordmark" href={home ? '#top' : '/'}>
         <img src="/brand/wordmark-green.svg" alt="lédjé" width={2208} height={1040} />
       </a>

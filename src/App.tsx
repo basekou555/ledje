@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { submitEmail, trackEvent } from './lib/supabase'
 import { useMesurePage } from './lib/mesure'
+import { avis, degustations, video } from './preuves'
 import { SiteHeader, SiteFooter, HANDLE, INSTAGRAM_URL, TIKTOK_URL } from './Chrome'
 
 /* ════════════════════════════════════════════════════════════════
@@ -158,9 +159,9 @@ export default function App() {
           </div>
           <div className="v-hero-content">
             <p className="v-hero-kicker v-fade v-fade-1">Eau miellée</p>
-            <p className="v-hero-brand v-fade v-fade-2">
-              <img src="/brand/wordmark-green.svg" alt="lédjé" width={2208} height={1040} fetchPriority="high" />
-            </p>
+            {/* 2026-12-30 : le grand logo quitte le haut de page (validé par
+                Basekou). Il prenait la place de la bouteille, et il est déjà
+                dans la barre et sur l'étiquette. */}
             {/* L'accroche se dévoile ligne par ligne, chaque ligne montant
                 de derrière un masque — plus habité qu'un simple fondu. */}
             <h1 id="hero-title" className="v-hero-title">
@@ -180,8 +181,9 @@ export default function App() {
                 href="/commander"
                 onClick={() => trackEvent('hero_commander_click')}
               >
-                Commander un pack
+                Commander un pack — 10 €
               </a>
+              <p className="v-note">6 bouteilles, livrées demain à Lyon</p>
             </div>
           </div>
           <div className="v-hero-cue v-fade v-fade-4" aria-hidden="true" />
@@ -317,6 +319,59 @@ export default function App() {
           </div>
         </section>
 
+        {/* ══ OÙ GOÛTER · LA VIDÉO · LES AVIS (2026-12-30) ══
+            Les trois blocs vivent de `preuves.ts` et ne s'affichent que
+            remplis : aucune date, aucun mot d'exemple en ligne. */}
+        {degustations.length > 0 && (
+          <section className="v-section" id="gouter" aria-labelledby="gouter-title">
+            <div className="container">
+              <h2 id="gouter-title" className="v-title v-title--xl">Goûte avant de commander.</h2>
+              <p className="v-text">On est là, avec des bouteilles fraîches.</p>
+              <ul className="v-dates">
+                {degustations.map(d => (
+                  <li key={d.jour + d.lieu}>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.adresse)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent('gouter_adresse_click')}
+                    >
+                      <time dateTime={d.jour}>
+                        <strong>{Number(d.jour.slice(8))}</strong>
+                        {new Date(`${d.jour}T12:00:00`).toLocaleDateString('fr-FR', { month: 'short' })}
+                      </time>
+                      <span>
+                        <strong>{d.lieu}</strong>
+                        {d.horaires} · Voir l’adresse
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+        {video && (
+          <section className="v-section v-section--soft" aria-label="La préparation">
+            <div className="container">
+              <video className="v-prepa" src={video} controls muted playsInline preload="metadata" />
+            </div>
+          </section>
+        )}
+        {avis.length > 0 && (
+          <section className="v-section v-section--soft" aria-labelledby="avis-title">
+            <div className="container">
+              <h2 id="avis-title" className="v-title v-title--xl">Ils l’ont goûtée.</h2>
+              {avis.map(a => (
+                <blockquote className="v-citation" key={a.texte}>
+                  <p>« {a.texte} »</p>
+                  <footer>{a.prenom}, {a.ville}</footer>
+                </blockquote>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ══ 3 · LA MARQUE — pourquoi lédjé existe. Court. ══ */}
         <section className="v-section v-section--soft" id="marque" aria-labelledby="marque-title">
           <div className="container container--wide reveal reveal--right">
@@ -407,10 +462,12 @@ export default function App() {
             <div className="v-split-main">
             <p className="v-eyebrow">Rester au courant</p>
             <h2 id="contact-title" className="v-title v-title--xl">
-              On te préviendra.
+              Pas maintenant ?
             </h2>
+            {/* 2026-12-30 : disait « on écrit quand les bouteilles sont
+                prêtes », à côté d'un bouton qui les vend déjà. */}
             <p className="v-text">
-              Ton email, et rien d’autre. On écrit quand les bouteilles sont prêtes.
+              Laisse ton email. On t’écrit quand il y a du nouveau.
             </p>
 
             {formState === 'success' ? (
@@ -464,7 +521,7 @@ export default function App() {
                 href="/commander"
                 onClick={() => trackEvent('accueil_commander_click')}
               >
-                Commander un pack
+                Commander un pack — 10 €
               </a>
             </aside>
             </div>
