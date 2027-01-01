@@ -881,6 +881,17 @@ img, svg, video { display: block; max-width: 100%; }
 }
 .v-band .v-text--lead { color: #E8DCC0; }
 
+/* Les mots de Basekou, signés (accueil, « Pourquoi lédjé »). */
+.v-mot { margin: 2rem 0 0; max-width: 30rem; }
+.v-mot p {
+  font-family: var(--font-title);
+  font-size: clamp(1.35rem, 5.6vw, 1.8rem);
+  line-height: 1.32;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.v-mot footer { margin-top: 0.9rem; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); }
+
 /* Plaque de faits — remplace le paragraphe explicatif.
    Volontairement PAS de pastilles : la pastille arrondie est le motif par
    défaut de tout site généré, c'est elle qui donnait l'impression de gabarit.

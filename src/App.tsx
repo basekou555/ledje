@@ -437,6 +437,14 @@ export default function App() {
             <p className="v-text v-text--lead">
               L’eau miellée se boit depuis longtemps.
             </p>
+            {/* Mots de Basekou, choisis le 2027-01-01 (variante A). */}
+            <blockquote className="v-mot">
+              <p>
+                « Une boisson de notre communauté, et je ne la connaissais pas. J’ai goûté, et je me
+                suis dit&nbsp;: pourquoi personne ne boit ça&nbsp;? »
+              </p>
+              <footer>Basekou, à Lyon</footer>
+            </blockquote>
           </div>
           <Vague className="v-vague--doux" />
         </section>
