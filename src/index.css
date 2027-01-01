@@ -1672,3 +1672,64 @@ aside .btn-primary { padding-inline: 1.1rem; }
     background: linear-gradient(to right, #143D2B 0%, rgba(20, 61, 43, 0.45) 30%, rgba(20, 61, 43, 0.08) 65%);
   }
 }
+
+/* ════════════════════════════════════════════
+   L'UNIVERS DE L'ÉTIQUETTE (2027-01-01, demande de Basekou)
+   « Tout est très uni, très sobre » : on reprend ce que la bouteille porte
+   déjà, rien d'inventé. Les lettres arabes (`/brand/lettres.svg`, tracées
+   depuis le fichier d'impression 210x50 v1.2), la vague, le point orange.
+   ⚠️ Des lettres seules, en décor : jamais un mot, jamais un verset.
+   ════════════════════════════════════════════ */
+.v-lettres, .v-section--miel { position: relative; overflow: hidden; }
+.v-lettres::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--lettres, #F1E7C4);
+  -webkit-mask: url('/brand/lettres.svg') 50% 0 / 520px;
+  mask: url('/brand/lettres.svg') 50% 0 / 520px;
+}
+.v-section--green.v-lettres { --lettres: rgba(248, 241, 201, 0.09); padding-bottom: clamp(7rem, 16vw, 11rem); }
+.v-lettres > .container, .v-section--miel > .container { position: relative; }
+
+.v-vague { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(48px, 9vw, 120px); fill: var(--surface); display: block; }
+.v-vague--haut { top: -1px; bottom: auto; transform: scale(-1); fill: var(--green-deep); }
+.v-vague--hero { z-index: 1; }
+.v-vague--doux { fill: var(--surface-soft); }
+#marque { padding-bottom: clamp(6rem, 13vw, 10rem); }
+
+/* L'ambre de l'étiquette, éclairci sur le crème : un seul ton, pas un de plus. */
+.v-section--miel { background: #F4D694; padding-top: clamp(6.5rem, 15vw, 11rem); }
+.v-section--miel .v-text { color: var(--ink); }
+.v-section--miel .btn-primary { margin-top: 0.8rem; }
+.v-section--green .v-text--lead { color: #E8DCC0; }
+
+.v-split--centre .v-figure { margin-top: 0; }
+/* Le point du « j », derrière la bouteille. */
+.v-figure--point { position: relative; overflow: visible; box-shadow: none; }
+.v-figure--point::before {
+  content: '';
+  position: absolute; z-index: 0;
+  width: 38%; aspect-ratio: 1; border-radius: 50%;
+  right: -7%; top: -9%;
+  background: var(--gold);
+}
+.v-figure--point img { position: relative; z-index: 1; }
+
+#etapes .v-step-num { color: var(--gold-ink); font-size: 2.4rem; }
+#etapes .v-text { margin-bottom: 0; }
+
+@media (min-width: 900px) {
+  .v-split--centre { align-items: center; }
+  .v-split--centre .v-title--huge { font-size: clamp(3rem, 4.8vw, 4.6rem); max-width: 11ch; }
+  #marque .v-title--huge { max-width: none; }
+}
+@media (max-width: 899px) {
+  .v-hero-media::after {
+    background: linear-gradient(to bottom,
+      rgba(248, 241, 201, 0.86) 0%,
+      rgba(248, 241, 201, 0.72) 10%,
+      rgba(248, 241, 201, 0) 24%);
+  }
+  .v-lettres::before { -webkit-mask-size: 400px; mask-size: 400px; }
+}
+@media (min-width: 900px) { .v-vague--hero { display: none; } }
