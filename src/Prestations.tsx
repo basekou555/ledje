@@ -54,17 +54,17 @@ const PRESTATIONS = [
   {
     titre: 'On fournit les bouteilles',
     texte:
-      'Vous servez vous-mêmes. On livre des lots, frais, le jour convenu. C’est la formule la plus simple, et on suit vos quantités.',
+      'Tu sers toi-même. On livre des lots, frais, le jour convenu. C’est la formule la plus simple, et on suit tes quantités.',
   },
   {
-    titre: 'Une étiquette à votre nom',
+    titre: 'Une étiquette à ton nom',
     texte:
-      'La bouteille porte le nom de votre événement. Prévenez-nous le plus tôt possible : une étiquette se fabrique, ça ne se règle pas en deux jours.',
+      'La bouteille porte le nom de ton événement. Préviens-nous le plus tôt possible : une étiquette se fabrique, ça ne se règle pas en deux jours.',
   },
   {
     titre: 'Carafes et verres',
     texte:
-      'Si vous préférez le service au verre, on apporte carafes et verres aux couleurs de la marque. Moins de déchets, et ça tient mieux sur une longue journée.',
+      'Si tu préfères le service au verre, on apporte carafes et verres aux couleurs de la marque. Moins de déchets, et ça tient mieux sur une longue journée.',
   },
 ]
 
@@ -95,12 +95,12 @@ export default function Prestations() {
           <div className="container container--wide">
             <p className="v-eyebrow">Événements</p>
             <h1 id="presta-title" className="v-title v-title--huge">
-              Une boisson pour votre journée.
+              Une boisson pour ta journée.
             </h1>
             <p className="v-text v-text--lead">
               Kermesse, fête d’école, journée portes ouvertes, événement
               d’association : on apporte de l’eau miellée fraîche, et on
-              s’adapte à votre organisation.
+              s’adapte à ton organisation.
             </p>
           </div>
         </section>
@@ -109,7 +109,7 @@ export default function Prestations() {
           <div className="container container--wide">
             <h2 id="formules-title" className="v-title v-title--xl">Quatre façons de faire</h2>
             <p className="v-text v-text--lead">
-              Elles se combinent. On en parle, et on retient ce qui colle à votre
+              Elles se combinent. On en parle, et on retient ce qui colle à ta
               journée.
             </p>
             <ol className="v-steps">
@@ -152,10 +152,10 @@ export default function Prestations() {
 
         <section className="v-section v-section--soft" aria-labelledby="contact-title">
           <div className="container container--wide">
-            <h2 id="contact-title" className="v-title v-title--xl">Parlons de votre date</h2>
+            <h2 id="contact-title" className="v-title v-title--xl">Parlons de ta date</h2>
             <p className="v-text v-text--lead">
-              Dites-nous le jour, le lieu et le monde attendu. On revient vers
-              vous avec une proposition et un prix, rapidement.
+              Dis-nous le jour, le lieu et le monde attendu. On revient vers
+              toi avec une proposition et un prix, rapidement.
             </p>
             <DemandeForm
               type="prestation"
@@ -165,7 +165,7 @@ export default function Prestations() {
             />
             {INSTA && (
               <p className="v-note">
-                Vous préférez écrire&nbsp;? <a href={MAIL}>Par mail</a>, ou en
+                Tu préfères écrire&nbsp;? <a href={MAIL}>Par mail</a>, ou en
                 message sur{' '}
                 <a
                   href={INSTA}

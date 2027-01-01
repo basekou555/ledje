@@ -1,0 +1,45 @@
+/* ════════════════════════════════════════════════════════════════
+   Ce qui rassure — dates de dégustation, vidéo, avis (2026-12-30).
+
+   ⛔ RIEN NE S'INVENTE ICI. Une liste vide n'affiche AUCUN bloc sur le
+   site : on préfère un bloc absent à une date ou un avis d'exemple.
+   — DEGUSTATIONS : dates confirmées par Basekou. Une date passée disparaît
+     toute seule.
+   — VIDEO : le chemin d'un fichier dans /public, quinze secondes environ.
+   — AVIS : mots exacts, avec l'accord écrit de la personne. Aucun avis qui
+     parle d'un effet sur le corps (docs/01_adn/conformite.md).
+   ════════════════════════════════════════════════════════════════ */
+
+export type Degustation = {
+  jour: string      // AAAA-MM-JJ
+  lieu: string
+  horaires: string
+  adresse: string   // sert au lien vers le plan
+}
+export type AvisPublie = { texte: string; prenom: string; ville: string }
+
+const DEGUSTATIONS: Degustation[] = []
+const VIDEO = ''
+const AVIS: AvisPublie[] = []
+
+/* Faux contenus pour juger la mise en page, sur un poste de développement
+   seulement (`?exemple=1`). `import.meta.env.DEV` vaut false au build : ces
+   lignes ne partent ni en production ni sur un aperçu Vercel. */
+const EXEMPLE =
+  import.meta.env.DEV && new URLSearchParams(window.location.search).get('exemple') === '1'
+
+export const degustations: Degustation[] = (
+  EXEMPLE
+    ? [
+        { jour: '2027-01-17', lieu: 'EXEMPLE — un marché', horaires: 'De 9 h à 13 h', adresse: 'Lyon' },
+        { jour: '2027-01-24', lieu: 'EXEMPLE — une fête d’école', horaires: 'De 14 h à 18 h', adresse: 'Villeurbanne' },
+      ]
+    : DEGUSTATIONS
+)
+  .filter(d => new Date(`${d.jour}T23:59:59`) >= new Date())
+  .sort((a, b) => a.jour.localeCompare(b.jour))
+
+export const video = VIDEO
+export const avis: AvisPublie[] = EXEMPLE
+  ? [{ texte: 'EXEMPLE — les mots exacts d’un client iront ici.', prenom: 'Prénom', ville: 'Ville' }]
+  : AVIS
