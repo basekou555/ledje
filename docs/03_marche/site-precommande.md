@@ -153,3 +153,4 @@ Ordre en prod : **Hero** (vidéo plein écran ; voile + texte en fondu à ~5 s) 
 
 - `[constaté 01/01, ≈ 2h31]` Ville demandée en premier ; hors zone, on prend le contact (table `commandes`, `hors_zone`). Nouveaux événements : `commander_ville_lyon`, `commander_ville_ailleurs`, `commander_etape_contact`. PR #175, commit `64f5d66`.
 - ⏳ `[pas confirmé par Basekou]` **En ligne mais pas décidé** : la livraison « demain », la zone (tout le 69), les soirs déjà pris. La nouvelle série de photos est en ligne depuis 3h50 (PR #176, « Oui, en ligne », Basekou 01/01, 3h48).
+- ✍️ `[figé 01/01, 4h31]` **Phrase signée de l'accueil, section « Pourquoi lédjé »** : « Une boisson de notre communauté, et je ne la connaissais pas. J'ai goûté, et je me suis dit : pourquoi personne ne boit ça ? » Signature : « Basekou, à Lyon ». Le mot « oumma » n'est pas retenu pour le site. Dans la PR #177, **pas encore en ligne**.

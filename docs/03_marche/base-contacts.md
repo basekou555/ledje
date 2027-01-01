@@ -1,9 +1,9 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-30
+maj: 2027-01-01
 source: "Fil « Automatiser la base de contacts », 29/12/2026 (décisions de Basekou), et fil COO du 28/12"
-resume: "La base de contacts particuliers : qui y entre, comment on écrit aux gens, rythme des fournées, livraison hors de Lyon, premier client inconnu et règles des réseaux."
+resume: "La base de contacts particuliers : qui y entre, comment on écrit aux gens, rythme des fournées, livraison hors de Lyon, premier client inconnu, avis et rachat après livraison, règles des réseaux."
 ---
 
 # Base de contacts particuliers
@@ -26,6 +26,16 @@ Elle porte le modèle du cap de l'année 1 (`../01_adn/vision-positionnement.md`
 - `[déclaré]` 18 parce qu'ils étaient trois : un pack chacun. Le paiement lui a paru simple. Il a promis une vidéo de dégustation, que Basekou veut passer en story.
 - ⏳ Pas encore su : son avis sur le goût, son accord pour être prévenu de la prochaine fournée.
 - `[lecture de Claude, un seul client]` Le duo avec Aboubakr fait vendre ; l'achat à plusieurs entre collègues est une piste d'offre.
+
+## Après la livraison : trois méthodes à ajouter au process (01/01)
+
+`[figé sur le principe]` Basekou, 01/01, 4h31 : « il faut s'ajouter ça au truc à mettre dans le process ». Rien n'est encore en place.
+
+1. **Demander un avis et une photo** par un message après chaque livraison, avec l'accord de la personne.
+2. **Le rachat** : recontacter un client quand son pack est fini. La règle CNIL ci-dessous s'applique.
+3. **Lire les avis** pour repérer les mots qui reviennent, et s'en servir sur le site, dans les limites de `../01_adn/conformite.md`.
+
+⏳ Pas décidé : ce que dit le message, son délai, son canal.
 
 ## À trancher par Basekou
 
