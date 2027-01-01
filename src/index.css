@@ -1559,17 +1559,10 @@ fieldset.v-field legend em { color: var(--gold-deep); font-style: normal; }
 }
 .v-cmd-corps .v-field input { background: var(--surface-soft); }
 .v-cmd-corps .v-field input::placeholder { color: var(--ink-soft); }
+.v-cmd-corps .v-title:has(+ .v-cmd-prix) { margin-bottom: 0.1rem; }
+.v-cmd-prix { font-family: var(--font-title); font-size: 1.7rem; line-height: 1.2; color: var(--gold-ink); }
+.v-cmd-promesse { margin: 0.2rem 0 1.1rem; color: var(--ink-soft); }
 .v-cmd-second { display: block; margin: 0.6rem auto 0; }
-.v-cmd-recap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.1rem;
-  color: var(--ink-soft);
-}
-.v-cmd-recap strong { color: var(--ink); }
-
 /* La réponse est DANS le cadre du champ, sur sa propre case : elle ne
    recouvre jamais ce qu'on tape. */
 .v-ville {

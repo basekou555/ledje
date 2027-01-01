@@ -191,6 +191,18 @@ Deno.serve(async (req: Request) => {
       ? String((session.customer_details as Record<string, unknown>).email ?? '')
       : ''
 
+  /* 2027-01-01 : nom, téléphone et adresse sont demandés par Stripe, plus par
+     le site. L'adresse de livraison a changé de place selon la version d'API :
+     on lit les deux, puis l'adresse de facturation à défaut. */
+  type Fiche = { name?: string; phone?: string; address?: Record<string, string | null> }
+  const payeur = (session.customer_details ?? {}) as Fiche
+  const livraison = ((session.collected_information as { shipping_details?: Fiche } | null)
+    ?.shipping_details ?? session.shipping_details ?? null) as Fiche | null
+  const a = livraison?.address ?? payeur.address
+  const adresse = a
+    ? [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' ')].filter(Boolean).join(', ')
+    : ''
+
   if (!RESEND_API_KEY || !ALERT_TO) {
     console.error('Secrets Resend manquants (RESEND_API_KEY / ALERTE_DESTINATAIRE)')
     return new Response(JSON.stringify({ error: 'resend_not_configured' }), {
@@ -214,7 +226,9 @@ Deno.serve(async (req: Request) => {
     ['Packs', c?.packs ? `${c.packs} (${bouteilles} bouteilles)` : 'commande non retrouvée'],
     ['Ville', txt(c?.ville)],
     ['Quand', txt(c?.quand)],
-    ['Prénom', txt(c?.nom)],
+    ['Nom', txt(c?.nom || livraison?.name || payeur.name)],
+    ['Téléphone', txt(payeur.phone)],
+    [livraison?.address ? 'Adresse de livraison' : 'Adresse de facturation', txt(adresse)],
     ['Contact', txt(c?.contact)],
     ['Canal choisi', txt(c?.canal)],
     ['Hors zone', c?.hors_zone ? 'OUI — ville hors Lyon' : 'non'],
