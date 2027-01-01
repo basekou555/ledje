@@ -1,0 +1,59 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>1. La goutte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/essais/commun.css">
+<style>
+.scene{height:420vh}
+.mots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.mots>*{position:absolute;left:0;right:0;text-align:center;padding:0 22px}
+#a{top:50%;margin-top:-.95em;font-size:clamp(3.1rem,15vw,8rem)}
+#b{top:calc(66px + env(safe-area-inset-top));font-size:min(9.2vw,5.1vh,4.6rem)}
+#c{bottom:max(30px,env(safe-area-inset-bottom))}
+@media(min-width:900px){#b{font-size:4.6rem;left:6vw;right:52vw;top:30vh;text-align:left;padding:0}#c{left:6vw;right:auto;bottom:30vh;text-align:left;padding:0}}
+</style></head><body>
+<main class="scene"><div class="fixe"><canvas aria-hidden="true"></canvas>
+<a class="logo" id="l" href="/essais/index.html"><img src="/brand/wordmark-green.svg" alt="lédjé"></a>
+<div class="mots"><h1 id="a">De l’eau<br>et du miel.</h1><p class="t" id="b">De l’eau et du miel.<br>Rien de plus.</p><p id="c"><a class="btn" href="/commander">Commander</a></p></div><i class="indice" id="i"></i></div></main>
+<section class="suite"><p>Ici reprend la page d’accueil, telle qu’elle est sur le site d’essai.</p><a class="btn" href="/essais/index.html">Voir les autres animations</a></section>
+<script src="/essais/motion.js"></script><script src="/essais/commun.js"></script>
+<script src="/essais/traces.js"></script><script>
+const $=i=>document.getElementById(i), cv=document.querySelector('canvas'), photo=new Image(), lettres=new Image()
+const logo=new Path2D(LOGO)
+// Point orange du logo dans la photo (pixels de produit.jpg, 1100 x 1375).
+const PX=595.3, PY=881.6, R=10.5
+function rendu(t){
+  const [x,w,h]=toile(cv), large=w>=900
+  // Cadre final de la photo : plein écran au téléphone, carte arrondie au bureau.
+  const F = large ? {x:w*.52,y:h*.07,w:w*.42,h:h*.86} : {x:0,y:0,w,h}
+  const sf=Math.max(F.w/1100,F.h/1375)*(large?1:1.0), fx=F.x+F.w/2-550*sf+PX*sf
+  let fy=F.y+F.h-1375*sf+PY*sf; 
+  const z=part(t,.06,.87), s0=Math.hypot(w,h)/2/R*1.15
+  // échelle géométrique : la vitesse du zoom paraît constante
+  const s=sf*Math.pow(s0/sf,1-doux(z)*.35-z*.65)
+  const k=Math.log(s/sf)/Math.log(s0/sf), cx=mix(fx,w/2,Math.pow(k,1.0)), cy=mix(fy,h/2,k)
+  x.fillStyle='#F8F1C9';x.fillRect(0,0,w,h)
+  const q=s/sf, ph=doux(borne((3.5-q)/.8))
+  // 1. l'étiquette, dessinée au trait : nette à toutes les échelles
+  if(ph<1){
+    if(lettres.complete&&s>.1){const L=150*s*1.0, ox=cx-PX*s+392*s, oy=cy-PY*s+770*s
+      x.globalAlpha=.5*(1-ph)*borne((120-q)/80)
+      for(let i=-3;i<6;i++)for(let j=-3;j<6;j++){const X=ox+i*L,Y=oy+j*L;if(X<w&&Y<h&&X+L>0&&Y+L>0)x.drawImage(lettres,X,Y,L,L)}
+      x.globalAlpha=1}
+    x.save();x.translate(cx-PX*s+439.5*s,cy-PY*s+871.6*s);x.scale(.0998*s,.107*s)
+    x.translate(0,1040);x.scale(.1,-.1);x.fillStyle='#1A3E16';x.fill(logo);x.restore()
+  }
+  // 2. la photo
+  if(ph>0&&photo.complete){
+    const c=doux(part(ph,.25,1)), G={x:mix(0,F.x,c),y:mix(0,F.y,c),w:mix(w,F.w,c),h:mix(h,F.h,c)}
+    x.save();x.globalAlpha=ph;x.beginPath();x.roundRect(G.x,G.y,G.w,G.h,large?26*c:0);x.clip()
+    x.fillStyle='#cdbfa6';x.fillRect(G.x,G.y,G.w,G.h)
+    x.drawImage(photo,cx-PX*s,cy-PY*s,1100*s,1375*s);x.restore()
+  }
+  // 3. la goutte
+  const go=1-doux(part(ph,.55,1))
+  if(go>0){x.globalAlpha=go;x.fillStyle='#E78D0F';x.beginPath();x.arc(cx,cy,R*s*mix(1,1.0,k),0,7);x.fill();x.globalAlpha=1}
+  voir($('a'),1-part(t,.05,.17),-40*part(t,.05,.2))
+  voir($('b'),doux(part(t,.88,.97)),24*(1-doux(part(t,.88,.97))))
+  voir($('c'),doux(part(t,.92,1)),24*(1-doux(part(t,.92,1))))
+  voir($('l'),part(t,.9,1));$('i').style.opacity=t>.03?0:'';$('i').style.visibility=t>.03?'hidden':''
+}
+Promise.all([photo,lettres].map((im,i)=>new Promise(r=>{im.onload=r;im.onerror=r;im.src=['/visuals/produit.jpg','/essais/lettres.svg'][i]}))).then(()=>suivre(document.querySelector('.scene'),rendu))
+</script></body></html>

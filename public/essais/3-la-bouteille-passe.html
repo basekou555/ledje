@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>3. La bouteille passe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/essais/commun.css">
+<style>
+.scene{height:560vh}.fixe{background:var(--creme)}
+.mots{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bloc{position:absolute;left:0;right:0;top:calc(84px + env(safe-area-inset-top));text-align:center;padding:0 24px}
+.bloc .t{font-size:min(10.4vw,5.6vh,5rem)}.bloc p:not(.t){max-width:30ch;margin:14px auto 0}
+.sur-vert{color:var(--creme)}
+#cta{position:absolute;z-index:6;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));text-align:center}
+.b{position:absolute;left:50%;top:0;width:100px;z-index:3;will-change:transform;transform-origin:50% 90%}
+@media(min-width:900px){.bloc .t{font-size:clamp(3rem,5vw,5rem)}.bloc{left:7vw;right:50vw;top:32vh;text-align:left;padding:0}.bloc p:not(.t){margin:18px 0 0}#cta{left:7vw;right:auto;bottom:24vh}}
+</style></head><body>
+<main class="scene"><div class="fixe"><canvas aria-hidden="true"></canvas>
+<a class="logo" href="/essais/index.html"><img id="l1" src="/brand/wordmark-green.svg" alt="lédjé"></a>
+<div class="mots"><div class="bloc" id="a"><h1 class="t">De l’eau et du miel. Rien de plus.</h1><p>Celle que tu partages avec ceux qui comptent.</p></div>
+<div class="bloc sur-vert" id="b"><h2 class="t">Quand rien dans le frigo ne te ressemble.</h2><p>Tu voulais autre chose qu’un soda. Voilà de l’eau et du miel, bien frais.</p></div>
+<div class="bloc" id="c"><h2 class="t">Le bien, ça se partage.</h2><p>Une bouteille pour toi. Les autres, pour ceux qui sont autour de toi.</p></div></div>
+<div id="bs"></div><p id="cta"><a class="btn" href="/commander">Commander un pack</a></p><i class="indice" id="i"></i></div></main>
+<section class="suite"><p>Ici reprend la page d’accueil, telle qu’elle est sur le site d’essai.</p><a class="btn" href="/essais/index.html">Voir les autres animations</a></section>
+<script src="/essais/motion.js"></script><script src="/essais/commun.js"></script>
+<script>
+const $=i=>document.getElementById(i), cv=document.querySelector('canvas'), lv=new Image(), lm=new Image()
+const B=Array.from({length:6},()=>{const g=new Image();g.src='/essais/bouteille.webp';g.alt='';g.className='b';$('bs').append(g);return g})
+B[0].alt='Bouteille lédjé, eau miellée, 33 cl';B[0].style.zIndex=5
+let vent=0,avant=0
+function vague(x,w,h,niv,coul,t,amp,mot){ // un aplat qui monte comme un liquide
+  const y=mix(h+amp*2,-amp*2.2,niv);if(niv<=0)return
+  x.save();x.beginPath();x.moveTo(0,h);x.lineTo(0,y)
+  for(let X=0;X<=w+12;X+=12)x.lineTo(X,y+Math.sin(X/w*4.2+t*16)*amp+Math.sin(X/w*8.5-t*23)*amp*.35)
+  x.lineTo(w,h);x.closePath();x.fillStyle=coul;x.fill()
+  if(mot&&mot.complete){x.clip();const L=Math.max(300,w*.3),o=-t*260;x.globalAlpha=1;for(let X=-L*.2;X<w;X+=L)for(let Y=o%L-L;Y<h;Y+=L)x.drawImage(mot,X,Y,L,L)}
+  x.restore()
+}
+function rendu(t){
+  const [x,w,h]=toile(cv), large=w>=900
+  x.clearRect(0,0,w,h);const amp=Math.min(34,w*.055)
+  const v=doux(part(t,.12,.34)), m=doux(part(t,.5,.7))
+  if(m<1)vague(x,w,h,v,'#1A3E16',t,amp,lv);vague(x,w,h,m,'#F4D694',t,amp,lm)
+  // vitesse du défilement : la bouteille penche quand on va vite, puis se redresse
+  vent=mix(vent,borne((t-avant)*900,-7,7),.25);avant=t
+  const pied=$('b').offsetTop+$('b').offsetHeight, H=large?h*.74:Math.min(h*.56,(h-34-pied-14)/1.1), W=H*348/850, X0=large?w*.74:w/2, bas=large?h*.9:h-34
+  const fan=doux(part(t,.72,.92)), pas=large?Math.min(W*.5,w*.07):(w-40-W*.5)/5, hf=large?.72:Math.min(.95,(w/3.4)/W)
+  const ech=mix(mix(1,1.12,doux(part(t,.1,.36)))*mix(1,.9,doux(part(t,.48,.66))),hf,fan)
+  const pen=mix(-5+10*doux(part(t,.08,.42))-9*doux(part(t,.48,.68)),0,fan)+vent*.7*(1-fan)
+  const monte=mix(large?0:h*.02,large?0:-Math.max(72,h*.13),fan)
+  const ordre=[0,-1,1,-2,2,-3]
+  B.forEach((b,i)=>{
+    const d=i?doux(part(t,.72+i*.022,.86+i*.022)):1, dx=(ordre[i]+.5*fan)*pas*(i?d:fan), e=ech*(i?mix(.86,1-Math.abs(ordre[i]+(i?.0:0))*.035,d):1)
+    b.style.width=W+'px';b.style.zIndex=5-Math.abs(ordre[i])
+    b.style.opacity=i?(d>.02?1:0):1
+    b.style.transform=`translate3d(${X0-w/2-W/2+dx}px,${bas-H*.985+monte}px,0) rotate(${pen+(i?ordre[i]*2.2*Math.sin(d*Math.PI):0)}deg) scale(${e})`
+  })
+  const pa=(el,a,b,c,d)=>{const e=doux(part(t,a,b)),s=doux(part(t,c,d));voir(el,e*(1-s),28*(1-e)-28*s)}
+  pa($('a'),-1,0,.1,.18);pa($('b'),.3,.38,.5,.57);pa($('c'),.66,.75,2,3)
+  const e=doux(part(t,.9,1));voir($('cta'),e,20*(1-e))
+  const haut=q=>mix(h+amp*2,-amp*2.2,q)<30, clair=haut(v)&&!haut(m);$('l1').src=clair?'/brand/wordmark-cream.svg':'/brand/wordmark-green.svg'
+  $('i').style.visibility=t>.02?'hidden':''
+}
+lv.src='/essais/lettres-vert.svg';lm.src='/essais/lettres-miel.svg'
+Promise.all([lv,lm].map(g=>g.decode().catch(()=>{}))).then(()=>suivre(document.querySelector('.scene'),rendu))
+</script></body></html>

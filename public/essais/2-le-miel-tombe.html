@@ -1,0 +1,47 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>2. Le miel tombe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/essais/commun.css">
+<style>
+.scene{height:520vh}.fixe{background:#8f8272}
+.voile{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(24,18,8,.5),rgba(24,18,8,0) 42%,rgba(24,18,8,0) 62%,rgba(24,18,8,.35))}
+.mots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.mots>*{position:absolute;left:0;right:0;text-align:center;padding:0 22px}
+.g{top:calc(92px + env(safe-area-inset-top));font-size:clamp(3.4rem,16.5vw,8.5rem);color:#FBFBEF}
+#c{color:var(--vert);font-size:min(14vw,8vh,7rem);top:calc(78px + env(safe-area-inset-top))}
+#d{bottom:max(30px,env(safe-area-inset-bottom))}
+@media(min-width:900px){#c{font-size:7rem}.g,#c{top:36vh;left:6vw;right:48vw;text-align:left;padding:0;color:var(--vert)}.fixe{background:var(--creme)}.voile{display:none}#d{left:6vw;right:auto;bottom:30vh;padding:0}}
+</style></head><body>
+<main class="scene"><div class="fixe"><canvas aria-hidden="true"></canvas><div class="voile" id="v"></div>
+<a class="logo" href="/essais/index.html"><img id="l1" src="/brand/wordmark-cream.svg" alt="lédjé"></a>
+<h1 class="mots"><span class="g" id="a">De l’eau</span><span class="g" id="b">et du miel.</span><span class="g" id="c">Rien de plus.</span></h1>
+<div class="mots"><p id="d"><a class="btn" href="/commander">Commander</a></p></div><i class="indice" id="i" style="color:#FBFBEF"></i></div></main>
+<section class="suite"><p>Ici reprend la page d’accueil, telle qu’elle est sur le site d’essai.</p><a class="btn" href="/essais/index.html">Voir les autres animations</a></section>
+<script src="/essais/motion.js"></script><script src="/essais/commun.js"></script>
+<script>
+const $=i=>document.getElementById(i), cv=document.querySelector('canvas'), N=97, COUPE=47, im=[], photo=new Image()
+let t0=0, attente=0
+const redessine=()=>{if(!attente)attente=requestAnimationFrame(()=>{attente=0;rendu(t0)})}
+// D'abord une image sur huit, puis le reste : l'animation marche dès le début du chargement.
+const ordre=[...new Set([8,4,2,1].flatMap(p=>Array.from({length:Math.ceil(N/p)},(_,i)=>i*p)))]
+let n=0;function charge(){if(n>=ordre.length)return;const i=ordre[n++],g=new Image();g.onload=()=>{im[i]=g;redessine();charge()};g.onerror=charge;g.src=`/essais/miel/${String(i).padStart(3,'0')}.webp`}
+photo.onload=redessine;photo.src='/visuals/produit.jpg'
+const pres=(i,a,b)=>{for(let d=0;d<N;d++){if(i-d>=a&&im[i-d])return im[i-d];if(i+d<=b&&im[i+d])return im[i+d]}}
+function rendu(t){
+  t0=t;const [x,w,h]=toile(cv), large=w>=900
+  const F=large?{x:w*.54,y:h*.06,w:w*.4,h:h*.88}:{x:0,y:0,w,h}
+  x.clearRect(0,0,w,h);x.save();x.beginPath();x.roundRect(F.x,F.y,F.w,F.h,large?26:0);x.clip()
+  const f=part(t,0,.82)*(N-1)
+  // Le plan change de cadre à l'image 46 : on fond les deux et on avance doucement avant, pour que ça se lise comme un seul mouvement.
+  const A=pres(Math.round(Math.min(f,COUPE-1)),0,COUPE-1), B=pres(Math.round(Math.max(f,COUPE)),COUPE,N-1), m=doux(part(f,COUPE-7,COUPE+3))
+  if(A&&m<1)couvrir(x,A,F.x,F.y,F.w,F.h,1+.05*part(f,0,38)+.55*Math.pow(part(f,30,COUPE+3),2),.3)
+  if(B&&m>0){x.globalAlpha=m;couvrir(x,B,F.x,F.y,F.w,F.h,1+.06*part(f,COUPE,N),.4);x.globalAlpha=1}
+  const p=doux(part(t,.77,.87))
+  if(p>0&&photo.complete){x.globalAlpha=p;couvrir(x,photo,F.x,F.y,F.w,F.h,mix(1.18,1,doux(part(t,.77,.93))),1);x.globalAlpha=1}
+  x.restore()
+  const pa=(el,a,b,c,d)=>{const e=doux(part(t,a,b)),s=doux(part(t,c,d));voir(el,e*(1-s),30*(1-e)-30*s)}
+  pa($('a'),-1,0,.2,.27);pa($('b'),.3,.38,.68,.76);pa($('c'),.89,.96,2,3)
+  const e=doux(part(t,.94,1));voir($('d'),e,24*(1-e))
+  $('v').style.opacity=1-p;$('l1').src=(large||p>.5)?'/brand/wordmark-green.svg':'/brand/wordmark-cream.svg'
+  $('i').style.visibility=t>.03?'hidden':''
+}
+for(let i=0;i<4;i++)charge();suivre(document.querySelector('.scene'),rendu)
+</script></body></html>
