@@ -1,7 +1,7 @@
 ---
 statut: figé
 domaine: operations
-maj: 2026-10-22
+maj: 2027-01-01
 source: "SOT §5.1-5.4, 5.6, 5.7, 5.8 (archive 2026-07-24) — état vérifié en prod"
 resume: "La technique du site : stack, fichiers clés, Supabase (pièges voulus), piège majeur Vercel, analytics, accessibilité, workflow git."
 ---
@@ -315,6 +315,14 @@ Observé les 24, 25, 29, 30/11 et 01/12 — **huit occurrences**, deux `page_vie
 📌 **Pour activer : coller l'URL complète du profil dans `SOCIALS`, en haut de `App.tsx`. Rien d'autre à toucher.**
 
 ⚠️ **Réserve de fond, consignée et non tranchée : les deux comptes n'ont RIEN publié à ce jour** *(`../03_marche/grille-contenu.md`)*. **Un visiteur qui clique arrive sur un profil vide** — et c'est le visiteur qui vient « vérifier que c'est sérieux », ce que la vitrine existe précisément pour faire. 🎯 **La question n'est donc pas technique : elle est de savoir si on ouvre la porte avant ou après la première publication.**
+
+## 🤖 2027-01-01 — Les pages se lisent sans JavaScript *(bloc du fil Site, PR #175, commit `64f5d66`)*
+
+- Chaque page indexable est rendue au build (`src/entry-serveur.tsx`, `src/Page.tsx`, `scripts/pages.mjs`) puis reprise par React, pour être lue sans JavaScript, notamment par les IA. `/avis` et `/commande-confirmee` restent vides exprès.
+- Données schema.org : marque, pack à 10 €.
+- Blocs « où goûter », vidéo et avis dans `src/preuves.ts`, invisibles tant qu'ils sont vides.
+- Zone de livraison dans `src/lib/zone.ts`.
+- 📷 **Photos du site** *(01/01, 3h50, PR #176)* : images générées avec Higgsfield à partir de vraies photos de la bouteille. Les mains et les tables n'existent pas.
 
 ## Accessibilité
 

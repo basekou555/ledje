@@ -1,9 +1,9 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-11-23
+maj: 2026-12-30
 source: "SOT §5.6, §8.1 canal B, Partie 11 (archive 2026-07-24)"
-resume: "Le canal d'acquisition digital : TikTok organique (des publications existent depuis l'automne 2026 — fiche à recaler, le reste date de juillet), UTM en place, canal B créateurs payés en secours (trigger fin octobre 2026)."
+resume: "Le canal d'acquisition digital : TikTok organique (des publications existent depuis l'automne 2026 — fiche à recaler, le reste date de juillet), UTM en place, canal B créateurs payés en secours (trigger fin octobre 2026). ➕ 28/12 : statistiques Instagram et TikTok lisibles par Claude in Chrome sur le PC de Basekou."
 ---
 
 # Acquisition — TikTok & canal B
@@ -44,6 +44,13 @@ Créateurs payés (seeding rémunéré) comme plan de secours si le trafic TikTo
 | Connecteur **OpusClip** | ⛔ **ÉCARTÉ : on ne l'utilise pas** — *« on n'utilise pas Opus Clip »* (Basekou, 16/11). Ce n'est pas une piste bloquée, c'est un connecteur hors outillage. *(Il répond `plan: FREE`, `has_api_access: false` — il n'aurait rien donné de toute façon.)* ⚠️ Branché sans servir : à verser au tri des connecteurs du 10/11 | **16/11** |
 
 ➡️ **Aucune métrique de plateforme n'est accessible : ni vues, ni abonnés, ni la liste de ce qui a été publié.** ⚠️ **Ça reste DÉCLARATIF, et la parade du dossier tient : Basekou dit l'état du canal, la séance le date comme déclaration.** 🎯 **C'est le second des deux trous qu'il avait nommés le 14/10, et le seul encore ouvert.**
+
+➕ **28/12 — CE CONSTAT EST DÉPASSÉ** *(vérifié vers 4h25, bloc du fil Com et branding)* : **les statistiques d'Instagram et de TikTok sont désormais lisibles par une session, en lecture seule, par Claude in Chrome sur le PC de Basekou** (compte its.ledje connecté, PC allumé et Chrome ouvert). Le proxy de la session, lui, bloque toujours les deux sites.
+- Adresses : `instagram.com/accounts/insights/` et `tiktok.com/tiktokstudio/analytics`.
+- L'âge, le genre et les villes des abonnés Instagram ne se lisent que dans l'application.
+- Au 28/12 : 213 abonnés sur Instagram, 91 sur TikTok (compte its.ledje).
+- Relevé complet : `/mnt/project-files/com/statistiques/releve_2026-12-28.md` (dossier du projet, hors dépôt).
+- **Demande de Basekou (28/12, 4h21) : se servir de ces données pour faire les choix.**
 
 ### ✅ Ce qui EST lisible, et personne ne l'avait regardé
 
@@ -94,3 +101,19 @@ Créateurs payés (seeding rémunéré) comme plan de secours si le trafic TikTo
 - 📣 **23/11 — Basekou : les bios TikTok et Instagram ont été modifiées récemment.** ⏳ **À vérifier : que le lien de la bio TikTok se termine bien par `?utm_source=tk`** (et celui d'Instagram par `?utm_source=ig`). Au 23/11, la base n'a **jamais** reçu d'événement `tk`. ⚠️ Même réparé côté bio, le chiffre restera aveugle au-delà de la première page tant que la session site n'a pas corrigé la perte de la source (`site-precommande.md`, 23/11).
 
 - 📣 **23/11 — Basekou : la bio TikTok actuelle n'accepte pas de lien cliquable.** ⇒ **Pas de lien `?utm_source=tk` pour l'instant** ; il viendra **quand le compte passera en compte entreprise** sur TikTok. ⇒ Le zéro événement `tk` s'explique : **il n'y a pas de lien pour le produire.** `[figé 23/11]`
+
+## 📊 2026-12-28/29 — PREMIERS RELEVÉS DES RÉSEAUX *(fil Com, lecture seule sur le PC de Basekou)*
+
+`[constaté]` Petits volumes : des indices, pas des preuves.
+
+- **Instagram, 90 jours au 28/12** : 213 abonnés, 36 307 vues, 1 559 visites du profil, 221 appuis sur le lien. **Les deux reels avec Aboubakr font ≈ 25 400 vues** (09/12 : 15 792 ; 17/12 : 9 606). Celui du 09/12 doit une bonne part de ses commentaires à une polémique religieuse. La bouteille seule ou en main fait mieux que le texte seul (1 281 à 2 342 vues contre 567).
+- **TikTok, 60 jours au 28/12** : 91 abonnés, ≈ 12 600 vues. Spectateurs (7 jours) : 58 % d'hommes, 44 % de 25-34 ans, 34 % de 18-24 ans, 90 % en France.
+- **Épisode 1, au 29/12 à 22h05** : TikTok 602 vues, 20,6 s regardées en moyenne sur 112, 12 abonnés gagnés ; il reste 44 % des gens à 3 s et 27 % à 10 s. Instagram 748 vues, 0 abonné gagné. Facebook 213 vues en 8 h, 3 s en moyenne.
+- ⛔ L'âge et les villes des abonnés Instagram ne se lisent que dans l'application.
+
+## 📘 2026-12-29 — FACEBOOK S'OUVRE
+
+- `[figé 29/12]` **Tout ce qui sort sur Instagram sort aussi sur Facebook** (Basekou), pour toucher un public plus âgé sans effort en plus. Page lédjé : https://www.facebook.com/profile.php?id=61598006830651, associée au compte Instagram, lien `ledje.fr/?utm_source=fb`.
+- `[constaté 29/12]` L'épisode 1 y est en ligne depuis 14h02. Le partage automatique depuis Instagram n'a pas pu être vérifié (page de réglage de Meta en panne) : attention aux doublons.
+- ⏳ Les deux reels publiés par Aboubakr ne sont pas repris : il faut son accord. Celui du 09/12 est déconseillé (une citation y parle de guérison, `../01_adn/conformite.md`).
+- 🧰 `[figé 29/12]` **Pas de ManyChat : notre propre outil** pour relever les commentaires. ⇒ `base-contacts.md`

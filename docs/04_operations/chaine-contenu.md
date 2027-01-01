@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: operations
-maj: 2026-10-21
+maj: 2027-01-01
 source: "Genèse dictée par Basekou le 2026-09-11. Pilote des 3 pièces du 2026-09-08 (decisions-log, 2026-09-10). Arborescence Drive posée le 2026-09-08."
 resume: "La chaîne de production du contenu : pourquoi elle existe (des agents, pas des outils), ses 7 maillons, les 2 points de validation de Basekou, où vit quoi, ce qui est outillé, ce que le pilote a prouvé et ses 3 limites."
 ---
@@ -116,6 +116,8 @@ Trois actes distincts, qu'il ne faut pas confondre :
 | 02/09 | **Le site** | La photo produit générée par IA est **interdite**. |
 | 08/09 | **Le pilote seulement** | Bouteille générée **tolérée pour ce test**, rien d'autre. |
 | 09/09 | **Le site** | La règle du 02/09 est **suspendue à titre transitoire, pas abrogée** — avec une **condition de sortie explicite : remplacée dès que le lot étiqueté existe**. |
+
+⚠️ **01/01/2027 — écart signalé à Basekou, non tranché** : il a mis en ligne des photos du site générées avec Higgsfield à partir de vraies photos de la bouteille (PR #176, « Oui, en ligne »), alors que la condition de sortie du 09/09 est remplie. Exception ou nouvelle règle : à dire par lui.
 
 ➡️ **Les réseaux ne sont couverts par aucun des trois.** C'est le point à trancher.
 ➡️ **La condition de sortie du site est sur le point d'être remplie** (miel le 13/09, étiquettes
