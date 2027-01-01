@@ -284,7 +284,7 @@ export default function App() {
                 <figure className="v-figure">
                   <img
                     src="/visuals/produit.jpg"
-                    alt="Deux mains tiennent une bouteille d’eau miellée lédjé, l’étiquette face à nous."
+                    alt="Une bouteille d’eau miellée lédjé posée sur une pierre, au soleil."
                     loading="lazy"
                     decoding="async"
                   />
@@ -387,15 +387,15 @@ export default function App() {
                 </p>
               </div>
 
-              {/* « Le partage » : une main qui tend la bouteille. C'est la
-                  transmission — une des valeurs refondées — dite sans un mot.
+              {/* « Le partage » : deux mains qui se passent la bouteille. C'est
+                  la transmission — une des valeurs refondées — dite sans un mot.
                   Reprend la colonne laissée vide par le retrait de la scène
                   animée le 2026-09-09. */}
               <div className="v-split-side">
                 <figure className="v-figure">
                   <img
                     src="/visuals/partage.jpg"
-                    alt="Une main tend une bouteille d’eau miellée lédjé, pendant un événement à Lyon."
+                    alt="Une bouteille d’eau miellée passée d’une main à une autre."
                     loading="lazy"
                     decoding="async"
                   />

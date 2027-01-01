@@ -670,8 +670,8 @@ img, svg, video { display: block; max-width: 100%; }
 #contact .v-split-side { order: -1; }
 
 @media (min-width: 900px) {
-  /* Cadre large : on garde le bouchon et l'étiquette de la bouteille. */
-  .v-hero-media img { object-position: 50% 34%; }
+  /* Le cadre redevient large : le recadrage s'annule, on revient au centre. */
+  .v-hero-media img { object-position: 50% 50%; }
 
   /* ── Hero : plein cadre, texte à gauche, grande échelle ── */
   .v-hero {
@@ -1058,7 +1058,7 @@ img, svg, video { display: block; max-width: 100%; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 48%;
+  object-position: center 62%;
 }
 
 /* ════════════════════════════════════════════
@@ -1089,7 +1089,7 @@ img, svg, video { display: block; max-width: 100%; }
     position: relative;
     inset: auto;
     width: 100%;
-    aspect-ratio: 1600 / 1259;  /* la forme native : aucun recadrage */
+    aspect-ratio: 1264 / 848;   /* la forme native : aucun recadrage */
     margin-bottom: -1px;        /* même raccord que la bande : pas de couture */
   }
   .v-hero-media img { object-position: 50% 50%; }
@@ -1510,7 +1510,7 @@ fieldset.v-field legend em { color: var(--gold-deep); font-style: normal; }
     height: clamp(300px, 60svh, 540px);
   }
   /* Le cadre suit la bouteille, qui est au tiers droit de la photo. */
-  .v-hero-media img { object-position: 76% 50%; }
+  .v-hero-media img { object-position: 73% 50%; }
   .v-hero-media::after {
     background: linear-gradient(to bottom,
       rgba(248, 241, 201, 0.86) 0%,
@@ -1529,8 +1529,8 @@ fieldset.v-field legend em { color: var(--gold-deep); font-style: normal; }
 
 /* ── /commander ── */
 .v-cmd-media { position: relative; overflow: hidden; height: clamp(180px, 31svh, 300px); }
-.v-cmd-media img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; }
-.v-cmd-media--mains img { object-position: 30% 22%; }
+.v-cmd-media img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 66%; }
+.v-cmd-media--mains img { object-position: 50% 48%; }
 .v-cmd-media::after {
   content: '';
   position: absolute; inset: 0;
@@ -1609,7 +1609,7 @@ fieldset.v-field legend em { color: var(--gold-deep); font-style: normal; }
 @media (min-width: 900px) {
   .v-cmd { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
   .v-cmd-media { order: 2; height: auto; }
-  .v-cmd-media img { position: absolute; inset: 0; object-position: 40% 50%; }
+  .v-cmd-media img { position: absolute; inset: 0; object-position: 46% 50%; }
   .v-cmd-media::after {
     background: linear-gradient(to right, var(--surface) 0%, rgba(248, 241, 201, 0) 22%);
   }

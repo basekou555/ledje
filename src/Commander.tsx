@@ -358,17 +358,17 @@ export default function Commander() {
             {loin ? (
               <img
                 src="/visuals/partage.jpg"
-                alt="Une main tend une bouteille d’eau miellée lédjé."
+                alt="Une bouteille d’eau miellée passée d’une main à une autre."
                 width={1100}
                 height={1375}
                 decoding="async"
               />
             ) : (
               <img
-                src="/visuals/table.jpg"
-                alt="Deux bouteilles d’eau miellée lédjé posées sur une nappe blanche."
-                width={1500}
-                height={1069}
+                src="/visuals/degustation.jpg"
+                alt="Une bouteille d’eau miellée lédjé posée sur une table, au soleil."
+                width={1536}
+                height={1024}
                 {...{ fetchpriority: 'high' }}
                 decoding="async"
               />
@@ -561,7 +561,7 @@ export default function Commander() {
         {etape === 'choix' && (
           <section className="v-band" aria-labelledby="gout-title">
             <div className="v-band-media">
-              <img src="/visuals/frigo.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="/visuals/apres.jpg" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="v-band-content container container--wide">
               <p className="v-eyebrow">Ce que tu commandes</p>
