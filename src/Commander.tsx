@@ -358,17 +358,17 @@ export default function Commander() {
             {loin ? (
               <img
                 src="/visuals/partage.jpg"
-                alt="Une bouteille d’eau miellée passée d’une main à une autre."
+                alt="Quelqu’un ouvre une bouteille d’eau miellée lédjé."
                 width={1100}
                 height={1375}
                 decoding="async"
               />
             ) : (
               <img
-                src="/visuals/degustation.jpg"
-                alt="Une bouteille d’eau miellée lédjé posée sur une table, au soleil."
-                width={1536}
-                height={1024}
+                src="/visuals/table.jpg"
+                alt="Trois bouteilles d’eau miellée lédjé, sur une table en pierre claire."
+                width={1500}
+                height={1000}
                 {...{ fetchpriority: 'high' }}
                 decoding="async"
               />
@@ -559,9 +559,9 @@ export default function Commander() {
             sous le formulaire. L'image change parce que celle d'avant est
             montée en haut de page. */}
         {etape === 'choix' && (
-          <section className="v-band" aria-labelledby="gout-title">
+          <section className="v-band v-band--frigo" aria-labelledby="gout-title">
             <div className="v-band-media">
-              <img src="/visuals/apres.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="/visuals/frigo.jpg" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="v-band-content container container--wide">
               <p className="v-eyebrow">Ce que tu commandes</p>
