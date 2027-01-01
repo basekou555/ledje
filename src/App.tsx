@@ -1,3 +1,4 @@
+import { Haut } from './Haut'
 import { useEffect, useRef, useState } from 'react'
 import { submitEmail, trackEvent } from './lib/supabase'
 import { useMesurePage } from './lib/mesure'
@@ -158,12 +159,15 @@ export default function App() {
 
       <main id="top">
         {/* ══ 1 · LE PRODUIT — ce que c'est, tout de suite ══ */}
+        <Haut />
         <section className="v-hero" aria-labelledby="hero-title">
           <div className="v-hero-media" aria-hidden="true">
             {VIDEO_URL && !reduced ? (
               <video src={VIDEO_URL} autoPlay muted loop playsInline preload="metadata" />
             ) : (
-              <img src="/visuals/hero.jpg" alt="" {...{ fetchpriority: 'high' }} decoding="async" />
+              /* `lazy` : quand une des deux animations prend la place de ce
+                 haut de page, sa photo n'est pas téléchargée pour rien. */
+              <img src="/visuals/hero.jpg" alt="" loading="lazy" decoding="async" />
             )}
             <Vague className="v-vague--hero" />
           </div>

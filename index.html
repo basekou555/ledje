@@ -21,6 +21,30 @@
     <!-- Alice : typo à l'essai, alignée sur l'étiquette V1.8 (décision Basekou 2026-09-08).
          Inter reste pour le texte courant et l'interface. -->
     <link href="https://fonts.googleapis.com/css2?family=Alice&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Le haut de l'accueil existe en deux versions, comparées entre elles :
+         une visite sur deux voit l'une ou l'autre (voir src/Haut.tsx). Le tirage
+         est fait ici, avant le premier affichage, pour que rien ne saute.
+         `?haut=mains` ou `?haut=goutte` montre une version sans la compter.
+         Mouvement réduit demandé : l'accueil d'avant, fixe, hors comparaison. -->
+    <script>
+      (function () {
+        if (location.pathname.replace(/\/index\.html$/, '/') !== '/') return
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        var m = /[?&]haut=(mains|goutte)(?:&|$)/.exec(location.search)
+        var v = m && m[1] + '!'
+        try {
+          v = v || sessionStorage.getItem('ledje_haut')
+          if (!/^(mains|goutte)!?$/.test(v)) v = Math.random() < 0.5 ? 'mains' : 'goutte'
+          sessionStorage.setItem('ledje_haut', v)
+        } catch (e) { v = v || (Math.random() < 0.5 ? 'mains' : 'goutte') }
+        var h = v.replace('!', ''), l = document.createElement('link')
+        document.documentElement.dataset.haut = h
+        if (v !== h) document.documentElement.dataset.hautForce = '1'
+        l.rel = 'preload'; l.as = 'image'
+        l.href = '/visuals/haut/' + (h === 'mains' ? '1' : 'bouteille') + '.webp'
+        document.head.appendChild(l)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

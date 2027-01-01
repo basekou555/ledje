@@ -123,7 +123,13 @@ export function SiteHeader({ home = false, minimal = false }: { home?: boolean; 
   const [defile, setDefile] = useState(false)
   useEffect(() => {
     if (!home) return
-    const onScroll = () => setDefile(window.scrollY > window.innerHeight * 0.6)
+    /* Une animation tient le haut de page (src/Haut.tsx) : la barre reste
+       posée dessus jusqu'à la fin de la scène. */
+    const onScroll = () => {
+      const scene = document.querySelector<HTMLElement>('.h-scene')?.offsetHeight ?? 0
+      const fin = scene ? scene - window.innerHeight * 0.4 : window.innerHeight * 0.6
+      setDefile(window.scrollY > fin)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
