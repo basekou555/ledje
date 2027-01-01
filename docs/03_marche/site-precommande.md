@@ -152,4 +152,4 @@ Ordre en prod : **Hero** (vidéo plein écran ; voile + texte en fondu à ~5 s) 
 ### 01/01/2027 — La nouvelle page de commande est en ligne *(bloc du fil Site, recopié tel quel)*
 
 - `[constaté 01/01, ≈ 2h31]` Ville demandée en premier ; hors zone, on prend le contact (table `commandes`, `hors_zone`). Nouveaux événements : `commander_ville_lyon`, `commander_ville_ailleurs`, `commander_etape_contact`. PR #175, commit `64f5d66`.
-- ⏳ `[pas confirmé par Basekou]` **En ligne mais pas décidé** : la livraison « demain », la zone (tout le 69), les soirs déjà pris. La nouvelle série de photos (PR #176) attend son avis.
+- ⏳ `[pas confirmé par Basekou]` **En ligne mais pas décidé** : la livraison « demain », la zone (tout le 69), les soirs déjà pris. La nouvelle série de photos est en ligne depuis 3h50 (PR #176, « Oui, en ligne », Basekou 01/01, 3h48).

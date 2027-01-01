@@ -322,6 +322,7 @@ Observé les 24, 25, 29, 30/11 et 01/12 — **huit occurrences**, deux `page_vie
 - Données schema.org : marque, pack à 10 €.
 - Blocs « où goûter », vidéo et avis dans `src/preuves.ts`, invisibles tant qu'ils sont vides.
 - Zone de livraison dans `src/lib/zone.ts`.
+- 📷 **Photos du site** *(01/01, 3h50, PR #176)* : images générées avec Higgsfield à partir de vraies photos de la bouteille. Les mains et les tables n'existent pas.
 
 ## Accessibilité
 
