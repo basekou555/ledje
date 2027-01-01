@@ -387,15 +387,15 @@ export default function App() {
                 </p>
               </div>
 
-              {/* « Le partage » : deux mains qui se passent la bouteille. C'est
-                  la transmission — une des valeurs refondées — dite sans un mot.
+              {/* « Le partage » : une bouteille qu'on ouvre. Le passage de
+                  main en main est désormais en haut de page : la transmission — une des valeurs refondées — dite sans un mot.
                   Reprend la colonne laissée vide par le retrait de la scène
                   animée le 2026-09-09. */}
               <div className="v-split-side">
                 <figure className="v-figure">
                   <img
                     src="/visuals/partage.jpg"
-                    alt="Une bouteille d’eau miellée passée d’une main à une autre."
+                    alt="Quelqu’un ouvre une bouteille d’eau miellée lédjé."
                     loading="lazy"
                     decoding="async"
                   />
