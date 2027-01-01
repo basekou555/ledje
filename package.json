@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/pages.mjs",
+    "build": "tsc && vite build && vite build --ssr src/entry-serveur.tsx --outDir dist-serveur && node scripts/pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

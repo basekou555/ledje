@@ -284,11 +284,6 @@ img, svg, video { display: block; max-width: 100%; }
 }
 .v-hero-content { position: relative; z-index: 1; width: 100%; max-width: var(--maxw); }
 
-.v-hero-brand {
-  line-height: 0;
-  margin-bottom: 1.1rem;
-}
-.v-hero-brand img { width: clamp(230px, 66vw, 330px); height: auto; margin-inline: auto; }
 .v-hero-title {
   font-family: var(--font-title);
   font-size: clamp(1.5rem, 6vw, 2.1rem);
@@ -701,8 +696,6 @@ img, svg, video { display: block; max-width: 100%; }
         var(--surface) 100%);
   }
   .v-hero-content { max-width: 1120px; margin-inline: auto; width: 100%; }
-  .v-hero-brand { margin-bottom: 0.8rem; }
-  .v-hero-brand img { width: clamp(320px, 30vw, 420px); margin-inline: 0; }
   .v-hero-kicker { margin-bottom: 0.9rem; }
   .v-hero-title {
     font-size: clamp(2rem, 3.4vw, 3rem);
@@ -1329,32 +1322,7 @@ img, svg, video { display: block; max-width: 100%; }
 @media (min-width: 560px) { .v-demande .btn-primary { width: auto; min-width: 200px; } }
 .v-demande .v-note { margin-top: 0.8rem; }
 
-/* ── Page /commander (2026-10-16) ─────────────────────────────────────────
-   Les choix de packs et de canal sont des BOUTONS, pas des listes
-   déroulantes : 91 % des visiteurs sont sur téléphone, et un select natif
-   y ouvre un sélecteur plein écran pour quatre options. */
-.v-packs { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.v-pack {
-  flex: 1 1 0;
-  min-width: 68px;
-  min-height: 64px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 0.1rem;
-  font-family: var(--font-title);
-  font-size: 1.35rem;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid rgba(20, 61, 43, 0.22);
-  border-radius: 14px;
-  cursor: pointer;
-  transition: border-color var(--transition), background var(--transition), color var(--transition);
-}
-.v-pack span { font-family: var(--font-sans); font-size: 0.72rem; color: var(--ink-soft); }
-.v-pack.is-on { background: var(--green-deep); border-color: var(--green-deep); color: var(--surface); }
-.v-pack.is-on span { color: rgba(244, 235, 218, 0.8); }
 
-.v-total { margin-top: 0.8rem; font-size: 0.98rem; color: var(--ink-soft); }
-.v-total strong { font-family: var(--font-title); font-size: 1.2rem; color: var(--ink); }
 
 .v-canaux { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
 .v-canal {
@@ -1372,18 +1340,6 @@ img, svg, video { display: block; max-width: 100%; }
 }
 .v-canal.is-on { background: var(--green-deep); border-color: var(--green-deep); color: var(--surface); }
 
-/* Hors zone : un avertissement, pas un refus. On continue d'accepter la
-   demande pour prévenir le client quand la ville s'ouvre. */
-.v-horszone {
-  font-size: 0.93rem;
-  line-height: 1.6;
-  color: var(--ink);
-  background: rgba(200, 149, 68, 0.12);
-  border-left: 2px solid var(--gold);
-  border-radius: 0 10px 10px 0;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1rem;
-}
 fieldset.v-field { border: none; padding: 0; margin-bottom: 1.3rem; }
 fieldset.v-field legend {
   font-family: var(--font-sans);
@@ -1392,48 +1348,7 @@ fieldset.v-field legend {
 }
 fieldset.v-field legend em { color: var(--gold-deep); font-style: normal; }
 
-/* Le prix de /commander (2026-10-16, après retour de Basekou : « il manque
-   comment le prix est mis en avant »). Il était dans une plaque de specs,
-   au même rang visuel que la contenance. C'est l'argument de la page : il
-   prend la taille d'un argument, en chiffre de titre. */
-.v-prix {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  flex-wrap: wrap;
-  margin: 1.4rem 0 1.2rem;
-}
-.v-prix strong {
-  font-family: var(--font-title);
-  font-size: clamp(3.2rem, 11vw, 4.6rem);
-  line-height: 0.9;
-  color: var(--green-deep);
-  font-weight: 400;
-}
-.v-prix span {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-  max-width: 11ch;
-  line-height: 1.35;
-}
 
-/* Trois faits, pas un paragraphe : ils se lisent au défilement. */
-.v-cmd-faits { list-style: none; margin-top: 1.4rem; display: grid; gap: 0.55rem; }
-.v-cmd-faits li {
-  position: relative;
-  padding-left: 1.3rem;
-  font-size: 0.97rem;
-  color: var(--ink);
-}
-.v-cmd-faits li::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0.55em;
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-}
 
 /* ⚠️ L'image du haut de /commander était ÉTIRÉE : la colonne de texte est
    haute (titre + prix + liste), la grille étire la colonne voisine, et
@@ -1549,3 +1464,203 @@ fieldset.v-field legend em { color: var(--gold-deep); font-style: normal; }
 }
 
 .v-bandeau-test a { color: inherit; text-decoration: underline; }
+
+
+/* ════════════════════════════════════════════
+   REVUE DU 30/12 — /commander en deux étapes, accueil, /offrir
+   ════════════════════════════════════════════ */
+
+/* Le lien des mentions légales gardait le bleu du navigateur, sur vert. */
+.v-footer-liens { margin-bottom: 0.4rem; }
+.v-footer-liens a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--surface);
+  font-size: 0.88rem;
+}
+
+/* La barre posée sur la photo : ni fond, ni bouton. */
+.v-header--pose {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+.v-header--fixe { position: absolute; }   /* /commander : elle part avec la page */
+.v-header--fixe .v-wordmark { min-height: 44px; align-items: center; }
+@media (max-width: 899px) {
+  .v-header--pose .v-header-cta { display: none; }
+  .v-header--pose .v-header-link { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* Un voile crème derrière le menu : sans lui, le vert se perd dans la photo. */
+@media (min-width: 900px) {
+  .v-header--pose:not(.v-header--fixe) {
+    background: linear-gradient(to bottom, rgba(248, 241, 201, 0.86) 0%, rgba(248, 241, 201, 0.7) 60%, rgba(248, 241, 201, 0) 100%) no-repeat;
+    border-bottom: none;
+  }
+}
+
+/* ── Accueil : la bouteille d'abord ── */
+.v-hero-actions .v-note { flex-basis: 100%; }
+@media (max-width: 899px) {
+  .v-hero-media {
+    aspect-ratio: auto;
+    height: clamp(300px, 60svh, 540px);
+  }
+  /* Le cadre suit la bouteille, qui est au tiers droit de la photo. */
+  .v-hero-media img { object-position: 73% 50%; }
+  .v-hero-media::after {
+    background: linear-gradient(to bottom,
+      rgba(248, 241, 201, 0.86) 0%,
+      rgba(248, 241, 201, 0.72) 10%,
+      rgba(248, 241, 201, 0) 24%,
+      rgba(248, 241, 201, 0) 66%,
+      var(--surface) 98%);
+  }
+  .v-hero { text-align: left; padding-bottom: 2rem; }
+  .v-hero-content { padding-top: 0.6rem; max-width: 560px; }
+  .v-hero-kicker { margin-bottom: 0.5rem; }
+  .v-hero-title { font-size: clamp(1.9rem, 8.6vw, 2.6rem); line-height: 1.16; }
+  .v-hero-actions .btn-primary { width: 100%; padding-inline: 1rem; }
+  .v-hero-actions .v-note { text-align: center; }
+}
+
+/* ── /commander ── */
+.v-cmd-media { position: relative; overflow: hidden; height: clamp(180px, 31svh, 300px); }
+.v-cmd-media img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 66%; }
+.v-cmd-media--mains img { object-position: 50% 48%; }
+.v-cmd-media::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(248, 241, 201, 0.7) 0%,
+    rgba(248, 241, 201, 0) 32%,
+    rgba(248, 241, 201, 0) 72%,
+    var(--surface) 99%);
+}
+.v-cmd-corps { padding: 0.4rem 1.4rem 2.6rem; max-width: 560px; margin-inline: auto; }
+.v-cmd-corps .v-title { margin-bottom: 0.9rem; line-height: 1.15; }
+.v-cmd-corps .v-title:focus { outline: none; }
+.v-cmd-corps .btn-primary { width: 100%; margin-top: 0.2rem; }
+.v-cmd-corps .v-note { text-align: center; margin-top: 0.7rem; }
+.v-cmd-corps .v-error { margin-top: 0.5rem; }
+.v-cmd-corps .v-field label,
+.v-cmd-corps .v-field legend,
+.v-cmd-corps .v-field > span {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.v-cmd-corps .v-field input { background: var(--surface-soft); }
+.v-cmd-corps .v-field input::placeholder { color: var(--ink-soft); }
+.v-cmd-second { display: block; margin: 0.6rem auto 0; }
+.v-cmd-recap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+  color: var(--ink-soft);
+}
+.v-cmd-recap strong { color: var(--ink); }
+
+/* La réponse est DANS le cadre du champ, sur sa propre case : elle ne
+   recouvre jamais ce qu'on tape. */
+.v-ville {
+  display: flex;
+  align-items: center;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+}
+.v-ville:focus-within { box-shadow: 0 0 0 3px rgba(26, 62, 22, 0.18); }
+.v-cmd-corps .v-ville input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 54px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.v-ville-statut { font-size: 0.86rem; font-weight: 600; white-space: nowrap; }
+.v-ville-statut:not(:empty) { padding-right: 0.9rem; }
+
+.v-quantite { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.v-quantite button {
+  width: 54px; height: 54px;
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid rgba(20, 61, 43, 0.3);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.v-quantite button:disabled { opacity: 0.4; cursor: not-allowed; }
+.v-quantite p { text-align: center; line-height: 1.3; }
+.v-quantite p strong { display: block; font-family: var(--font-title); font-size: 1.5rem; font-weight: 400; }
+.v-quantite p span { font-size: 0.9rem; color: var(--ink-soft); }
+
+@media (min-width: 900px) {
+  .v-cmd { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+  .v-cmd-media { order: 2; height: auto; }
+  .v-cmd-media img { position: absolute; inset: 0; object-position: 46% 50%; }
+  .v-cmd-media::after {
+    background: linear-gradient(to right, var(--surface) 0%, rgba(248, 241, 201, 0) 22%);
+  }
+  .v-cmd-corps {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 7rem 2rem 4rem;
+    align-self: center;
+  }
+}
+
+/* ── /offrir : choisir un soir ── */
+.v-soirs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; }
+.v-soir {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 76px;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid rgba(20, 61, 43, 0.22);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.v-soir span { font-family: var(--font-sans); font-size: 0.76rem; color: var(--ink-soft); }
+.v-soir.is-on { background: var(--green-deep); border-color: var(--green-deep); color: var(--surface); }
+.v-soir.is-on span { color: var(--surface); }
+.v-soir:disabled { background: var(--surface-deep); color: var(--ink-soft); cursor: not-allowed; }
+.v-demande + .v-note { margin-top: 1.2rem; }
+.v-soirs-plus { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 0.4rem; }
+
+/* ── Accueil : dates, vidéo, avis (affichés seulement s'ils existent) ── */
+.v-dates { list-style: none; display: grid; gap: 0.7rem; margin-top: 1.4rem; }
+.v-dates a {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1rem 1.2rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  background: var(--surface-soft);
+  border-radius: var(--radius);
+}
+.v-dates time { min-width: 3rem; text-align: center; color: var(--gold-ink); font-size: 0.88rem; font-weight: 600; }
+.v-dates time strong { display: block; font-family: var(--font-title); font-size: 1.7rem; font-weight: 400; line-height: 1.1; color: var(--ink); }
+.v-dates a > span { font-size: 0.92rem; }
+.v-dates a > span strong { display: block; color: var(--ink); font-size: 1rem; }
+.v-prepa { width: 100%; max-width: 420px; margin-inline: auto; border-radius: var(--radius); }
+.v-citation { margin-top: 1.4rem; }
+.v-citation p { font-family: var(--font-title); font-size: 1.3rem; line-height: 1.4; }
+.v-citation footer { margin-top: 0.4rem; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* Le prix reste sur la ligne du bouton, même dans une carte étroite. */
+aside .btn-primary { padding-inline: 1.1rem; }
