@@ -168,6 +168,12 @@ export default function App() {
               <span className="v-line"><span className="v-line-in v-line-1">De l’eau et du miel.</span></span>
               <span className="v-line"><span className="v-line-in v-line-2">Rien de plus.</span></span>
             </h1>
+            {/* La promesse, choisie par Basekou le 2027-01-01. Elle parle des
+                gens, jamais du corps : rien autour ne doit évoquer un soin ou
+                un bienfait (conformite.md). */}
+            <p className="v-hero-promesse v-fade v-fade-4">
+              Celle que tu partages avec ceux qui comptent.
+            </p>
             {/* ⚠️ 2026-11-24 — BOUTON PLEIN, ET C'EST UNE CORRECTION DE
                 HIÉRARCHIE : il était en CONTOUR alors que « S'abonner sur
                 Instagram », juste en dessous, est PLEIN. Sur une page qui
