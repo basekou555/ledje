@@ -1746,19 +1746,17 @@ aside .btn-primary { padding-inline: 1.1rem; }
 @media (min-width: 900px) { .v-vague--hero { display: none; } }
 
 /* ════════════════════════════════════════════
-   LE HAUT DE L'ACCUEIL, DEUX VERSIONS (src/Haut.tsx, 2027-01-01)
-   `html[data-haut]` est posé par index.html avant le premier affichage. Sans
+   LE HAUT DE L'ACCUEIL (src/Haut.tsx, 2027-01-01)
+   `html[data-scene]` est posé par index.html avant le premier affichage. Sans
    lui, la scène est cachée et l'accueil fixe (.v-hero) reste en place.
    ════════════════════════════════════════════ */
 .h-scene { display: none; position: relative; }
-html[data-haut] .h-scene { display: block; }
-html[data-haut] .v-hero { display: none; }
-html[data-haut='mains'] .h-scene { height: 440vh; }
-html[data-haut='goutte'] .h-scene { height: 360vh; }
+html[data-scene] .h-scene { display: block; }
+html[data-scene] .v-hero { display: none; }
+html[data-scene] .h-scene { height: 250vh; }
 .h-fixe { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #DCD1BC; }
-html[data-haut='goutte'] .h-fixe { background: var(--surface); }
 .h-fixe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.h-mot, .h-promesse {
+.h-mot {
   position: absolute;
   z-index: 2;
   top: calc(84px + env(safe-area-inset-top));
@@ -1775,21 +1773,7 @@ html[data-haut='goutte'] .h-fixe { background: var(--surface); }
   color: var(--ink);
 }
 /* Avant que la scène ne démarre, seul le premier titre se voit. */
-.h-promesse .h-mot, .h-fin { visibility: hidden; }
-html[data-haut='mains'] .h-promesse { display: contents; }
-html[data-haut='mains'] .h-promesse .h-mot { color: var(--surface); }
-html[data-haut='goutte'] .h-promesse { visibility: hidden; }
-html[data-haut='goutte'] .h-promesse .h-mot { position: static; padding: 0; visibility: inherit; }
-html[data-haut='goutte'] .h-mot.h-titre:not(.h-fin) { top: auto; bottom: calc(122px + env(safe-area-inset-bottom)); }
-html[data-haut='goutte'] .h-promesse .h-mot { display: block; font-size: min(7.6vw, 4.2svh, 4.4rem); }
-html[data-haut='goutte'] .h-action { bottom: calc(46px + env(safe-area-inset-bottom)); }
-html[data-haut='goutte'] .h-fin {
-  top: auto;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  letter-spacing: 0;
-}
+.h-mot ~ .h-mot { visibility: hidden; color: var(--surface); }
 .h-action {
   position: absolute;
   z-index: 3;
@@ -1804,12 +1788,10 @@ html[data-sombre] .v-header--pose .v-header-social a { color: var(--surface); }
 html[data-sombre] .v-header--pose .v-wordmark img { content: url('/brand/wordmark-cream.svg'); }
 
 @media (min-width: 900px) {
-  html[data-haut] .v-header--pose { background: none; }
+  html[data-scene] .v-header--pose { background: none; }
   /* Le bouton de la scène est déjà à l'écran : un seul à la fois. */
-  html[data-haut] .v-header--pose .v-header-cta { display: none; }
-  .h-mot, .h-promesse { top: 31vh; left: 6vw; right: 60vw; padding: 0; text-align: left; }
-  html[data-haut='goutte'] .h-mot.h-titre:not(.h-fin) { top: 31vh; bottom: auto; }
-  .h-titre, html[data-haut='goutte'] .h-promesse .h-mot { font-size: clamp(2.8rem, 4.5vw, 4.8rem); }
-  .h-action, html[data-haut='goutte'] .h-action { left: 6vw; right: auto; bottom: 22vh; }
-  html[data-haut='goutte'] .h-fin { left: 6vw; bottom: calc(22vh - 44px); font-size: 1.1rem; }
+  html[data-scene] .v-header--pose .v-header-cta { display: none; }
+  .h-mot { top: 31vh; left: 6vw; right: 60vw; padding: 0; text-align: left; }
+  .h-titre { font-size: clamp(2.8rem, 4.5vw, 4.8rem); }
+  .h-action { left: 6vw; right: auto; bottom: 22vh; }
 }

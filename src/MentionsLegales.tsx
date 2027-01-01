@@ -167,9 +167,7 @@ export default function MentionsLegales() {
             </p>
             <p className="v-text">
               Le site mesure sa fréquentation (pages vues, provenance du lien
-              cliqué) sans cookie publicitaire et sans profil de visiteur. Le haut
-              de la page d’accueil existe en deux versions, montrées au hasard ;
-              le choix est oublié à la fermeture de l’onglet.
+              cliqué) sans cookie publicitaire et sans profil de visiteur.
             </p>
 
             <h2 className="v-title v-title--xl">Produit</h2>

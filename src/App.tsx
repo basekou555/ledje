@@ -165,7 +165,7 @@ export default function App() {
             {VIDEO_URL && !reduced ? (
               <video src={VIDEO_URL} autoPlay muted loop playsInline preload="metadata" />
             ) : (
-              /* `lazy` : quand une des deux animations prend la place de ce
+              /* `lazy` : quand l'animation prend la place de ce
                  haut de page, sa photo n'est pas téléchargée pour rien. */
               <img src="/visuals/hero.jpg" alt="" loading="lazy" decoding="async" />
             )}
