@@ -28,8 +28,9 @@
    d'afficher la bonne page.
    ════════════════════════════════════════════════════════════════ */
 
-import { readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 const DIST = 'dist'
 const SITE = 'https://ledje.fr'
@@ -68,9 +69,9 @@ const PAGES = [
   },
   {
     fichier: 'prestations.html',
-    titre: 'Une boisson pour votre événement | lédjé',
+    titre: 'Une boisson pour ton événement | lédjé',
     description:
-      "Kermesse, fête d'école, portes ouvertes, événement d'association : on apporte de l'eau miellée fraîche et on s'adapte à votre organisation.",
+      "Kermesse, fête d'école, portes ouvertes, événement d'association : on apporte de l'eau miellée fraîche et on s'adapte à ton organisation.",
     url: '/prestations',
   },
   {
@@ -133,6 +134,67 @@ function balises(p) {
     .join('\n')
 }
 
+/* ── LE TEXTE DANS LE HTML SERVI (2027-01-01) ─────────────────────────────
+   ⛔ Défaut signalé par Basekou : ChatGPT ne pouvait pas lire le site. Les
+   balises étaient là, mais le corps se réduisait à `<div id="root"></div>` :
+   un robot qui n'exécute pas le JavaScript lisait un titre, aucun texte et
+   aucun lien.
+   ✅ Chaque page indexable est rendue une fois ici, au build, depuis les MÊMES
+   composants React : il n'y a pas de second texte à tenir à jour.
+   ⚠️ Les pages `noindex` gardent une racine vide : /commande-confirmee ne
+   doit annoncer à personne un paiement qui n'a pas eu lieu. */
+const SERVEUR = 'dist-serveur'
+const { rendre } = await import(pathToFileURL(resolve(SERVEUR, 'entry-serveur.js')).href)
+const RACINE = '<div id="root"></div>'
+
+function corps(p) {
+  if (p.robots?.includes('noindex')) return RACINE
+  const html = rendre(p.url === '/' ? '' : p.url)
+  if (!html.includes('<h1')) throw new Error(`Page ${p.url} rendue sans titre`)
+  return `<div id="root" data-page="${p.url}">${html}</div>`
+}
+
+/* Les mêmes faits, dans le format que lisent les moteurs (schema.org).
+   ⛔ Rien ici qui ne soit déjà écrit sur le site : ni avis, ni note, ni stock. */
+const MARQUE = {
+  '@type': 'Brand',
+  name: 'lédjé',
+  url: `${SITE}/`,
+  logo: `${SITE}/favicon-512.png`,
+  sameAs: ['https://www.instagram.com/its.ledje/', 'https://www.tiktok.com/@its.ledje'],
+}
+const DONNEES = {
+  '/': {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'lédjé',
+    alternateName: 'Ledje',
+    url: MARQUE.url,
+    logo: MARQUE.logo,
+    description: "Eau miellée artisanale : de l'eau et du miel français, rien de plus.",
+    sameAs: MARQUE.sameAs,
+  },
+  '/commander': {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'Eau miellée lédjé, pack de 6 bouteilles de 33 cl',
+    description: "Une boisson faite d'eau et de miel français. Deux ingrédients.",
+    image: IMAGE,
+    brand: MARQUE,
+    offers: {
+      '@type': 'Offer',
+      price: '10.00',
+      priceCurrency: 'EUR',
+      url: `${SITE}/commander`,
+      areaServed: 'Lyon et son agglomération',
+    },
+  },
+}
+const donnees = (p) =>
+  DONNEES[p.url]
+    ? `\n    <script type="application/ld+json">${JSON.stringify(DONNEES[p.url]).replace(/</g, '\\u003c')}</script>`
+    : ''
+
 const source = readFileSync(join(DIST, 'index.html'), 'utf8')
 
 // Le gabarit de Vite porte un <title> et une <meta name="description"> :
@@ -143,11 +205,17 @@ const nu = source
 
 let n = 0
 for (const p of PAGES) {
-  const html = nu.replace('</head>', `${balises(p)}\n  </head>`)
-  if (html === nu) throw new Error(`Pas de </head> dans dist/index.html — gabarit inattendu`)
+  if (!nu.includes('</head>') || !nu.includes(RACINE))
+    throw new Error(`Gabarit inattendu : dist/index.html sans </head> ou sans racine`)
+  // Fonctions de remplacement : un « $ » dans le texte ne doit rien déclencher.
+  const html = nu
+    .replace('</head>', () => `${balises(p)}${donnees(p)}\n  </head>`)
+    .replace(RACINE, () => corps(p))
   writeFileSync(join(DIST, p.fichier), html)
   n++
 }
+
+rmSync(SERVEUR, { recursive: true, force: true })
 
 /* robots.txt — sans lui, rien n'indique où est le plan du site. Les deux
    pages `noindex` y sont aussi refusées, par ceinture et bretelles. */

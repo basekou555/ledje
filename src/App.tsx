@@ -154,7 +154,7 @@ export default function App() {
             {VIDEO_URL && !reduced ? (
               <video src={VIDEO_URL} autoPlay muted loop playsInline preload="metadata" />
             ) : (
-              <img src="/visuals/hero.jpg" alt="" fetchPriority="high" decoding="async" />
+              <img src="/visuals/hero.jpg" alt="" {...{ fetchpriority: 'high' }} decoding="async" />
             )}
           </div>
           <div className="v-hero-content">
@@ -284,7 +284,7 @@ export default function App() {
                 <figure className="v-figure">
                   <img
                     src="/visuals/produit.jpg"
-                    alt="Une bouteille d’eau miellée lédjé posée sur une pierre, au soleil."
+                    alt="Deux mains tiennent une bouteille d’eau miellée lédjé, l’étiquette face à nous."
                     loading="lazy"
                     decoding="async"
                   />
@@ -383,20 +383,19 @@ export default function App() {
                   <span className="v-line"><span className="v-line-in v-line-2">remise au goût du jour.</span></span>
                 </h2>
                 <p className="v-text v-text--lead">
-                  L’eau miellée se boit depuis longtemps. Elle n’avait jamais été
-                  faite proprement.
+                  L’eau miellée se boit depuis longtemps.
                 </p>
               </div>
 
-              {/* « Le partage » : deux mains qui se passent la bouteille. C'est
-                  la transmission — une des valeurs refondées — dite sans un mot.
+              {/* « Le partage » : une main qui tend la bouteille. C'est la
+                  transmission — une des valeurs refondées — dite sans un mot.
                   Reprend la colonne laissée vide par le retrait de la scène
                   animée le 2026-09-09. */}
               <div className="v-split-side">
                 <figure className="v-figure">
                   <img
                     src="/visuals/partage.jpg"
-                    alt="Une bouteille d’eau miellée passée d’une main à une autre."
+                    alt="Une main tend une bouteille d’eau miellée lédjé, pendant un événement à Lyon."
                     loading="lazy"
                     decoding="async"
                   />
@@ -426,12 +425,12 @@ export default function App() {
               <div className="v-split-main">
                 <p className="v-eyebrow">Événements</p>
                 <h2 id="evenements-title" className="v-title v-title--xl">
-                  <span className="v-line"><span className="v-line-in v-line-1">Vous organisez</span></span>
+                  <span className="v-line"><span className="v-line-in v-line-1">Tu organises</span></span>
                   <span className="v-line"><span className="v-line-in v-line-2">quelque chose ?</span></span>
                 </h2>
                 <p className="v-text v-text--lead">
                   Kermesse, fête d’école, journée portes ouvertes : on apporte
-                  de l’eau miellée fraîche, et on s’adapte à votre
+                  de l’eau miellée fraîche, et on s’adapte à ton
                   organisation.
                 </p>
               </div>
@@ -440,7 +439,7 @@ export default function App() {
                 <p className="v-aside-title">Quatre façons de faire</p>
                 <p>
                   On vient faire goûter, on fournit les bouteilles, on met
-                  votre nom sur l’étiquette, ou on apporte carafes et verres.
+                  ton nom sur l’étiquette, ou on apporte carafes et verres.
                   Elles se combinent.
                 </p>
                 <a

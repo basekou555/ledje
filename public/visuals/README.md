@@ -11,13 +11,21 @@ Format conseillé : JPG optimisé (< 300 Ko chacune), assez large (~1400 px).
 > verdicts et ce qu'on en a appris vivent dans [`docs/visual/ledje-asset-log.md`](../../docs/visual/ledje-asset-log.md) ;
 > les plans et leurs recettes dans [`docs/visual/ledje-shot-book.md`](../../docs/visual/ledje-shot-book.md).
 
-| Fichier          | Section             | Contenu attendu                                       |
-|------------------|---------------------|-------------------------------------------------------|
-| geste-01.jpg     | Le Geste — étape 1  | La main qui saisit le cristal de miel sur la pierre    |
-| geste-02.jpg     | Le Geste — étape 2  | Le cristal au-dessus du verre d'eau                    |
-| geste-03.jpg     | Le Geste — étape 3  | Le cristal qui se dissout, volutes dorées              |
-| origine.jpg      | L'Origine           | Le filet de miel doré                                  |
-| bouteille.jpg    | Teaser bouteille    | La bouteille lédjé (packshot)                          |
+Depuis le 2027-01-01, **toutes les photos du site sont de vraies photos** (plus aucune image IA).
+
+| Fichier | Où | Ce que c'est | Source |
+|---|---|---|---|
+| hero.jpg | Accueil, haut | La bouteille en main, pendant une dégustation | `20261017_132229.mp4` à 1,3 s |
+| produit.jpg | Accueil, le produit | Deux mains et l'étiquette | vidéo « mains et bouteille » |
+| degustation.jpg | Accueil, à la dégustation | On ouvre la bouteille | `20261017_132229.mp4` à 4,15 s |
+| partage.jpg | Accueil et Commander hors zone | Une main tend la bouteille | `20261017_140653.mp4` à 4,2 s |
+| apres.jpg | Accueil, bas | Les bouteilles sur le stand | `20261017_144145.mp4` à 0,5 s |
+| table.jpg | Commander, haut | Deux bouteilles sur la nappe | `20261017_144103.mp4` à 5,8 s |
+| frigo.jpg | Commander, bande | La bouteille dans la porte du frigo | `20261028_194022.heic` |
+
+⚠️ Les mains de `hero`, `degustation` et `partage` sont celles de visiteurs du 17/10 : aucun visage,
+mais l'accord de Basekou est nécessaire avant la mise en ligne. Les vidéos étaient en HDR : couleurs
+ramenées à celles du produit réel, pâle et légèrement trouble.
 
 Optionnel (pas encore branché) : `cloture.jpg` (le verre sur la table, salon) — demande-le
 si tu veux l'ajouter en fin de page.
@@ -31,6 +39,3 @@ si tu veux l'ajouter en fin de page.
   — seul l'émeraude tient comme couleur de marque, mais **rien n'impose un fond émeraude**,
   et l'étiquette réelle est crème. Le décor validé à la production est `DEC-05`
   (travertin + enduit, lumière rasante) — cf. `ledje-prompt-library.md`.
-
-⚠️ Les fichiers présents datent d'août et **précèdent** l'étiquette v1.2 comme le premier lot
-de générations validées. Ils sont à remplacer.

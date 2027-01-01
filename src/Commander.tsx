@@ -232,6 +232,13 @@ export default function Commander() {
   // HTML SERVI par `scripts/pages.mjs`, le seul que lisent les robots.
   useMesurePage('commander_view')
 
+  /* 2027-01-01 : la page arrive avec son texte et son champ. Sur un réseau lent,
+     quelqu'un peut écrire sa ville avant que React soit prêt : on la reprend. */
+  useEffect(() => {
+    const dejaEcrit = champVille.current?.value
+    if (dejaEcrit) setVille(dejaEcrit)
+  }, [])
+
   /* « On livre ici » s'affiche dès que la ville est reconnue. « Pas encore »
      attend une pause : sinon on dirait non à quelqu'un qui tape « Ville… ». */
   useEffect(() => {
@@ -351,18 +358,18 @@ export default function Commander() {
             {loin ? (
               <img
                 src="/visuals/partage.jpg"
-                alt="Une bouteille d’eau miellée passée d’une main à une autre."
+                alt="Une main tend une bouteille d’eau miellée lédjé."
                 width={1100}
                 height={1375}
                 decoding="async"
               />
             ) : (
               <img
-                src="/visuals/degustation.jpg"
-                alt="Une bouteille d’eau miellée lédjé posée sur une table, au soleil."
-                width={1536}
-                height={1024}
-                fetchPriority="high"
+                src="/visuals/table.jpg"
+                alt="Deux bouteilles d’eau miellée lédjé posées sur une nappe blanche."
+                width={1500}
+                height={1069}
+                {...{ fetchpriority: 'high' }}
                 decoding="async"
               />
             )}
@@ -554,7 +561,7 @@ export default function Commander() {
         {etape === 'choix' && (
           <section className="v-band" aria-labelledby="gout-title">
             <div className="v-band-media">
-              <img src="/visuals/apres.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="/visuals/frigo.jpg" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="v-band-content container container--wide">
               <p className="v-eyebrow">Ce que tu commandes</p>
