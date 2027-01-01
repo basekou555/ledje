@@ -131,7 +131,7 @@ export default function CommandeConfirmee() {
                   <p className="v-text">
                     {memo?.canal
                       ? `On revient vers toi sur ${memo.canal} pour convenir du créneau de livraison.`
-                      : 'On te contacte au numéro que tu viens de donner, pour convenir du créneau.'}
+                      : 'On revient vers toi pour convenir du créneau de livraison.'}
                     {' '}Les bouteilles sont préparées le soir même.
                   </p>
                 </div>
