@@ -1,7 +1,7 @@
 ---
 statut: en_cours
 domaine: marche
-maj: 2026-12-30
+maj: 2027-01-01
 source: "SOT §5.0, 5.5, 5.9 (archive 2026-07-24) — refonte décidée 2026-07-10"
 resume: "Le site comme machine à convertir : refonte en cours (bouteille séduit, cristal convertit), structure de parcours, copy, écart avec l'état déployé. ➕ 01/12 : e-commerce, question ouverte [idée] le 30/11, rien de tranché. ➕ 02/12 : cristal remis sur la table (idée) ; première arrivée LinkedIn ; /mentions-legales ; double page_view, 5ᵉ date. ➕ 08/12 : faits du site du 03/12 ; pic du 5-6/12 (63 visites samedi), causé par le live de samedi avec Aboubakr. ➕ 11/12 : faits du site du 08 au 11/12 ; le trafic vient du post d'Aboubakr. ➕ 15/12 : faits du site du 14/12 ; le trafic Instagram retombe ; la cause du double page_view se vérifie en prédiction. ➕ 19/12 : faits du site du 15 au 19/12 ; le trafic Instagram revient (35 visites, 24 jusqu'à /commander), toujours zéro commande."
 ---
@@ -146,5 +146,10 @@ Ordre en prod : **Hero** (vidéo plein écran ; voile + texte en fondu à ~5 s) 
 
 - 🔬 `[constaté 29/12, fil Site]` **Le formulaire n'est pas en panne.** Testé avec 1, 3 et 6 packs jusqu'au bouton de paiement, sans payer ; les 6 liens Stripe du site sont actifs. Depuis le 20/12, 27 visites de `/commander` et personne n'a rempli le formulaire, sauf la visite inconnue du 23/12.
 - ✅ `[constaté 29/12]` **Premier client inconnu venu des vidéos, hors du formulaire** : lien de paiement Stripe envoyé en message privé. Le client a trouvé ça simple. ⇒ `base-contacts.md`. Le compteur « 0 commande client par le formulaire du site » reste juste.
-- 🛠️ `[figé 30/12, 1h52]` **Basekou a donné une revue du site en 13 points et demandé : « Fais-les tous et montre-moi le résultat. »** Travail en cours dans le fil Site, PR brouillon à venir, rien en ligne. Sens de la revue : ville demandée en premier, packs et bouton visibles sans défiler, livraison dite une seule fois, contact à l'étape suivante, prix dans le bouton de l'accueil.
+- 🛠️ `[figé 30/12, 1h52]` **Basekou a donné une revue du site en 13 points et demandé : « Fais-les tous et montre-moi le résultat. »** En ligne le 01/01 (voir ci-dessous). Sens de la revue : ville demandée en premier, packs et bouton visibles sans défiler, livraison dite une seule fois, contact à l'étape suivante, prix dans le bouton de l'accueil.
 - ⏳ `[à trancher par Basekou]` **Trois points ne sont PAS décidés** : la promesse de livraison (« livrée le lendemain » ou fournées du samedi), la zone livrée (Lyon et Villeurbanne, ou toute la Métropole), et la façon de demander le contact (petit écran, ou Stripe).
+
+### 01/01/2027 — La nouvelle page de commande est en ligne *(bloc du fil Site, recopié tel quel)*
+
+- `[constaté 01/01, ≈ 2h31]` Ville demandée en premier ; hors zone, on prend le contact (table `commandes`, `hors_zone`). Nouveaux événements : `commander_ville_lyon`, `commander_ville_ailleurs`, `commander_etape_contact`. PR #175, commit `64f5d66`.
+- ⏳ `[pas confirmé par Basekou]` **En ligne mais pas décidé** : la livraison « demain », la zone (tout le 69), les soirs déjà pris. La nouvelle série de photos (PR #176) attend son avis.
