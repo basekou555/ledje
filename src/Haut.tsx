@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { trackEvent } from './lib/supabase'
+import { VENTE } from './vente'
 import { lancer } from './lib/scene'
 
 /* ════════════════════════════════════════════════════════════════
@@ -26,14 +27,14 @@ export function Haut() {
           De l’eau et du miel. <br />Rien de plus.
         </p>
         <p className="h-mot h-titre">Celle que tu partages avec ceux qui comptent.</p>
-        <p className="h-mot h-titre">6 bouteilles, livrées demain à Lyon.</p>
+        <p className="h-mot h-titre">{VENTE.promesse}.</p>
         <p className="h-action">
           <a
             className="btn-primary"
             href="/commander"
             onClick={() => trackEvent('hero_commander_click')}
           >
-            Commander un pack — 10 €
+            {VENTE.bouton}
           </a>
         </p>
       </div>

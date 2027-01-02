@@ -1,3 +1,4 @@
+import { VENTE } from './vente'
 import { Haut } from './Haut'
 import { useEffect, useRef, useState } from 'react'
 import { submitEmail, trackEvent } from './lib/supabase'
@@ -203,7 +204,7 @@ export default function App() {
               >
                 Commander un pack — 10 €
               </a>
-              <p className="v-note">6 bouteilles, livrées demain à Lyon</p>
+              <p className="v-note">{VENTE.promesse}</p>
             </div>
           </div>
           <div className="v-hero-cue v-fade v-fade-4" aria-hidden="true" />
@@ -391,7 +392,7 @@ export default function App() {
                   href="/commander"
                   onClick={() => trackEvent('accueil_partage_commander_click')}
                 >
-                  Commander un pack — 10 €
+                  {VENTE.bouton}
                 </a>
               </div>
               <div className="v-split-side">
@@ -413,11 +414,7 @@ export default function App() {
           <div className="container container--wide">
             <h2 id="etapes-title" className="v-title v-title--xl">Du frigo à chez toi.</h2>
             <ol className="v-steps">
-              {[
-                ['Tu choisis', 'Un pack de six bouteilles, ou plusieurs.'],
-                ['On prépare', 'Le soir même, à Lyon.'],
-                ['On te livre', 'Le lendemain, à Lyon et autour.'],
-              ].map(([titre, texte], i) => (
+              {VENTE.etapes.map(([titre, texte], i) => (
                 <li className="v-step" key={titre}>
                   <span className="v-step-num" aria-hidden="true">{i + 1}</span>
                   <div>
@@ -618,10 +615,7 @@ export default function App() {
                 La page /avis reste en ligne pour les dégustations. */}
             <aside className="v-aside v-split-side">
               <p className="v-aside-title">Tu en veux ?</p>
-              <p>
-                Un pack de six bouteilles, préparé le soir même et livré le
-                lendemain. À Lyon pour l’instant.
-              </p>
+              <p>{VENTE.pack}</p>
               <a
                 className="btn-primary"
                 href="/commander"

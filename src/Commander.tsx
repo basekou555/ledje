@@ -4,6 +4,7 @@ import { submitCommande, trackEvent } from './lib/supabase'
 import { useMesurePage } from './lib/mesure'
 import { lieu, statutZone, type StatutZone } from './lib/zone'
 import Quantite from './Quantite'
+import { RESERVATION } from './vente'
 
 /* ════════════════════════════════════════════════════════════════
    lédjé — « Commander »
@@ -180,10 +181,17 @@ function BandeauTest() {
   )
 }
 
-type Etat = 'idle' | 'loading' | 'invalid' | 'network'
+type Etat = 'idle' | 'loading' | 'invalid' | 'contact' | 'network'
 
-/* choix → Stripe, ou choix → ailleurs → prevenu. */
-type Etape = 'choix' | 'ailleurs' | 'prevenu'
+/* choix → Stripe (ou → reserve tant que la livraison n'est pas ouverte),
+   ou choix → ailleurs → prevenu. */
+type Etape = 'choix' | 'reserve' | 'ailleurs' | 'prevenu'
+
+/* `?test=1` garde le parcours avec paiement, pour l'essayer pendant ce temps. */
+const RESERVER = RESERVATION && !MODE_TEST
+
+/* Neuf chiffres au moins : c'est par ce numéro qu'on recontacte. */
+const numeroValide = (n: string) => n.replace(/\D/g, '').length >= 9
 
 /* Un départ vers Stripe ne doit pas attendre la mesure plus d'une seconde. */
 const attendre = (p: Promise<unknown>) =>
@@ -234,6 +242,7 @@ export default function Commander() {
 
   const titre = useRef<HTMLHeadingElement>(null)
   const champVille = useRef<HTMLInputElement>(null)
+  const champContact = useRef<HTMLInputElement>(null)
   const zonesVues = useRef(new Set<StatutZone>())
 
   // ⚠️ Pas de `document.title` ici (2026-10-27) : le titre est posé dans le
@@ -296,6 +305,17 @@ export default function Commander() {
       champVille.current?.focus()
       return
     }
+    if (RESERVER) {
+      if (!numeroValide(contact)) {
+        setEtat('contact')
+        champContact.current?.focus()
+        return
+      }
+      if (!(await envoyer(false))) return
+      trackEvent('reservation')
+      aller('reserve')
+      return
+    }
     if (!lienPaiement) return
     const id = await envoyer(false)
     if (!id) return
@@ -309,10 +329,12 @@ export default function Commander() {
   async function envoyer(horsZone: boolean) {
     setEtat('loading')
     const { error, id } = await submitCommande({
-      packs, ville, horsZone, quand: '', nom: '', message: '',
+      packs, ville, horsZone, nom: '', message: '',
+      // Ce qui distingue une réservation d'une commande payée, en base.
+      quand: RESERVER && !horsZone ? 'réservation, livraison pas encore ouverte' : '',
       // Colonnes obligatoires en base : on y écrit où se trouve le contact.
-      contact: horsZone ? contact : 'demandé par Stripe',
-      canal: horsZone ? 'WhatsApp' : 'Stripe',
+      contact: horsZone || RESERVER ? contact : 'demandé par Stripe',
+      canal: horsZone || RESERVER ? 'WhatsApp' : 'Stripe',
     })
     if (error || !id) {
       setEtat('network')
@@ -323,7 +345,7 @@ export default function Commander() {
 
   async function onPrevenir(e: React.FormEvent) {
     e.preventDefault()
-    if (!contact.trim()) { setEtat('invalid'); return }
+    if (!numeroValide(contact)) { setEtat('invalid'); return }
     if (!(await envoyer(true))) return
     trackEvent('commande_hors_zone')
     aller('prevenu')
@@ -374,7 +396,11 @@ export default function Commander() {
                   Le pack de 6 bouteilles
                 </h1>
                 <p className="v-cmd-prix">{PRIX_PACK} €</p>
-                <p className="v-cmd-promesse">Fraîches, chez toi demain.</p>
+                <p className="v-cmd-promesse">
+                  {RESERVER
+                    ? 'La livraison ouvre bientôt. Réserve maintenant, tu ne paies rien.'
+                    : 'Fraîches, chez toi demain.'}
+                </p>
 
                 {/* ⚠️ RÈGLE (2026-11-24) : une quantité n'est proposée que si
                     son lien existe dans LIENS **et** LIENS_TEST. */}
@@ -404,7 +430,7 @@ export default function Commander() {
                       aria-describedby="cmd-zone"
                     />
                     <p id="cmd-zone" className="v-ville-statut" role="status">
-                      {zone === 'ici' && '✓ On livre ici'}
+                      {zone === 'ici' && (RESERVER ? '✓ Dans la zone' : '✓ On livre ici')}
                       {zone === 'ailleurs' && 'Pas encore'}
                       {zone === 'code' && 'Ton code postal ?'}
                     </p>
@@ -418,14 +444,53 @@ export default function Commander() {
                   )}
                 </div>
 
+                {RESERVER && zone !== 'ailleurs' && (
+                  <div className="v-field">
+                    <label htmlFor="cmd-contact">Ton numéro WhatsApp</label>
+                    <input
+                      id="cmd-contact"
+                      ref={champContact}
+                      type="tel"
+                      value={contact}
+                      onChange={e => { setContact(e.target.value); setEtat('idle') }}
+                      autoComplete="tel"
+                      aria-invalid={etat === 'contact'}
+                      placeholder="06…"
+                    />
+                    {etat === 'contact' && (
+                      <p className="v-error" role="alert">
+                        Il nous faut ton numéro pour te dire quand on livre.
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 {erreurReseau}
                 <button type="submit" className="btn-primary" disabled={etat === 'loading'}>
                   {etat === 'loading'
                     ? 'Un instant…'
-                    : zone === 'ailleurs' ? 'Être prévenu' : `Payer ${total} €`}
+                    : zone === 'ailleurs' ? 'Être prévenu'
+                    : RESERVER ? `Réserver ${packs} pack${packs > 1 ? 's' : ''}`
+                    : `Payer ${total} €`}
                 </button>
-                <p className="v-note">Paiement sécurisé par Stripe</p>
+                <p className="v-note">
+                  {RESERVER
+                    ? 'Pas de carte à sortir. On t’écrit seulement pour ta livraison.'
+                    : 'Paiement sécurisé par Stripe'}
+                </p>
               </form>
+            )}
+
+            {etape === 'reserve' && (
+              <div>
+                <h1 id="cmd-title" ref={titre} tabIndex={-1} className="v-title v-title--xl">
+                  {packs > 1 ? `Tes ${packs} packs sont réservés.` : 'Ton pack est réservé.'}
+                </h1>
+                <p className="v-text">
+                  Tu n’as rien payé. On t’écrit sur WhatsApp dès que la
+                  livraison ouvre : tu confirmes, et on te livre.
+                </p>
+              </div>
             )}
 
             {etape === 'ailleurs' && (
@@ -434,7 +499,10 @@ export default function Commander() {
                   On n’est pas encore {ou.a}.
                 </h1>
                 <p className="v-text">
-                  Pour l’instant, on livre Lyon et son agglomération. Laisse
+                  {RESERVER
+                    ? 'On commence par Lyon et son agglomération.'
+                    : 'Pour l’instant, on livre Lyon et son agglomération.'}{' '}
+                  Laisse
                   ton numéro : on t’écrit le jour où on arrive.
                 </p>
                 <label className="v-field">
