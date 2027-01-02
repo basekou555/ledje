@@ -3,7 +3,7 @@ import { Haut } from './Haut'
 import { useEffect, useRef, useState } from 'react'
 import { submitEmail, trackEvent } from './lib/supabase'
 import { useMesurePage } from './lib/mesure'
-import { avis, degustations, video } from './preuves'
+import { avis, degustations, paroles, video } from './preuves'
 import { SiteHeader, SiteFooter, HANDLE, INSTAGRAM_URL, TIKTOK_URL } from './Chrome'
 
 /* ════════════════════════════════════════════════════════════════
@@ -354,6 +354,17 @@ export default function App() {
           <section className="v-section v-section--soft" aria-label="La préparation">
             <div className="container">
               <video className="v-prepa" src={video} controls muted playsInline preload="metadata" />
+            </div>
+          </section>
+        )}
+        {paroles.length > 0 && (
+          <section className="v-section v-section--miel v-paroles" aria-labelledby="paroles-title">
+            <div className="container container--wide">
+              <h2 id="paroles-title" className="v-eyebrow">Ce qu’on nous dit en la goûtant</h2>
+              <ul>
+                {paroles.map(p => <li key={p}>« {p} »</li>)}
+              </ul>
+              <p className="v-note">Paroles entendues lors de nos ventes et dégustations.</p>
             </div>
           </section>
         )}
