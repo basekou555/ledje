@@ -43,3 +43,22 @@ export const video = VIDEO
 export const avis: AvisPublie[] = EXEMPLE
   ? [{ texte: 'EXEMPLE — les mots exacts d’un client iront ici.', prenom: 'Prénom', ville: 'Ville' }]
   : AVIS
+
+/* Paroles entendues, rapportées par Basekou le 02/01/2027 (16h47). Ce ne sont
+   PAS des avis clients : ni nom, ni étoile, et le site dit qu'elles ont été
+   entendues. ⛔ Une parole par ligne, sans l'embellir ni en coller deux
+   ensemble ; jamais un mot sur le corps ou la santé. */
+export const paroles: string[] = [
+  'Je m’attendais pas à ça.',
+  'Ça a vraiment le goût du miel.',
+  'C’est vraiment bon.',
+]
+
+/* Aboubakr, en goûtant en direct (live du 05/12/2026, de 30:37 à 30:40, mots
+   relus dans la transcription du live). ⛔ Son nom sur le site demande SON
+   accord : sans lui, mettre `null` avant toute mise en ligne. Ne jamais
+   reprendre la suite du live, qui parle de santé et de sport. */
+export const paroleSignee: { texte: string; qui: string } | null = {
+  texte: 'Les gars, honnêtement, c’est bon. C’est validé.',
+  qui: 'Aboubakr, en goûtant en live',
+}

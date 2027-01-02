@@ -1,7 +1,9 @@
+import { VENTE } from './vente'
+import { Haut } from './Haut'
 import { useEffect, useRef, useState } from 'react'
 import { submitEmail, trackEvent } from './lib/supabase'
 import { useMesurePage } from './lib/mesure'
-import { avis, degustations, video } from './preuves'
+import { avis, degustations, paroles, paroleSignee, video } from './preuves'
 import { SiteHeader, SiteFooter, HANDLE, INSTAGRAM_URL, TIKTOK_URL } from './Chrome'
 
 /* ════════════════════════════════════════════════════════════════
@@ -43,6 +45,15 @@ const VIDEO_URL = import.meta.env.VITE_HERO_VIDEO_URL as string | undefined
 
 function isValidEmail(e: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
+}
+
+/* La vague de l'étiquette : la ligne qui y sépare le crème clair du miel. */
+function Vague({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`v-vague ${className}`} viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 48C170 112 360 124 560 92 800 54 960 6 1200 0V121H0Z" />
+    </svg>
+  )
 }
 
 export default function App() {
@@ -149,13 +160,17 @@ export default function App() {
 
       <main id="top">
         {/* ══ 1 · LE PRODUIT — ce que c'est, tout de suite ══ */}
+        <Haut />
         <section className="v-hero" aria-labelledby="hero-title">
           <div className="v-hero-media" aria-hidden="true">
             {VIDEO_URL && !reduced ? (
               <video src={VIDEO_URL} autoPlay muted loop playsInline preload="metadata" />
             ) : (
-              <img src="/visuals/hero.jpg" alt="" {...{ fetchpriority: 'high' }} decoding="async" />
+              /* `lazy` : quand l'animation prend la place de ce
+                 haut de page, sa photo n'est pas téléchargée pour rien. */
+              <img src="/visuals/hero.jpg" alt="" loading="lazy" decoding="async" />
             )}
+            <Vague className="v-vague--hero" />
           </div>
           <div className="v-hero-content">
             <p className="v-hero-kicker v-fade v-fade-1">Eau miellée</p>
@@ -168,6 +183,12 @@ export default function App() {
               <span className="v-line"><span className="v-line-in v-line-1">De l’eau et du miel.</span></span>
               <span className="v-line"><span className="v-line-in v-line-2">Rien de plus.</span></span>
             </h1>
+            {/* La promesse, choisie par Basekou le 2027-01-01. Elle parle des
+                gens, jamais du corps : rien autour ne doit évoquer un soin ou
+                un bienfait (conformite.md). */}
+            <p className="v-hero-promesse v-fade v-fade-4">
+              Celle que tu partages avec ceux qui comptent.
+            </p>
             {/* ⚠️ 2026-11-24 — BOUTON PLEIN, ET C'EST UNE CORRECTION DE
                 HIÉRARCHIE : il était en CONTOUR alors que « S'abonner sur
                 Instagram », juste en dessous, est PLEIN. Sur une page qui
@@ -181,110 +202,44 @@ export default function App() {
                 href="/commander"
                 onClick={() => trackEvent('hero_commander_click')}
               >
-                Commander un pack — 10 €
+                {VENTE.bouton}
               </a>
-              <p className="v-note">6 bouteilles, livrées demain à Lyon</p>
+              <p className="v-note">{VENTE.promesse}</p>
             </div>
           </div>
           <div className="v-hero-cue v-fade v-fade-4" aria-hidden="true" />
         </section>
 
-        {/* ══ 1 bis · CE QUE C'EST — le concret, factuel, rassurant ══ */}
-        {/* ══ S'ABONNER — la bande réseaux devient une invitation ══
-
-            Née le 11/10 comme une simple rangée de liens, remontée sous le
-            hero le même jour, RÉÉCRITE EN INVITATION le 16/10 sur demande de
-            Basekou : « les gens arrivent sur mon Insta, ils ne sont pas
-            toujours abonnés ».
-
-            Les chiffres Vercel du 16/10 valident le placement et dictent la
-            forme :
-            — 144 visiteurs sur 30 jours pour un compte qui a moins d'abonnés,
-              donc il y a bien un écart à convertir ;
-            — 78 % de REBOND : la plupart ne dépassent jamais le haut de page,
-              d'où une invitation ICI et pas plus bas ;
-            — 91 % de MOBILE : un bouton, large, cliquable au pouce, et pas
-              deux liens de même poids. Instagram passe en bouton plein,
-              TikTok reste un lien discret — on ne fait pas choisir entre
-              deux portes quelqu'un qui s'apprête à partir.
-
-            ⚠️ Pas de pop-up, et c'est un choix argumenté : avec 78 % de rebond
-            déjà, une interruption modale sur un écran de téléphone pousse à
-            fermer l'onglet. Le jour où Basekou veut la tester quand même,
-            c'est ce bloc qu'on déplacera dans une modale, pas un autre. */}
-        <section className="v-social-band" aria-labelledby="reseaux-title">
-          <div className="container reveal">
-            <p id="reseaux-title" className="v-social-band-title">
-              La suite se raconte sur Instagram.
-            </p>
-            <p className="v-social-band-text">
-              Les dégustations, les lots qui partent, ce qu’on change dans la
-              recette. C’est là qu’on le dit, et nulle part ailleurs.
-            </p>
-            <p className="v-social-band-actions">
-              <a
-                className="btn-primary"
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('abonnement_instagram_click')}
-              >
-                S’abonner sur Instagram
-              </a>
-            </p>
-            <p className="v-social-band-handle">
-              @{HANDLE} — aussi sur{' '}
-              <a
-                href={TIKTOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('abonnement_tiktok_click')}
-              >
-                TikTok
-              </a>
-            </p>
-          </div>
-        </section>
-
-        <section className="v-section" id="produit" aria-labelledby="produit-title">
+        {/* ══ L'ORDRE DE LA PAGE (2027-01-02) ══
+            Basekou : « l'ordre des sections, on n'y a pas trop réfléchi ».
+            Sur 261 visites de l'accueil en 35 jours, une sur trois atteint le
+            milieu de la page. La première moitié répond donc à tout ce qu'il
+            faut pour se décider, dans l'ordre où on se le demande :
+            c'est pour moi ? ça a quel goût ? il y a quoi dedans ? je l'ai
+            comment ? La seconde donne envie d'y croire (qui, le partage),
+            puis ouvre les autres portes (événements, email, Instagram). */}
+        {/* ══ LES TROIS GAINS (2027-01-01) ══
+            Demande de Basekou : dire à qui on s'adresse et ce qu'on y gagne.
+            Le choix, la clarté, le bien autour de soi. Aucun ne parle du
+            corps (docs/01_adn/conformite.md), et ça doit le rester. */}
+        {/* ── Gain 1 · le choix ── */}
+        <section className="v-section v-section--green v-lettres" id="choix" aria-labelledby="choix-title">
           <div className="container container--wide reveal reveal--left">
-            <div className="v-split">
+            <div className="v-split v-split--centre">
               <div className="v-split-main">
-                <p className="v-eyebrow">Le produit</p>
-                <h2 id="produit-title" className="v-title v-title--xl">
-                  <span className="v-line"><span className="v-line-in v-line-1">De l’eau de source.</span></span>
-                  <span className="v-line"><span className="v-line-in v-line-2">Du miel français.</span></span>
+                <h2 id="choix-title" className="v-title v-title--huge">
+                  Quand rien dans le frigo ne te ressemble.
                 </h2>
-                {/* Les faits remplacent le paragraphe : ils se lisent d'un coup
-                    d'œil et donnent la clarté sans imposer de lecture.
-                    Traités en plaque de spécimen — intitulé discret, valeur en
-                    serif, filets fins — et non en pastilles : la pastille
-                    arrondie est le motif par défaut de tous les sites générés,
-                    c'est ce qui donnait l'impression de gabarit. */}
-                <dl className="v-specs">
-                  <div className="v-spec">
-                    <dt>Composition</dt>
-                    <dd>Deux ingrédients</dd>
-                  </div>
-                  <div className="v-spec">
-                    <dt>Miel</dt>
-                    <dd>Pur, jamais chauffé</dd>
-                  </div>
-                  <div className="v-spec">
-                    <dt>Contenance</dt>
-                    <dd>33 cl</dd>
-                  </div>
-                </dl>
-                {/* La mention « miel déconseillé aux enfants de moins d'un an »
-                    n'est pas répétée ici : elle figure en pied de page, et une
-                    seule fois suffit. */}
+                <p className="v-text v-text--lead">
+                  Tu voulais autre chose qu’un soda. Voilà une boisson issue
+                  de notre communauté.
+                </p>
               </div>
-
               <div className="v-split-side">
                 <figure className="v-figure">
                   <img
-                    src="/visuals/produit.jpg"
-                    alt="Une bouteille d’eau miellée lédjé posée sur une pierre, au soleil."
+                    src="/visuals/frigo.jpg"
+                    alt="Des bouteilles d’eau miellée lédjé au frigo."
                     loading="lazy"
                     decoding="async"
                   />
@@ -307,15 +262,59 @@ export default function App() {
             />
           </div>
           <div className="v-band-content container container--wide reveal reveal--up">
-            <p className="v-eyebrow">À la dégustation</p>
             <h2 id="gout-title" className="v-title v-title--huge">
-              <span className="v-line"><span className="v-line-in v-line-1">Frais.</span></span>
-              <span className="v-line"><span className="v-line-in v-line-2">Doux.</span></span>
-              <span className="v-line"><span className="v-line-in v-line-3">Léger.</span></span>
+              Jamais goûté ?
             </h2>
             <p className="v-text v-text--lead">
-              On la boit glacée, à la sortie du frigo.
+              De l’eau bien fraîche, avec la douceur du miel. On la boit
+              glacée, à la sortie du frigo.
             </p>
+          </div>
+        </section>
+
+        {/* ── Gain 2 · la clarté ── */}
+        <section className="v-section" id="produit" aria-labelledby="produit-title">
+          <div className="container container--wide reveal reveal--left">
+            <div className="v-split">
+              <div className="v-split-main">
+                <p className="v-eyebrow">Dans la bouteille de 33 cl</p>
+                <h2 id="produit-title" className="v-title v-title--xl">
+                  Pour ceux qui lisent la composition.
+                </h2>
+                {/* 2027-01-02, Basekou : l'ancien tableau (« Composition : deux
+                    ingrédients ») manquait de clarté. On lit la bouteille,
+                    un ingrédient par ligne. ⛔ Pas de pourcentage ici tant que
+                    celui de l'étiquette n'est pas recalé (eau-miellee-33cl.md). */}
+                <ul className="v-compo">
+                  <li className="v-spec">
+                    <strong>De l’eau de source</strong>
+                  </li>
+                  <li className="v-spec">
+                    <strong>Du miel français</strong>
+                    <span>Pur, jamais chauffé</span>
+                  </li>
+                  <li className="v-spec">
+                    <strong>Rien d’autre</strong>
+                    <span>Sans conservateur</span>
+                  </li>
+                </ul>
+                <p className="v-text">Tu sais ce que tu bois.</p>
+                {/* La mention « miel déconseillé aux enfants de moins d'un an »
+                    n'est pas répétée ici : elle figure en pied de page, et une
+                    seule fois suffit. */}
+              </div>
+
+              <div className="v-split-side">
+                <figure className="v-figure v-figure--point">
+                  <img
+                    src="/visuals/produit.jpg"
+                    alt="Une bouteille d’eau miellée lédjé posée sur une pierre, au soleil."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -358,6 +357,23 @@ export default function App() {
             </div>
           </section>
         )}
+        {paroles.length > 0 && (
+          <section className="v-section v-section--miel v-paroles" aria-labelledby="paroles-title">
+            <div className="container container--wide">
+              <h2 id="paroles-title" className="v-eyebrow">Ce qu’on nous dit en la goûtant</h2>
+              {paroleSignee && (
+                <blockquote className="v-parole-signee">
+                  <p>« {paroleSignee.texte} »</p>
+                  <footer>{paroleSignee.qui}</footer>
+                </blockquote>
+              )}
+              <ul>
+                {paroles.map(p => <li key={p}>« {p} »</li>)}
+              </ul>
+              <p className="v-note">Paroles entendues lors de nos ventes et dégustations.</p>
+            </div>
+          </section>
+        )}
         {avis.length > 0 && (
           <section className="v-section v-section--soft" aria-labelledby="avis-title">
             <div className="container">
@@ -372,25 +388,71 @@ export default function App() {
           </section>
         )}
 
-        {/* ══ 3 · LA MARQUE — pourquoi lédjé existe. Court. ══ */}
-        <section className="v-section v-section--soft" id="marque" aria-labelledby="marque-title">
+        {/* ══ COMMENT ÇA SE PASSE — lever le doute juste avant l'achat ══ */}
+        <section className="v-section v-section--soft" id="etapes" aria-labelledby="etapes-title">
+          <div className="container container--wide">
+            <h2 id="etapes-title" className="v-title v-title--xl">Directement chez toi.</h2>
+            <ol className="v-steps">
+              {VENTE.etapes.map(([titre, texte], i) => (
+                <li className="v-step" key={titre}>
+                  <span className="v-step-num" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3 className="v-step-title">{titre}</h3>
+                    <p className="v-text">{texte}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <a
+              className="btn-primary v-etapes-action"
+              href="/commander"
+              onClick={() => trackEvent('accueil_etapes_commander_click')}
+            >
+              {VENTE.bouton}
+            </a>
+          </div>
+        </section>
+
+        {/* ══ LA MARQUE — pourquoi lédjé existe. Court. ══ */}
+        <section className="v-section v-section--green v-lettres" id="marque" aria-labelledby="marque-title">
           <div className="container container--wide reveal reveal--right">
-            <div className="v-split">
+            <h2 id="marque-title" className="v-eyebrow">Pourquoi lédjé</h2>
+            {/* Mots de Basekou, choisis le 2027-01-01 (variante A). */}
+            <blockquote className="v-mot">
+              <p>
+                « Une boisson de notre communauté, et je ne la connaissais pas. J’ai goûté, et je me
+                suis dit&nbsp;: pourquoi personne ne boit ça&nbsp;? »
+              </p>
+              <footer>Basekou, à Lyon</footer>
+            </blockquote>
+            <p className="v-text v-text--lead">Une tradition, remise au goût du jour.</p>
+          </div>
+        </section>
+
+        {/* ── Gain 3 · le bien autour de soi ──
+            Idée de Basekou : « tu veux du bien pour toi et pour les gens
+            autour de toi ». Le bien est ici un GESTE (donner, partager),
+            jamais un effet de la boisson. Texte à l'essai, à valider. */}
+        <section className="v-section v-section--miel" id="partage" aria-labelledby="partage-title">
+          <Vague className="v-vague--haut" />
+          <div className="container container--wide reveal reveal--right">
+            <div className="v-split v-split--centre">
               <div className="v-split-main">
-                <p className="v-eyebrow">Pourquoi lédjé</p>
-                <h2 id="marque-title" className="v-title v-title--huge">
-                  <span className="v-line"><span className="v-line-in v-line-1">Une tradition,</span></span>
-                  <span className="v-line"><span className="v-line-in v-line-2">remise au goût du jour.</span></span>
+                <h2 id="partage-title" className="v-title v-title--huge">
+                  Le bien, ça se partage.
                 </h2>
                 <p className="v-text v-text--lead">
-                  L’eau miellée se boit depuis longtemps.
+                  Une bouteille pour toi. Les autres, pour ceux qui sont autour
+                  de toi.
                 </p>
+                <a
+                  className="btn-primary"
+                  href="/commander"
+                  onClick={() => trackEvent('accueil_partage_commander_click')}
+                >
+                  {VENTE.bouton}
+                </a>
               </div>
-
-              {/* « Le partage » : une bouteille qu'on ouvre. Le passage de
-                  main en main est désormais en haut de page : la transmission — une des valeurs refondées — dite sans un mot.
-                  Reprend la colonne laissée vide par le retrait de la scène
-                  animée le 2026-09-09. */}
               <div className="v-split-side">
                 <figure className="v-figure">
                   <img
@@ -511,21 +573,77 @@ export default function App() {
                 La page /avis reste en ligne pour les dégustations. */}
             <aside className="v-aside v-split-side">
               <p className="v-aside-title">Tu en veux ?</p>
-              <p>
-                Un pack de six bouteilles, préparé le soir même et livré le
-                lendemain. À Lyon pour l’instant.
-              </p>
+              <p>{VENTE.pack}</p>
               <a
                 className="btn-primary"
                 href="/commander"
                 onClick={() => trackEvent('accueil_commander_click')}
               >
-                Commander un pack — 10 €
+                {VENTE.bouton}
               </a>
             </aside>
             </div>
           </div>
         </section>
+        {/* ══ S'ABONNER — la bande réseaux devient une invitation ══
+
+            Née le 11/10 comme une simple rangée de liens, remontée sous le
+            hero le même jour, RÉÉCRITE EN INVITATION le 16/10 sur demande de
+            Basekou : « les gens arrivent sur mon Insta, ils ne sont pas
+            toujours abonnés ».
+
+            Les chiffres Vercel du 16/10 valident le placement et dictent la
+            forme :
+            — 144 visiteurs sur 30 jours pour un compte qui a moins d'abonnés,
+              donc il y a bien un écart à convertir ;
+            — 78 % de REBOND : la plupart ne dépassent jamais le haut de page,
+              d'où une invitation ICI et pas plus bas ;
+            — 91 % de MOBILE : un bouton, large, cliquable au pouce, et pas
+              deux liens de même poids. Instagram passe en bouton plein,
+              TikTok reste un lien discret — on ne fait pas choisir entre
+              deux portes quelqu'un qui s'apprête à partir.
+
+            2027-01-02 : tout en bas (accord de Basekou). Les gens viennent
+            d'Instagram : les y renvoyer au milieu de la page les perd.
+
+            ⚠️ Pas de pop-up, et c'est un choix argumenté : avec 78 % de rebond
+            déjà, une interruption modale sur un écran de téléphone pousse à
+            fermer l'onglet. Le jour où Basekou veut la tester quand même,
+            c'est ce bloc qu'on déplacera dans une modale, pas un autre. */}
+        <section className="v-social-band" aria-labelledby="reseaux-title">
+          <div className="container reveal">
+            <p id="reseaux-title" className="v-social-band-title">
+              La suite se raconte sur Instagram.
+            </p>
+            <p className="v-social-band-text">
+              Les dégustations, les lots qui partent, ce qu’on change dans la
+              recette. C’est là qu’on le dit, et nulle part ailleurs.
+            </p>
+            <p className="v-social-band-actions">
+              <a
+                className="btn-primary"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('abonnement_instagram_click')}
+              >
+                S’abonner sur Instagram
+              </a>
+            </p>
+            <p className="v-social-band-handle">
+              @{HANDLE} — aussi sur{' '}
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('abonnement_tiktok_click')}
+              >
+                TikTok
+              </a>
+            </p>
+          </div>
+        </section>
+
         {/* ══ L'APRÈS — la table qu'on vient de quitter. Aucun texte :
             c'est la dernière image, pas un argument de plus. ══ */}
         <section className="v-outro" aria-hidden="true">

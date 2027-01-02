@@ -6,3 +6,4 @@ import Page from './Page.tsx'
 export function rendre(path: string): string {
   return renderToString(<Page path={path} />)
 }
+export { VENTE, RESERVATION } from './vente'

@@ -33,6 +33,8 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const DIST = 'dist'
+const SERVEUR = 'dist-serveur'
+const { rendre, VENTE, RESERVATION } = await import(pathToFileURL(resolve(SERVEUR, 'entry-serveur.js')).href)
 const SITE = 'https://ledje.fr'
 
 /* L'image de partage. 1200×630, le format que lisent Facebook, iMessage et
@@ -55,9 +57,9 @@ const PAGES = [
   },
   {
     fichier: 'commander.html',
-    titre: 'Commander — eau miellée livrée à Lyon | lédjé',
-    description:
-      'Un pack de 6 bouteilles de 33 cl, 10 €. Préparé le soir même, livré le lendemain à Lyon et dans son agglomération.',
+    // Les deux textes changent avec l'interrupteur de `src/vente.ts`.
+    titre: VENTE.titre,
+    description: VENTE.description,
     url: '/commander',
   },
   {
@@ -143,8 +145,6 @@ function balises(p) {
    composants React : il n'y a pas de second texte à tenir à jour.
    ⚠️ Les pages `noindex` gardent une racine vide : /commande-confirmee ne
    doit annoncer à personne un paiement qui n'a pas eu lieu. */
-const SERVEUR = 'dist-serveur'
-const { rendre } = await import(pathToFileURL(resolve(SERVEUR, 'entry-serveur.js')).href)
 const RACINE = '<div id="root"></div>'
 
 function corps(p) {
@@ -186,6 +186,7 @@ const DONNEES = {
       price: '10.00',
       priceCurrency: 'EUR',
       url: `${SITE}/commander`,
+      availability: `https://schema.org/${RESERVATION ? 'PreOrder' : 'InStock'}`,
       areaServed: 'Lyon et son agglomération',
     },
   },

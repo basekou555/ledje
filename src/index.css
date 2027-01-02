@@ -301,6 +301,7 @@ img, svg, video { display: block; max-width: 100%; }
   color: var(--gold-ink);
   margin-bottom: 1.6rem;
 }
+.v-hero-promesse { text-wrap: balance; font-size: 1.08rem; line-height: 1.45; color: var(--ink-soft); margin-bottom: 1.3rem; }
 .v-hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
 
 /* Apparition immédiate et brève — le visiteur doit lire tout de suite. */
@@ -455,31 +456,7 @@ img, svg, video { display: block; max-width: 100%; }
 /* Réseaux sociaux — rangée d'icônes, ajoutée le 2026-10-02.
    Discrète par construction : même rang visuel que le mail, pas un CTA.
    Cibles de 44px minimum (accessibilité tactile) alors que l'icône fait 20px. */
-.v-footer-social {
-  display: flex;
-  justify-content: center;
-  gap: 0.35rem;
-  margin-bottom: 1.1rem;
-}
-.v-footer-social a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  color: rgba(244, 235, 218, 0.72);
-  border-radius: 50%;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-.v-footer-social a:hover,
-.v-footer-social a:focus-visible {
-  color: var(--gold-on-green);
-  background-color: rgba(244, 235, 218, 0.08);
-}
-.v-footer-social svg { width: 20px; height: 20px; display: block; }
 
-.v-footer-mail { margin-bottom: 1.5rem; }
-.v-footer-mail a { color: var(--surface); font-size: 0.98rem; }
 .v-footer-legal { font-size: 0.8rem; color: rgba(244,235,218,0.7); line-height: 1.6; }
 
 /* Révélation au scroll : le système complet est en bas de fichier, en un seul
@@ -827,16 +804,6 @@ img, svg, video { display: block; max-width: 100%; }
 @keyframes v-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* ── Soulignement animé sur les liens du pied de page ── */
-.v-footer-mail a {
-  text-decoration: none;
-  background-image: linear-gradient(var(--gold-on-green), var(--gold-on-green));
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  padding-bottom: 2px;
-}
-.v-footer-mail a:hover { background-size: 100% 1px; }
 
 /* ── Boutons : réponse plus franche au survol ── */
 .btn-ghost { transition: border-color var(--transition), background var(--transition), transform var(--transition); }
@@ -880,6 +847,17 @@ img, svg, video { display: block; max-width: 100%; }
 }
 .v-band .v-text--lead { color: #E8DCC0; }
 
+/* Les mots de Basekou, signés (accueil, « Pourquoi lédjé »). */
+.v-mot { margin: 2rem 0 0; max-width: 30rem; }
+.v-mot p {
+  font-family: var(--font-title);
+  font-size: clamp(1.35rem, 5.6vw, 1.8rem);
+  line-height: 1.32;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.v-mot footer { margin-top: 0.9rem; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); }
+
 /* Plaque de faits — remplace le paragraphe explicatif.
    Volontairement PAS de pastilles : la pastille arrondie est le motif par
    défaut de tout site généré, c'est elle qui donnait l'impression de gabarit.
@@ -896,22 +874,6 @@ img, svg, video { display: block; max-width: 100%; }
   gap: 1.5rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid rgba(20, 61, 43, 0.16);
-}
-.v-spec dt {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-  white-space: nowrap;
-}
-.v-spec dd {
-  margin: 0;
-  font-family: var(--font-title);
-  font-size: 1.2rem;
-  line-height: 1.25;
-  color: var(--ink);
-  text-align: right;
 }
 
 @media (min-width: 900px) {
@@ -931,7 +893,6 @@ img, svg, video { display: block; max-width: 100%; }
     padding: 0.2rem 1.5rem;
     border-bottom: none;
   }
-  .v-spec dd { font-size: 1.32rem; text-align: left; margin-top: 0.45rem; }
   /* La bande gagne encore en présence */
   .v-band { min-height: 100svh; }
 }
@@ -1474,14 +1435,6 @@ fieldset.v-field legend em { color: var(--gold-deep); font-style: normal; }
    ════════════════════════════════════════════ */
 
 /* Le lien des mentions légales gardait le bleu du navigateur, sur vert. */
-.v-footer-liens { margin-bottom: 0.4rem; }
-.v-footer-liens a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--surface);
-  font-size: 0.88rem;
-}
 
 /* La barre posée sur la photo : ni fond, ni bouton. */
 .v-header--pose {
@@ -1559,17 +1512,10 @@ fieldset.v-field legend em { color: var(--gold-deep); font-style: normal; }
 }
 .v-cmd-corps .v-field input { background: var(--surface-soft); }
 .v-cmd-corps .v-field input::placeholder { color: var(--ink-soft); }
+.v-cmd-corps .v-title:has(+ .v-cmd-prix) { margin-bottom: 0.1rem; }
+.v-cmd-prix { font-family: var(--font-title); font-size: 1.7rem; line-height: 1.2; color: var(--gold-ink); }
+.v-cmd-promesse { margin: 0.2rem 0 1.1rem; color: var(--ink-soft); }
 .v-cmd-second { display: block; margin: 0.6rem auto 0; }
-.v-cmd-recap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.1rem;
-  color: var(--ink-soft);
-}
-.v-cmd-recap strong { color: var(--ink); }
-
 /* La réponse est DANS le cadre du champ, sur sa propre case : elle ne
    recouvre jamais ce qu'on tape. */
 .v-ville {
@@ -1678,3 +1624,162 @@ aside .btn-primary { padding-inline: 1.1rem; }
     background: linear-gradient(to right, #143D2B 0%, rgba(20, 61, 43, 0.45) 30%, rgba(20, 61, 43, 0.08) 65%);
   }
 }
+
+/* ════════════════════════════════════════════
+   L'UNIVERS DE L'ÉTIQUETTE (2027-01-01, demande de Basekou)
+   « Tout est très uni, très sobre » : on reprend ce que la bouteille porte
+   déjà, rien d'inventé. Les lettres arabes (`/brand/lettres.svg`, tracées
+   depuis le fichier d'impression 210x50 v1.2), la vague, le point orange.
+   ⚠️ Des lettres seules, en décor : jamais un mot, jamais un verset.
+   ════════════════════════════════════════════ */
+.v-lettres, .v-section--miel { position: relative; overflow: hidden; }
+.v-lettres::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--lettres, #F1E7C4);
+  -webkit-mask: url('/brand/lettres.svg') 50% 0 / 520px;
+  mask: url('/brand/lettres.svg') 50% 0 / 520px;
+}
+.v-section--green.v-lettres { --lettres: rgba(248, 241, 201, 0.09); padding-bottom: clamp(7rem, 16vw, 11rem); }
+.v-lettres > .container, .v-section--miel > .container { position: relative; }
+
+.v-vague { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(48px, 9vw, 120px); fill: var(--surface); display: block; }
+.v-vague--haut { top: -1px; bottom: auto; transform: scale(-1); fill: var(--green-deep); }
+.v-vague--hero { z-index: 1; }
+#choix { padding-bottom: clamp(3.5rem, 11vw, 6rem); }
+#marque { padding-block: clamp(4rem, 11vw, 7rem); }
+#marque .v-mot { margin-top: 0.6rem; max-width: 46rem; }
+#marque .v-mot p { font-size: clamp(1.75rem, 5.2vw, 3.1rem); line-height: 1.2; color: var(--surface); }
+#marque .v-mot footer { color: var(--gold-on-green); }
+#marque .v-text { margin-top: 2.2rem; }
+
+/* L'ambre de l'étiquette, éclairci sur le crème : un seul ton, pas un de plus. */
+.v-section--miel { background: #F4D694; padding-top: clamp(6.5rem, 15vw, 11rem); }
+.v-section--miel .v-text { color: var(--ink); }
+.v-section--miel .btn-primary { margin-top: 0.8rem; }
+.v-section--green .v-text--lead { color: #E8DCC0; }
+
+.v-split--centre .v-figure { margin-top: 0; }
+/* Le point du « j », derrière la bouteille. */
+.v-figure--point { position: relative; overflow: visible; box-shadow: none; }
+.v-figure--point::before {
+  content: '';
+  position: absolute; z-index: 0;
+  width: 38%; aspect-ratio: 1; border-radius: 50%;
+  right: -7%; top: -9%;
+  background: var(--gold);
+}
+.v-figure--point img { position: relative; z-index: 1; }
+
+#etapes .v-step-num { color: var(--gold-ink); font-size: 2.4rem; }
+#etapes .v-text { margin-bottom: 0; }
+
+@media (min-width: 900px) {
+  .v-split--centre { align-items: center; }
+  .v-split--centre .v-title--huge { font-size: clamp(3rem, 4.8vw, 4.6rem); max-width: 11ch; }
+}
+@media (max-width: 899px) {
+  .v-hero-media::after {
+    background: linear-gradient(to bottom,
+      rgba(248, 241, 201, 0.86) 0%,
+      rgba(248, 241, 201, 0.72) 10%,
+      rgba(248, 241, 201, 0) 24%);
+  }
+  .v-lettres::before { -webkit-mask-size: 400px; mask-size: 400px; }
+}
+@media (min-width: 900px) { .v-vague--hero { display: none; } }
+
+/* ════════════════════════════════════════════
+   LE HAUT DE L'ACCUEIL (src/Haut.tsx, 2027-01-01)
+   `html[data-scene]` est posé par index.html avant le premier affichage. Sans
+   lui, la scène est cachée et l'accueil fixe (.v-hero) reste en place.
+   ════════════════════════════════════════════ */
+.h-scene { display: none; position: relative; }
+html[data-scene] .h-scene { display: block; }
+html[data-scene] .v-hero { display: none; }
+html[data-scene] .h-scene { height: 250vh; }
+.h-fixe { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #DCD1BC; }
+.h-fixe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.h-mot {
+  position: absolute;
+  z-index: 2;
+  top: calc(84px + env(safe-area-inset-top));
+  left: 0; right: 0;
+  padding: 0 22px;
+  text-align: center;
+  text-wrap: balance;
+}
+.h-titre {
+  font-family: var(--font-title);
+  font-size: min(10vw, 5.2svh, 4.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+/* Avant que la scène ne démarre, seul le premier titre se voit. */
+.h-mot ~ .h-mot { visibility: hidden; color: var(--surface); }
+.h-action {
+  position: absolute;
+  z-index: 3;
+  left: 0; right: 0;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.h-action .btn-primary { transition: background 0.35s, color 0.35s; }
+html[data-sombre] .h-action .btn-primary { background: var(--surface); color: var(--ink); }
+html[data-sombre] .v-header--pose .v-header-link,
+html[data-sombre] .v-header--pose .v-header-social a { color: var(--surface); }
+html[data-sombre] .v-header--pose .v-wordmark img { content: url('/brand/wordmark-cream.svg'); }
+
+@media (min-width: 900px) {
+  html[data-scene] .v-header--pose { background: none; }
+  /* Le bouton de la scène est déjà à l'écran : un seul à la fois. */
+  html[data-scene] .v-header--pose .v-header-cta { display: none; }
+  .h-mot { top: 31vh; left: 6vw; right: 60vw; padding: 0; text-align: left; }
+  .h-titre { font-size: clamp(2.8rem, 4.5vw, 4.8rem); }
+  .h-action { left: 6vw; right: auto; bottom: 22vh; }
+}
+
+/* ════════════════════════════════════════════
+   COMPOSITION · PIED DE PAGE (2027-01-02, retours de Basekou)
+   ════════════════════════════════════════════ */
+.v-compo { list-style: none; margin: 1.6rem 0 1.4rem; padding: 0; border-top: 1px solid rgba(20, 61, 43, 0.16); }
+.v-compo .v-spec { display: block; padding: 1.1rem 0; border: 0; border-bottom: 1px solid rgba(20, 61, 43, 0.16); }
+.v-compo strong { display: block; font-family: var(--font-title); font-weight: 400; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.15; color: var(--ink); }
+.v-compo span { display: block; margin-top: 0.3rem; color: var(--ink-soft); }
+.v-etapes-action { margin-top: clamp(1.8rem, 4vw, 2.6rem); }
+
+.v-footer-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem 1.2rem;
+  margin: 2.2rem 0 2.4rem;
+  text-align: left;
+}
+.v-footer-colonnes p { margin-bottom: 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--gold-on-green); }
+.v-footer-colonnes a { display: flex; align-items: center; min-height: 44px; color: var(--surface); text-decoration: none; }
+.v-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.v-footer-bas {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(248, 241, 201, 0.18);
+  text-align: left;
+}
+.v-footer-bas a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+@media (min-width: 900px) {
+  .v-footer-colonnes { grid-template-columns: repeat(3, 1fr); max-width: 640px; margin-inline: auto; }
+}
+
+/* Paroles entendues (2027-01-02) : des phrases, pas des cartes d'avis. */
+.v-paroles { padding-block: clamp(3.5rem, 9vw, 6rem); }
+.v-paroles ul { list-style: none; margin: 1.4rem 0 1.8rem; padding: 0; display: grid; gap: 1.1rem; }
+.v-paroles li { font-family: var(--font-title); font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.18; color: var(--ink); text-wrap: balance; }
+.v-paroles .v-eyebrow, .v-paroles .v-note { color: var(--ink); }
+@media (min-width: 900px) { .v-paroles ul { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+.v-parole-signee { margin: 1.2rem 0 2.4rem; }
+.v-parole-signee p { font-family: var(--font-title); font-size: clamp(2.1rem, 9vw, 3.9rem); line-height: 1.1; color: var(--ink); text-wrap: balance; }
+.v-parole-signee footer { margin-top: 0.8rem; font-weight: 600; color: var(--ink); }
+.v-parole-signee + ul { padding-top: 1.8rem; border-top: 1px solid rgba(26, 62, 22, 0.25); }
+.v-parole-signee + ul li { font-size: clamp(1.35rem, 5.4vw, 1.75rem); }
