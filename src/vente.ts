@@ -19,7 +19,7 @@ export const RESERVATION = true
 export const VENTE = RESERVATION
   ? {
       bouton: 'Réserver un pack — 10 €',
-      promesse: '6 bouteilles, bientôt livrées à Lyon',
+      promesse: 'Le pack de 6, directement chez toi, à Lyon',
       etapes: [
         ['Tu réserves', 'Un pack de six bouteilles, ou plusieurs. Tu ne paies rien.'],
         ['On t’écrit', 'Dès que la livraison ouvre, sur WhatsApp.'],

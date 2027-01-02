@@ -1,3 +1,4 @@
+import { RESERVATION } from './vente'
 import { useEffect, useState } from 'react'
 import { trackEvent } from './lib/supabase'
 import { MENTIONS_COMPLETES } from './MentionsLegales'
@@ -196,7 +197,7 @@ export function SiteHeader({ home = false, minimal = false }: { home?: boolean; 
           href="/commander"
           onClick={() => trackEvent('header_commander_click')}
         >
-          Commander
+          {RESERVATION ? 'Réserver' : 'Commander'}
         </a>
       </nav>
     </header>
@@ -216,39 +217,46 @@ export function SiteFooter({ reveal = false }: { reveal?: boolean }) {
           <img src="/brand/wordmark-cream.svg" alt="lédjé" width={2208} height={1040} loading="lazy" />
         </p>
         <p className="v-footer-tagline">{SIGNATURE}</p>
-        {SOCIALS.some((s) => s.url) && (
-          <nav className="v-footer-social" aria-label="Nos réseaux">
+        {/* 2027-01-02, Basekou : son adresse affichée en bas de page « ne fait
+            pas professionnel ». Le lien « Contact » l'ouvre sans l'afficher ;
+            elle reste écrite dans les mentions légales, où la loi la demande. */}
+        <nav className="v-footer-colonnes" aria-label="Pied de page">
+          <div>
+            <p>La boisson</p>
+            <a href="/commander">Le pack de 6</a>
+            <a href="/#produit">Composition</a>
+            <a href="/#marque">Pourquoi lédjé</a>
+          </div>
+          <div>
+            <p>À plusieurs</p>
+            <a href="/prestations">Événements</a>
+            <a href="/offrir">Offrir un lot</a>
+          </div>
+          <div>
+            <p>Nous suivre</p>
             {SOCIALS.filter((s) => s.url).map((s) => (
               <a
                 key={s.name}
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={s.name}
                 onClick={() => trackEvent(`social_click_${s.icon}`)}
               >
-                <SocialIcon name={s.icon} />
+                {s.name}
               </a>
             ))}
-          </nav>
-        )}
-        <p className="v-footer-mail">
-          <a href="mailto:basekou@ledje.fr">basekou@ledje.fr</a>
-        </p>
-        {/* ⚠️ LE LIEN N'APPARAÎT QUE SI LA PAGE EST COMPLÈTE — même motif
-            que les réseaux ci-dessus. Tant que l'éditeur n'est pas
-            renseigné dans `MentionsLegales.tsx`, on ne met pas en avant une
-            page d'informations légales qui n'en porte pas. La page reste
-            atteignable par son URL : c'est déjà mieux que l'accueil servi
-            à sa place. */}
-        {MENTIONS_COMPLETES && (
-          <p className="v-footer-liens">
-            <a href="/mentions-legales">Mentions légales</a>
-          </p>
-        )}
+            <a href="mailto:basekou@ledje.fr">Contact</a>
+          </div>
+        </nav>
         <p className="v-footer-legal">
-          Le miel est déconseillé aux enfants de moins d’un an.<br />
-          © {new Date().getFullYear()} lédjé
+          Le miel est déconseillé aux enfants de moins d’un an.
+        </p>
+        {/* ⚠️ Le lien n'apparaît que si la page est complète : tant que
+            l'éditeur n'est pas renseigné dans `MentionsLegales.tsx`, on ne met
+            pas en avant une page légale qui n'en porte pas. */}
+        <p className="v-footer-legal v-footer-bas">
+          <span>© {new Date().getFullYear()} lédjé. Tous droits réservés.</span>
+          {MENTIONS_COMPLETES && <a href="/mentions-legales">Mentions légales</a>}
         </p>
       </div>
     </footer>
