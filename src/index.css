@@ -1778,3 +1778,8 @@ html[data-sombre] .v-header--pose .v-wordmark img { content: url('/brand/wordmar
 .v-paroles li { font-family: var(--font-title); font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.18; color: var(--ink); text-wrap: balance; }
 .v-paroles .v-eyebrow, .v-paroles .v-note { color: var(--ink); }
 @media (min-width: 900px) { .v-paroles ul { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+.v-parole-signee { margin: 1.2rem 0 2.4rem; }
+.v-parole-signee p { font-family: var(--font-title); font-size: clamp(2.1rem, 9vw, 3.9rem); line-height: 1.1; color: var(--ink); text-wrap: balance; }
+.v-parole-signee footer { margin-top: 0.8rem; font-weight: 600; color: var(--ink); }
+.v-parole-signee + ul { padding-top: 1.8rem; border-top: 1px solid rgba(26, 62, 22, 0.25); }
+.v-parole-signee + ul li { font-size: clamp(1.35rem, 5.4vw, 1.75rem); }
