@@ -223,7 +223,7 @@ export function SiteFooter({ reveal = false }: { reveal?: boolean }) {
         <nav className="v-footer-colonnes" aria-label="Pied de page">
           <div>
             <p>La boisson</p>
-            <a href="/commander">Le pack de 6</a>
+            <a href="/commander">Nos packs</a>
             <a href="/#produit">Composition</a>
             <a href="/#marque">Pourquoi lédjé</a>
           </div>

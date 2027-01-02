@@ -231,8 +231,8 @@ export default function App() {
                   Quand rien dans le frigo ne te ressemble.
                 </h2>
                 <p className="v-text v-text--lead">
-                  Tu voulais autre chose qu’un soda. Voilà une boisson de notre
-                  communauté.
+                  Tu voulais autre chose qu’un soda. Voilà une boisson issue
+                  de notre communauté.
                 </p>
               </div>
               <div className="v-split-side">
