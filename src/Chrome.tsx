@@ -228,7 +228,7 @@ export function SiteFooter({ reveal = false }: { reveal?: boolean }) {
             <a href="/#marque">Pourquoi lédjé</a>
           </div>
           <div>
-            <p>À plusieurs</p>
+            <p>Pour les autres</p>
             <a href="/prestations">Événements</a>
             <a href="/offrir">Offrir un lot</a>
           </div>
